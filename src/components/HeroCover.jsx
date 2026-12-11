@@ -6,7 +6,7 @@ export function HeroCover() {
     <section
       id="portada"
       aria-label="Portada ILT ARQ"
-      className="relative h-screen w-full overflow-hidden bg-white flex flex-col items-center justify-center select-none"
+      className="relative h-screen w-full overflow-hidden bg-white border-b border-[#0E0E10] flex flex-col items-center justify-center select-none"
     >
       <h1 className="sr-only">ILT / ARQ. — Ignacio Luca Tovagliari.</h1>
 

@@ -4,7 +4,6 @@ import { asset } from '../utils/asset';
 const SECTIONS = [
   { key: 'PROYECTOS', anchor: 'sec-proyectos' },
   { key: 'CONCURSOS', anchor: 'sec-concursos' },
-  { key: 'URBANO', anchor: 'sec-urbano' },
   { key: 'EXPLORACIONES MORFOLÓGICAS', anchor: 'sec-exploraciones-morfologicas' },
   { key: 'RENDERS', anchor: 'sec-renders' },
 ];
@@ -43,7 +42,7 @@ export function GallerySection({ posts, activeFilter, onSelectPost }) {
           <div className="w-full px-4 md:px-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-6">
               {sec.items.map((post) => {
-                const cover = asset(post.images[0]);
+                const cover = asset(post.coverImage || post.images[0]);
                 return (
                   <article
                     key={`${sec.key}-${post.slug}`}
@@ -63,7 +62,7 @@ export function GallerySection({ posts, activeFilter, onSelectPost }) {
                         src={cover}
                         alt={post.title}
                         loading="lazy"
-                        className="w-full h-full object-cover block"
+                        className="w-full h-full object-cover object-center block"
                       />
                     </div>
 
