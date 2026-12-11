@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import projectsData from './data/projects.json';
 import instagramData from './data/instagram.json';
+import { HeroCover } from './components/HeroCover';
 import { Header } from './components/Header';
 import { ArchiveSection } from './components/ArchiveSection';
 import { ProjectDossier } from './components/ProjectDossier';
@@ -8,7 +9,7 @@ import { BitacoraSection } from './components/BitacoraSection';
 import { InfoSection } from './components/InfoSection';
 
 export default function App() {
-  const [viewMode, setViewMode] = useState('index');
+  const [viewMode, setViewMode] = useState('grid');
   const [activeProjectId, setActiveProjectId] = useState(null);
 
   const activeIndex = useMemo(
@@ -26,6 +27,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      {/* Portada 100vh estilo castrovincicosentino.com.ar */}
+      {!activeProject && <HeroCover />}
+
+      {/* Header fijo debajo de la portada */}
       <Header
         viewMode={viewMode}
         onChangeViewMode={setViewMode}

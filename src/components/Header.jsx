@@ -7,6 +7,7 @@ export function Header({ viewMode, onChangeViewMode, activeDossier, onCloseDossi
 
   const navItems = [
     { href: '#archivo', label: 'ARCHIVO' },
+    { href: '#colaboraciones', label: 'COLABORACIONES' },
     { href: '#bitacora', label: 'BITÁCORA IG' },
     { href: '#info', label: 'INFO' },
   ];
@@ -34,11 +35,11 @@ export function Header({ viewMode, onChangeViewMode, activeDossier, onCloseDossi
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/82 backdrop-blur-[2px] border-b border-[#D8D8DC]">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 h-[72px] grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4">
-        {/* Izquierda: Logo compacto + IGNACIO LUCA TOVAGLIARI. en Montserrat Light uppercase tracking-[0.2em] */}
+    <header className="sticky top-0 z-40 bg-white/88 backdrop-blur-[2px] border-b border-[#D8D8DC]">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 h-[72px] grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-4">
+        {/* Izquierda: Monograma compacto + Ignacio Luca Tovagliari. */}
         <a
-          href="#archivo"
+          href="#portada"
           onClick={(e) => {
             if (activeDossier) {
               e.preventDefault();
@@ -47,7 +48,7 @@ export function Header({ viewMode, onChangeViewMode, activeDossier, onCloseDossi
             }
             setMenuOpen(false);
           }}
-          className="inline-flex items-center gap-3.5 justify-self-start"
+          className="inline-flex items-center gap-3 justify-self-start"
         >
           <IltLogo size={34} />
           <span className="brand-signature text-[11px] sm:text-[12px] text-[#222228] whitespace-nowrap">
@@ -55,17 +56,17 @@ export function Header({ viewMode, onChangeViewMode, activeDossier, onCloseDossi
           </span>
         </a>
 
-        {/* Centro: ARCHIVO / BITÁCORA IG / INFO */}
+        {/* Centro: ARCHIVO / COLABORACIONES / BITÁCORA IG / INFO */}
         <nav
           aria-label="Navegación principal"
-          className="hidden md:flex items-center gap-7 justify-self-center"
+          className="hidden lg:flex items-center gap-5 justify-self-center"
         >
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => handleNavClick(item.href)}
-              className="tech-label text-[#6E6E77] hover:bg-[#222228] hover:text-white px-2.5 py-1.5 transition-colors duration-150"
+              className="tech-label text-[#6E6E77] hover:bg-[#222228] hover:text-white px-2.5 py-1.5 transition-colors duration-150 whitespace-nowrap"
             >
               {item.label}
             </a>
@@ -73,7 +74,7 @@ export function Header({ viewMode, onChangeViewMode, activeDossier, onCloseDossi
         </nav>
 
         {/* Derecha: Selector técnico [ ÍNDICE | GRILLA ] */}
-        <div className="hidden md:flex items-center justify-self-end">
+        <div className="hidden lg:flex items-center justify-self-end">
           <div
             role="group"
             aria-label="Selector de vista del archivo"
@@ -107,10 +108,10 @@ export function Header({ viewMode, onChangeViewMode, activeDossier, onCloseDossi
           </div>
         </div>
 
-        {/* Botón móvil */}
+        {/* Botón móvil / tablet */}
         <button
           type="button"
-          className="md:hidden justify-self-end border border-[#222228] p-2 text-[#222228] hover:bg-[#222228] hover:text-white transition-colors duration-150 cursor-pointer"
+          className="lg:hidden justify-self-end border border-[#222228] p-2 text-[#222228] hover:bg-[#222228] hover:text-white transition-colors duration-150 cursor-pointer"
           aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
           onClick={() => setMenuOpen((prev) => !prev)}
         >
@@ -118,9 +119,9 @@ export function Header({ viewMode, onChangeViewMode, activeDossier, onCloseDossi
         </button>
       </div>
 
-      {/* Menú móvil */}
+      {/* Menú móvil / tablet */}
       {menuOpen && (
-        <div className="md:hidden border-t border-[#D8D8DC] bg-white px-5 py-5 flex flex-col gap-4">
+        <div className="lg:hidden border-t border-[#D8D8DC] bg-white px-5 py-5 flex flex-col gap-4">
           <div className="flex flex-col">
             {navItems.map((item) => (
               <a

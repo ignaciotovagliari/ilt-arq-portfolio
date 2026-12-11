@@ -72,8 +72,15 @@ export function BitacoraSection({ posts: staticPosts }) {
               className="sheet-surface flex flex-col group hover:border-[#222228] transition-colors duration-150"
             >
               <div className="px-4 py-2.5 border-b border-[#D8D8DC] flex items-center justify-between gap-2">
-                <span className="tech-label text-[#222228]">{post.series}</span>
-                <span className="tech-label text-[#6E6E77]">{post.date}</span>
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="tech-label text-[#222228] truncate">{post.series}</span>
+                  {post.isCollaboration && (
+                    <span className="tech-label bg-[#222228] text-white px-1.5 py-0.5 shrink-0">
+                      COLAB
+                    </span>
+                  )}
+                </div>
+                <span className="tech-label text-[#6E6E77] shrink-0">{post.date}</span>
               </div>
 
               <div className="aspect-square overflow-hidden bg-white border-b border-[#D8D8DC]">

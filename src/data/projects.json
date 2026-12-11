@@ -1,34 +1,16 @@
 [
   {
     "id": "ARQ-01",
-    "title": "Centro Cultural Libertador",
-    "year": 2024,
-    "category": "Concurso",
-    "location": "Argentina",
-    "area": "2.450 m²",
-    "status": "1° Premio INET 2024",
-    "description": "Proyecto ganador de las Olimpiadas de la Construcción INET 2024 (en colaboración con @vasu.arquitectura). Propone un polo cultural, educativo y paisajístico articulado mediante una plaza pública permeable que integra arquitectura, cultura y paisaje urbano.",
-    "tags": ["Concurso", "Equipamiento Cultural", "Espacio Público", "INET 2024", "@vasu.arquitectura"],
-    "coverImage": "/ig-posts/01-centro-cultural-libertador.jpg",
-    "gallery": [
-      {
-        "url": "/ig-posts/01-centro-cultural-libertador.jpg",
-        "caption": "FIG. 01 — PORTADA DE PROYECTO · CENTRO CULTURAL LIBERTADOR (1° PREMIO INET 2024)",
-        "type": "esquema"
-      }
-    ],
-    "instagramUrl": "https://www.instagram.com/vasu.arquitectura/p/DHdxG3oRYTl/"
-  },
-  {
-    "id": "ARQ-02",
     "title": "Jardín de Infantes, Barracas",
+    "section": "PROYECTOS Y EQUIPAMIENTO",
     "year": 2026,
-    "category": "Equipamiento",
     "location": "Barracas, CABA",
     "area": "980 m²",
     "status": "Proyecto Académico",
-    "description": "Proyecto educativo desarrollado en Arquitectura 1 (FADU UBA · @a1.explora.fadu.uba, en colaboración con @jcu_arq). Pabellones de ladrillo visto y vidrio articulados en torno a patios protegidos, acompañados de documentación técnica de vistas, cortes y detalles.",
-    "tags": ["Arquitectura Escolar", "Ladrillo Visto", "FADU UBA", "Planimetría", "@jcu_arq"],
+    "isCollaboration": true,
+    "collaborators": ["@jcu_arq"],
+    "description": "Proyecto educativo desarrollado en Arquitectura 1 (FADU UBA · @a1.explora.fadu.uba) en colaboración con @jcu_arq. Pabellones de ladrillo visto y vidrio articulados en torno a patios protegidos, acompañados de documentación técnica de vistas, cortes y detalles.",
+    "tags": ["Equipamiento Educativo", "Ladrillo Visto", "FADU UBA", "Planimetría"],
     "coverImage": "/ig-posts/05-jardin-barracas-2.jpg",
     "gallery": [
       {
@@ -45,13 +27,15 @@
     "instagramUrl": "https://www.instagram.com/jcu_arq/p/DgOERQxIOgS/"
   },
   {
-    "id": "ARQ-03",
+    "id": "ARQ-02",
     "title": "Vivienda Unifamiliar de Interés Social",
+    "section": "PROYECTOS Y EQUIPAMIENTO",
     "year": 2026,
-    "category": "Vivienda",
     "location": "CABA, Argentina",
     "area": "135 m²",
     "status": "Proyecto Académico",
+    "isCollaboration": false,
+    "collaborators": [],
     "description": "Proyecto de vivienda unifamiliar de interés social desarrollado en Arquitectura 1 (FADU UBA). Combina un basamento sólido en ladrillo visto con un volumen superior tamizado por parasoles verticales blancos para control climático y privacidad urbana.",
     "tags": ["Vivienda Social", "Ladrillo Visto", "Parasoles Verticales", "FADU UBA"],
     "coverImage": "/ig-posts/02-vivienda-interes-social.jpg",
@@ -65,15 +49,61 @@
     "instagramUrl": "https://www.instagram.com/ilt_arq/p/DbG4B1ND9qU/"
   },
   {
+    "id": "ARQ-03",
+    "title": "Edificio Residencial Navarro 3430",
+    "section": "PROYECTOS Y EQUIPAMIENTO",
+    "year": 2025,
+    "location": "Navarro 3430, CABA",
+    "area": "1.120 m²",
+    "status": "En proceso",
+    "isCollaboration": true,
+    "collaborators": ["@jcu_arq"],
+    "description": "Proyecto de edificio residencial multifamiliar en CABA en colaboración con @jcu_arq. Fachada en hormigón visto y listones verticales de madera que jerarquizan los balcones y regulan el asoleamiento.",
+    "tags": ["Vivienda Colectiva", "Hormigón Visto", "Madera", "CABA"],
+    "coverImage": "/ig-posts/19-edificio-navarro-3430.jpg",
+    "gallery": [
+      {
+        "url": "/ig-posts/19-edificio-navarro-3430.jpg",
+        "caption": "FIG. 01 — VISUALIZACIÓN EXTERIOR · FACHADA SOBRE CALLE NAVARRO 3430",
+        "type": "render"
+      }
+    ],
+    "instagramUrl": "https://www.instagram.com/jcu_arq/p/DHSc_neODqg/"
+  },
+  {
     "id": "ARQ-04",
+    "title": "Centro Cultural Libertador",
+    "section": "CONCURSOS",
+    "year": 2024,
+    "location": "Argentina",
+    "area": "2.450 m²",
+    "status": "1° Premio INET 2024",
+    "isCollaboration": true,
+    "collaborators": ["@vasu.arquitectura"],
+    "description": "Proyecto ganador de las Olimpiadas de la Construcción INET 2024 en colaboración con @vasu.arquitectura. Propone un polo cultural, educativo y paisajístico articulado mediante una plaza pública permeable que integra arquitectura, cultura y paisaje urbano.",
+    "tags": ["Concurso", "1° Premio INET 2024", "Equipamiento Cultural", "Espacio Público"],
+    "coverImage": "/ig-posts/01-centro-cultural-libertador.jpg",
+    "gallery": [
+      {
+        "url": "/ig-posts/01-centro-cultural-libertador.jpg",
+        "caption": "FIG. 01 — PORTADA DE PROYECTO · CENTRO CULTURAL LIBERTADOR (1° PREMIO INET 2024)",
+        "type": "esquema"
+      }
+    ],
+    "instagramUrl": "https://www.instagram.com/vasu.arquitectura/p/DHdxG3oRYTl/"
+  },
+  {
+    "id": "ARQ-05",
     "title": "Proyecto \"NEXO\"",
+    "section": "INTERVENCIONES URBANAS",
     "year": 2026,
-    "category": "Urbano",
     "location": "Buenos Aires, AR",
     "area": "1.600 m²",
     "status": "Mención Honorífica",
-    "description": "Intervención urbana distinguida con Mención Honorífica en concurso etapa facultad (Arquitectura 1 · FADU UBA, en colaboración con @jcu_arq). Pérgola modular y plaza adoquinada que estructuran recorridos peatonales y zonas de permanencia.",
-    "tags": ["Concurso A1", "Mención Honorífica", "Axonometría", "Espacio Urbano", "@jcu_arq"],
+    "isCollaboration": true,
+    "collaborators": ["@jcu_arq"],
+    "description": "Intervención urbana distinguida con Mención Honorífica en concurso etapa facultad (Arquitectura 1 · FADU UBA) en colaboración con @jcu_arq. Pérgola modular y plaza adoquinada que estructuran recorridos peatonales y zonas de permanencia.",
+    "tags": ["Concurso A1", "Mención Honorífica", "Axonometría", "Espacio Urbano"],
     "coverImage": "/ig-posts/12-nexo-2.jpg",
     "gallery": [
       {
@@ -90,39 +120,16 @@
     "instagramUrl": "https://www.instagram.com/jcu_arq/p/DcyluSWIDB_/"
   },
   {
-    "id": "ARQ-05",
-    "title": "Proyecto FADER — Exterior e Interior",
-    "year": 2026,
-    "category": "Vivienda",
-    "location": "Buenos Aires, AR",
-    "area": "640 m²",
-    "status": "En proceso",
-    "description": "Serie de visualización arquitectónica exterior e interior para edificio residencial de tres niveles en hormigón oscuro a escala peatonal, acompañado de estudios interiores de estar-comedor con iluminación natural matutina.",
-    "tags": ["Renders", "Hormigón Oscuro", "Visualización 3D", "Interiorismo"],
-    "coverImage": "/ig-posts/14-fader-exterior.jpg",
-    "gallery": [
-      {
-        "url": "/ig-posts/14-fader-exterior.jpg",
-        "caption": "FIG. 01 — RENDER EXTERIOR · FACHADA EN HORMIGÓN Y ESCALA PEATONAL",
-        "type": "render"
-      },
-      {
-        "url": "/ig-posts/11-fader-interior.jpg",
-        "caption": "FIG. 02 — RENDER INTERIOR · ESTAR-COMEDOR CON LUZ NATURAL",
-        "type": "render"
-      }
-    ],
-    "instagramUrl": "https://www.instagram.com/ilt_arq/p/DcE48xYPCCy/"
-  },
-  {
     "id": "ARQ-06",
     "title": "Exploración Morfológica: Curvas Cónicas",
+    "section": "DETALLES CONSTRUCTIVOS Y PLANIMETRÍA",
     "year": 2026,
-    "category": "Detalle Constructivo",
     "location": "FADU UBA, Buenos Aires",
     "area": "120 m²",
     "status": "Proyecto Académico",
-    "description": "Exploración morfológica y geométrica desarrollada en Sistemas de Representación Geométrica (SRG · Cátedra Misuraca, FADU UBA). Estudia la generación espacial de un pabellón curvo paramétrico a partir de curvas cónicas.",
+    "isCollaboration": false,
+    "collaborators": [],
+    "description": "Exploración morfológica y geométrica desarrollada en Sistemas de Representación Geométrica (SRG · Cátedra Misuraca, FADU UBA). Estudia la generación espacial y trazado de un pabellón curvo paramétrico a partir de curvas cónicas.",
     "tags": ["Curvas Cónicas", "Morfología", "SRG FADU", "@catedramisuraca"],
     "coverImage": "/ig-posts/09-curvas-conicas-concepto.jpg",
     "gallery": [
@@ -141,12 +148,41 @@
   },
   {
     "id": "ARQ-07",
+    "title": "Proyecto FADER — Exterior e Interior",
+    "section": "VISUALIZACIÓN Y PROCESOS",
+    "year": 2026,
+    "location": "Buenos Aires, AR",
+    "area": "640 m²",
+    "status": "En proceso",
+    "isCollaboration": false,
+    "collaborators": [],
+    "description": "Serie de visualización arquitectónica exterior e interior para edificio residencial de tres niveles en hormigón oscuro a escala peatonal, acompañado de estudios interiores de estar-comedor con iluminación natural matutina.",
+    "tags": ["Renders", "Hormigón Oscuro", "Visualización 3D", "Interiorismo"],
+    "coverImage": "/ig-posts/14-fader-exterior.jpg",
+    "gallery": [
+      {
+        "url": "/ig-posts/14-fader-exterior.jpg",
+        "caption": "FIG. 01 — RENDER EXTERIOR · FACHADA EN HORMIGÓN Y ESCALA PEATONAL",
+        "type": "render"
+      },
+      {
+        "url": "/ig-posts/11-fader-interior.jpg",
+        "caption": "FIG. 02 — RENDER INTERIOR · ESTAR-COMEDOR CON LUZ NATURAL",
+        "type": "render"
+      }
+    ],
+    "instagramUrl": "https://www.instagram.com/ilt_arq/p/DcE48xYPCCy/"
+  },
+  {
+    "id": "ARQ-08",
     "title": "Edificio 'Calderón' — Departamento",
+    "section": "VISUALIZACIÓN Y PROCESOS",
     "year": 2025,
-    "category": "Vivienda",
     "location": "CABA, Argentina",
     "area": "78 m²",
     "status": "Construido",
+    "isCollaboration": false,
+    "collaborators": [],
     "description": "Diseño y visualización interior de departamento urbano en Edificio 'Calderón', CABA (by @ilt_arq ~ @nachootova). Estar-comedor de paleta neutra, madera cálida y líneas depuradas pensado para maximizar amplitud y luz natural.",
     "tags": ["Interiorismo", "Remodelación", "Paleta Neutra", "CABA"],
     "coverImage": "/ig-posts/18-edificio-calderon.jpg",
@@ -158,25 +194,5 @@
       }
     ],
     "instagramUrl": "https://www.instagram.com/ilt_arq/p/DQZ3Pqxj-_2/"
-  },
-  {
-    "id": "ARQ-08",
-    "title": "Edificio Residencial Navarro 3430",
-    "year": 2025,
-    "category": "Vivienda",
-    "location": "Navarro 3430, CABA",
-    "area": "1.120 m²",
-    "status": "En proceso",
-    "description": "Proyecto de edificio residencial multifamiliar en CABA (en colaboración con @jcu_arq). Fachada en hormigón visto y listones verticales de madera que jerarquizan los balcones y regulan el asoleamiento.",
-    "tags": ["Vivienda Colectiva", "Hormigón Visto", "Madera", "CABA", "@jcu_arq"],
-    "coverImage": "/ig-posts/19-edificio-navarro-3430.jpg",
-    "gallery": [
-      {
-        "url": "/ig-posts/19-edificio-navarro-3430.jpg",
-        "caption": "FIG. 01 — VISUALIZACIÓN EXTERIOR · FACHADA SOBRE CALLE NAVARRO 3430",
-        "type": "render"
-      }
-    ],
-    "instagramUrl": "https://www.instagram.com/jcu_arq/p/DHSc_neODqg/"
   }
 ]

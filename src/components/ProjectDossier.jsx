@@ -46,11 +46,14 @@ export function ProjectDossier({ project, prevProject, nextProject, onClose, onS
 
   const techRows = [
     { label: 'Código', value: project.id },
+    { label: 'Apartado', value: project.section },
     { label: 'Año', value: String(project.year) },
-    { label: 'Categoría', value: project.category },
     { label: 'Ubicación', value: project.location },
     { label: 'Superficie', value: project.area },
     { label: 'Estado', value: project.status },
+    ...(project.isCollaboration && project.collaborators?.length > 0
+      ? [{ label: 'Colaboración', value: `COLAB: ${project.collaborators.join(', ')}` }]
+      : []),
   ];
 
   return (
@@ -76,7 +79,7 @@ export function ProjectDossier({ project, prevProject, nextProject, onClose, onS
           <div className="lg:col-span-7 sheet-surface p-7 sm:p-10 flex flex-col justify-between gap-6">
             <div>
               <span className="tech-label text-[#6E6E77]">
-                {project.id} · {project.category}
+                {project.id} · {project.section}
               </span>
               <h1 className="font-bold text-3xl sm:text-5xl tracking-[-0.025em] leading-[1.06] text-[#222228] mt-3 mb-6">
                 {project.title}
