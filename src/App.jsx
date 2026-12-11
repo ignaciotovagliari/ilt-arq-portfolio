@@ -41,12 +41,6 @@ export default function App() {
           </>
         )}
       </main>
-
-      <footer className="py-10 text-center">
-        <span className="font-light text-[10px] tracking-[0.22em] uppercase text-[#7A7A80]">
-          Ignacio Luca Tovagliari.
-        </span>
-      </footer>
     </div>
   );
 }

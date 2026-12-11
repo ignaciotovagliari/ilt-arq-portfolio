@@ -28,12 +28,12 @@ export function GallerySection({ posts, onSelectPost }) {
 
   return (
     <section id="proyectos" className="pt-14 pb-28 sm:pt-20 sm:pb-36 scroll-mt-16">
-      <div className="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14">
-        {/* Navegación silenciosa por apartados (solo texto, sin cajas) */}
+      <div className="max-w-[1440px] mx-auto px-6 md:px-16">
+        {/* Línea silenciosa de apartados en texto plano */}
         <div
           role="tablist"
           aria-label="Apartados"
-          className="flex flex-wrap items-center gap-x-6 gap-y-2.5 mb-20 sm:mb-24"
+          className="flex flex-wrap items-center gap-x-7 gap-y-2.5 mb-20 sm:mb-24"
         >
           {['TODO', ...SECTIONS.map((s) => s.key)].map((label) => {
             const isActive = activeFilter === label;
@@ -44,8 +44,8 @@ export function GallerySection({ posts, onSelectPost }) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveFilter(label)}
-                className={`font-medium text-[11px] tracking-[0.16em] uppercase bg-transparent border-0 p-0 cursor-pointer transition-colors duration-200 ${
-                  isActive ? 'text-[#1A1A1E]' : 'text-[#7A7A80] hover:text-[#1A1A1E]'
+                className={`font-medium text-[11px] tracking-[0.18em] uppercase bg-transparent border-0 p-0 cursor-pointer ${
+                  isActive ? 'text-[#1A1A1E]' : 'text-[#8E8E93] hover:text-[#1A1A1E]'
                 }`}
               >
                 {label}
@@ -54,16 +54,15 @@ export function GallerySection({ posts, onSelectPost }) {
           })}
         </div>
 
-        {/* Bloques por apartado con generoso aire vertical */}
-        <div className="space-y-28 sm:space-y-36">
-          {visibleSections.map((sec) => (
-            <div key={sec.key} id={sec.anchor}>
-              <h2 className="font-medium text-[11px] tracking-[0.2em] uppercase text-[#7A7A80] mb-10 m-0">
+        {/* Apartados separados únicamente por aire vertical */}
+        <div>
+          {visibleSections.map((sec, secIdx) => (
+            <div key={sec.key} id={sec.anchor} className={secIdx === 0 ? '' : 'mt-28'}>
+              <h2 className="font-medium text-[11px] tracking-[0.2em] uppercase text-[#8E8E93] mb-10 m-0">
                 {sec.key}
               </h2>
 
-              {/* Grilla de 2 columnas en desktop, 1 en mobile, sin bordes ni tarjetas */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-24">
                 {sec.items.map((post) => {
                   const cover = asset(post.images[0]);
                   return (
@@ -78,23 +77,23 @@ export function GallerySection({ posts, onSelectPost }) {
                           onSelectPost(post);
                         }
                       }}
-                      className="cursor-pointer group"
+                      className="cursor-pointer"
                     >
-                      <div className="aspect-[4/3] w-full overflow-hidden bg-[#E2E2E2]">
+                      <div className="aspect-[4/3] w-full overflow-hidden">
                         <img
                           src={cover}
                           alt={post.title}
                           loading="lazy"
-                          className="w-full h-full object-cover hover:opacity-90 transition-opacity duration-300"
+                          className="w-full h-full object-cover block"
                         />
                       </div>
 
-                      <p className="mt-3.5 mb-0 font-medium text-[12px] tracking-[0.12em] uppercase text-[#1A1A1E] leading-relaxed">
+                      <p className="mt-3.5 mb-0 font-medium text-[11px] tracking-[0.14em] uppercase text-[#1A1A1E] leading-relaxed">
                         <span>{post.title}</span>
                         {post.isCollaboration && post.collaborators?.length > 0 && (
-                          <span className="text-[#7A7A80] font-normal">
+                          <span className="text-[#8E8E93] font-normal">
                             {' '}
-                            / CON {post.collaborators.join(', ')}
+                            / {post.collaborators.join(', ')}
                           </span>
                         )}
                       </p>

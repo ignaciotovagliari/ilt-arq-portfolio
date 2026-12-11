@@ -2,19 +2,19 @@ import React from 'react';
 import { IltLogo } from './IltLogo';
 
 export function Header({ activePost, onClosePost }) {
-  const handleNavigate = (href) => {
+  const handleInfoClick = () => {
     if (activePost) {
       onClosePost();
       setTimeout(() => {
-        const el = document.querySelector(href);
+        const el = document.getElementById('info');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 40);
     }
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#EAEAEA]/95 backdrop-blur-[2px]">
-      <div className="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 h-16 flex items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 bg-[#EAEAEA]/95">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-16 h-16 flex items-center justify-between gap-6">
         <a
           href="#portada"
           onClick={(e) => {
@@ -25,23 +25,16 @@ export function Header({ activePost, onClosePost }) {
             }
           }}
           aria-label="Inicio ILT ARQ"
-          className="inline-flex items-center hover:opacity-75 transition-opacity duration-200"
+          className="inline-flex items-center"
         >
-          <IltLogo size={28} />
+          <IltLogo size={26} />
         </a>
 
-        <nav aria-label="Navegación principal" className="flex items-center gap-6 sm:gap-9">
-          <a
-            href="#proyectos"
-            onClick={() => handleNavigate('#proyectos')}
-            className="font-normal text-[11px] tracking-[0.15em] uppercase text-[#7A7A80] hover:text-[#1A1A1E] transition-colors duration-200"
-          >
-            PROYECTOS
-          </a>
+        <nav aria-label="Navegación principal" className="flex items-center gap-8">
           <a
             href="#info"
-            onClick={() => handleNavigate('#info')}
-            className="font-normal text-[11px] tracking-[0.15em] uppercase text-[#7A7A80] hover:text-[#1A1A1E] transition-colors duration-200"
+            onClick={handleInfoClick}
+            className="font-normal text-[11px] tracking-[0.18em] uppercase text-[#8E8E93] hover:text-[#1A1A1E]"
           >
             INFO
           </a>
@@ -49,9 +42,9 @@ export function Header({ activePost, onClosePost }) {
             href="https://www.instagram.com/ilt_arq/"
             target="_blank"
             rel="noreferrer"
-            className="font-normal text-[11px] tracking-[0.15em] uppercase text-[#7A7A80] hover:text-[#1A1A1E] transition-colors duration-200"
+            className="font-normal text-[11px] tracking-[0.18em] uppercase text-[#8E8E93] hover:text-[#1A1A1E]"
           >
-            INSTAGRAM
+            @ILT_ARQ
           </a>
         </nav>
       </div>
