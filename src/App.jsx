@@ -1,61 +1,42 @@
 import React, { useMemo, useState } from 'react';
-import projectsData from './data/projects.json';
-import instagramData from './data/instagram.json';
+import postsData from './data/posts.json';
 import { HeroCover } from './components/HeroCover';
 import { Header } from './components/Header';
-import { ArchiveSection } from './components/ArchiveSection';
-import { ProjectDossier } from './components/ProjectDossier';
-import { BitacoraSection } from './components/BitacoraSection';
+import { GallerySection } from './components/GallerySection';
+import { PostView } from './components/PostView';
 import { InfoSection } from './components/InfoSection';
 
 export default function App() {
-  const [viewMode, setViewMode] = useState('grid');
-  const [activeProjectId, setActiveProjectId] = useState(null);
+  const [activeSlug, setActiveSlug] = useState(null);
 
   const activeIndex = useMemo(
-    () => projectsData.findIndex((p) => p.id === activeProjectId),
-    [activeProjectId]
+    () => postsData.findIndex((p) => p.slug === activeSlug),
+    [activeSlug]
   );
 
-  const activeProject = activeIndex >= 0 ? projectsData[activeIndex] : null;
-  const prevProject =
-    activeIndex >= 0
-      ? projectsData[(activeIndex - 1 + projectsData.length) % projectsData.length]
-      : null;
-  const nextProject =
-    activeIndex >= 0 ? projectsData[(activeIndex + 1) % projectsData.length] : null;
+  const activePost = activeIndex >= 0 ? postsData[activeIndex] : null;
+  const prevPost =
+    activeIndex >= 0 ? postsData[(activeIndex - 1 + postsData.length) % postsData.length] : null;
+  const nextPost = activeIndex >= 0 ? postsData[(activeIndex + 1) % postsData.length] : null;
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Portada 100vh estilo castrovincicosentino.com.ar */}
-      {!activeProject && <HeroCover />}
+      {!activePost && <HeroCover />}
 
-      {/* Header fijo debajo de la portada */}
-      <Header
-        viewMode={viewMode}
-        onChangeViewMode={setViewMode}
-        activeDossier={Boolean(activeProject)}
-        onCloseDossier={() => setActiveProjectId(null)}
-      />
+      <Header activePost={Boolean(activePost)} onClosePost={() => setActiveSlug(null)} />
 
       <main className="flex-1">
-        {activeProject ? (
-          <ProjectDossier
-            project={activeProject}
-            prevProject={prevProject}
-            nextProject={nextProject}
-            onClose={() => setActiveProjectId(null)}
-            onSelectProject={(proj) => setActiveProjectId(proj.id)}
+        {activePost ? (
+          <PostView
+            post={activePost}
+            prevPost={prevPost}
+            nextPost={nextPost}
+            onClose={() => setActiveSlug(null)}
+            onSelectPost={(post) => setActiveSlug(post.slug)}
           />
         ) : (
           <>
-            <ArchiveSection
-              projects={projectsData}
-              viewMode={viewMode}
-              onChangeViewMode={setViewMode}
-              onSelectProject={(proj) => setActiveProjectId(proj.id)}
-            />
-            <BitacoraSection posts={instagramData} />
+            <GallerySection posts={postsData} onSelectPost={(post) => setActiveSlug(post.slug)} />
             <InfoSection />
           </>
         )}
@@ -66,9 +47,7 @@ export default function App() {
           <span className="brand-signature text-[11px] text-[#1A1A1E]">
             ILT / ARQ. — Ignacio Luca Tovagliari.
           </span>
-          <span className="tech-label text-[#66666A]">
-            Archivo de Arquitectura · FADU UBA · Buenos Aires
-          </span>
+          <span className="tech-label text-[#66666A]">Buenos Aires · Argentina</span>
         </div>
       </footer>
     </div>
