@@ -54,7 +54,7 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span>ILT_ARQ · IGNACIO TOVAGLIARI — ARCHIVO DE ARQUITECTURA</span>
+          <span>ILT_ARQ · IGNACIO LUCA TOVAGLIARI — ARCHIVO DE ARQUITECTURA</span>
           <span>MAESTRO MAYOR DE OBRAS · FADU UBA · BUENOS AIRES</span>
         </div>
       </footer>

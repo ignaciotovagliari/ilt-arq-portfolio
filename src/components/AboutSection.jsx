@@ -64,7 +64,7 @@ export function AboutSection() {
             </p>
             <div className="about-body">
               <p>
-                Soy <strong>Ignacio Tovagliari</strong>, Maestro Mayor de Obras y estudiante de
+                Soy <strong>Ignacio Luca Tovagliari</strong>, Maestro Mayor de Obras y estudiante de
                 Arquitectura en la Facultad de Arquitectura, Diseño y Urbanismo de la Universidad de
                 Buenos Aires (<strong>FADU UBA</strong>).
               </p>

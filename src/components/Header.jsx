@@ -16,10 +16,10 @@ export function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <a href="#inicio" className="brand-link" onClick={() => setMenuOpen(false)}>
-          <IltLogo size={38} />
+          <IltLogo size={42} />
           <div className="brand-text">
             <span className="brand-name">ILT_ARQ</span>
-            <span className="brand-sub">Ignacio Tovagliari · Archivo</span>
+            <span className="brand-sub">Ignacio Luca Tovagliari</span>
           </div>
         </a>
 
