@@ -5,12 +5,12 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ArchiveSection } from './components/ArchiveSection';
 import { EssaysSection } from './components/EssaysSection';
-import { AboutSection } from './components/AboutSection';
-import { ContactSection } from './components/ContactSection';
+import { InfoSection } from './components/InfoSection';
 import { ProjectModal } from './components/ProjectModal';
 import { EssayModal } from './components/EssayModal';
 
 export default function App() {
+  const [viewMode, setViewMode] = useState('grid');
   const [selectedProject, setSelectedProject] = useState(null);
   const [selectedEssay, setSelectedEssay] = useState(null);
 
@@ -37,25 +37,34 @@ export default function App() {
   );
 
   return (
-    <>
-      <Header />
-      <main>
+    <div className="min-h-screen flex flex-col">
+      <Header viewMode={viewMode} onChangeViewMode={setViewMode} />
+
+      <main className="flex-1">
         <Hero
           featuredProject={featuredProject}
           onSelectProject={setSelectedProject}
           totalProjects={PROJECTS.length}
           totalEssays={ESSAYS.length}
         />
-        <ArchiveSection projects={PROJECTS} onSelectProject={setSelectedProject} />
+        <ArchiveSection
+          projects={PROJECTS}
+          viewMode={viewMode}
+          onChangeViewMode={setViewMode}
+          onSelectProject={setSelectedProject}
+        />
         <EssaysSection essays={ESSAYS} onSelectEssay={setSelectedEssay} />
-        <AboutSection />
-        <ContactSection />
+        <InfoSection />
       </main>
 
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <span>ILT_ARQ · IGNACIO LUCA TOVAGLIARI — ARCHIVO DE ARQUITECTURA</span>
-          <span>MAESTRO MAYOR DE OBRAS · FADU UBA · BUENOS AIRES</span>
+      <footer className="bg-white border-t border-[#D8D8DC] py-6">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <span className="font-light tracking-[0.2em] text-xs text-[#222228]">
+            ILT / ARQ. — Ignacio Luca Tovagliari.
+          </span>
+          <span className="tech-label text-[#6E6E77]">
+            Archivo de Arquitectura · MMO · FADU UBA · Buenos Aires
+          </span>
         </div>
       </footer>
 
@@ -70,6 +79,6 @@ export default function App() {
         onClose={() => setSelectedEssay(null)}
         onNavigate={handleNavigateEssay}
       />
-    </>
+    </div>
   );
 }
