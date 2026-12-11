@@ -3,6 +3,7 @@ import postsData from './data/posts.json';
 import { HeroCover } from './components/HeroCover';
 import { Header } from './components/Header';
 import { GallerySection } from './components/GallerySection';
+import { KreaSection } from './components/KreaSection';
 import { PostView } from './components/PostView';
 import { InfoSection } from './components/InfoSection';
 import { CadCursor } from './components/CadCursor';
@@ -424,6 +425,7 @@ export default function App() {
               activeFilter={activeFilter}
               onSelectPost={handleSelectPost}
             />
+            <KreaSection />
             <InfoSection />
           </>
         )}
