@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2 } from 'lucide-react';
 import { Lightbox } from './Lightbox';
+import { asset } from '../utils/asset';
 
 export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
   const [lightboxIndex, setLightboxIndex] = useState(null);
@@ -13,7 +14,7 @@ export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
   if (!post) return null;
 
   const lightboxItems = post.images.map((url, idx) => ({
-    url,
+    url: asset(url),
     caption: `${post.title} — ${idx + 1} / ${post.images.length}`,
     type: `${idx + 1} / ${post.images.length}`,
   }));
@@ -102,7 +103,7 @@ export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
                   className="relative overflow-hidden bg-white cursor-zoom-in group flex justify-center"
                 >
                   <img
-                    src={url}
+                    src={asset(url)}
                     alt={`${post.title} — imagen ${idx + 1} de ${post.images.length}`}
                     loading={idx === 0 ? 'eager' : 'lazy'}
                     className="w-full max-h-[82vh] object-contain block"

@@ -1,4 +1,5 @@
 import React from 'react';
+import { asset } from '../utils/asset';
 
 /**
  * Logo oficial de ILT_ARQ (Ignacio Luca Tovagliari).
@@ -6,7 +7,7 @@ import React from 'react';
 export function IltLogo({ size = 42 }) {
   return (
     <img
-      src="/images/logo-mark.png"
+      src={asset('/images/logo-mark.png')}
       alt="ILT ARQ — Ignacio Luca Tovagliari"
       width={size}
       height={size}

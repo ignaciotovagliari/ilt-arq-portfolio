@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowDown } from 'lucide-react';
+import { asset } from '../utils/asset';
 
 export function HeroCover() {
   const handleScrollToWorks = () => {
@@ -16,7 +17,7 @@ export function HeroCover() {
       className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-[#1A1A1E]"
     >
       <img
-        src="/hero-jardin.jpg"
+        src={asset('/hero-jardin.jpg')}
         alt="Jardín de Infantes Barracas — Ignacio Luca Tovagliari"
         className="absolute inset-0 w-full h-full object-cover object-center"
       />
@@ -27,7 +28,7 @@ export function HeroCover() {
         <h1 className="sr-only">ILT / ARQ. — Ignacio Luca Tovagliari.</h1>
 
         <img
-          src="/logo-hero.png"
+          src={asset('/logo-hero.png')}
           alt="ILT ARQ. — Ignacio Luca Tovagliari."
           className="w-52 sm:w-64 md:w-72 h-auto object-contain select-none"
           style={{

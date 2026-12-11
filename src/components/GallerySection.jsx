@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { asset } from '../utils/asset';
 
 const GALLERY_SECTIONS = [
   { key: 'PROYECTOS', anchor: 'proyectos' },
@@ -85,7 +86,7 @@ export function GallerySection({ posts, onSelectPost }) {
               {/* Grilla visual 3 columnas desktop / 1 mobile */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
                 {sec.items.map((post) => {
-                  const cover = post.images[0];
+                  const cover = asset(post.images[0]);
                   const count = post.images.length;
                   return (
                     <article
