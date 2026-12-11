@@ -7,7 +7,7 @@ export function HeroCover() {
     <section
       id="portada"
       aria-label="Portada ILT ARQ"
-      className="relative h-screen w-full overflow-hidden bg-white border-b border-[#0E0E10] flex flex-col items-center justify-center select-none"
+      className="relative h-[100dvh] min-h-[560px] w-full overflow-hidden bg-white border-b border-[#0E0E10] flex flex-col items-center justify-center select-none"
     >
       <h1 className="sr-only">ILT / ARQ. — Ignacio Luca Tovagliari.</h1>
 
@@ -27,49 +27,42 @@ export function HeroCover() {
       {/* Acento geométrico negro sólido en el borde superior izquierdo */}
       <div
         aria-hidden="true"
-        className="absolute top-0 left-0 bg-[#0E0E10]"
-        style={{ width: '11%', height: '14%' }}
+        className="absolute top-0 left-0 w-[11%] h-[14%] bg-[#0E0E10]"
       />
 
       {/* Bloque negro sólido en el cuadrante inferior derecho (liberando el centro) */}
       <div
         aria-hidden="true"
-        className="absolute bg-[#0E0E10]"
-        style={{
-          left: '76%',
-          top: '72%',
-          right: 0,
-          bottom: 0,
-        }}
+        className="absolute left-[76%] top-[72%] right-0 bottom-0 bg-[#0E0E10]"
       />
 
-      {/* Grilla arquitectónica asimétrica de 1px (#0E0E10) rodeando el espacio central */}
+      {/* Grilla arquitectónica asimétrica de 1px (#0E0E10) en porcentajes puros */}
       <div
         aria-hidden="true"
-        className="absolute top-0 bottom-0 w-px bg-[#0E0E10]"
-        style={{ left: '11%' }}
+        className="absolute top-0 bottom-0 left-[11%] w-px bg-[#0E0E10]"
       />
       <div
         aria-hidden="true"
-        className="absolute top-0 bottom-0 w-px bg-[#0E0E10]"
-        style={{ left: '76%' }}
+        className="absolute top-0 bottom-0 left-[76%] w-px bg-[#0E0E10]"
       />
       <div
         aria-hidden="true"
-        className="absolute left-0 right-0 h-px bg-[#0E0E10]"
-        style={{ top: '14%' }}
+        className="absolute left-0 right-0 top-[14%] h-px bg-[#0E0E10]"
       />
       <div
         aria-hidden="true"
-        className="absolute left-0 right-0 h-px bg-[#0E0E10]"
-        style={{ top: '72%' }}
+        className="absolute left-0 right-0 top-[72%] h-px bg-[#0E0E10]"
       />
 
-      {/* Bloque central: Logo íntegro y nombre con exactamente el mismo ancho de borde a borde */}
-      <div className="relative z-10 inline-flex flex-col items-stretch w-fit">
-        <IltLogo size={1} color="#0E0E10" className="w-full h-auto block" />
-        <p className="mt-3 mb-0 whitespace-nowrap font-light text-[12px] tracking-[0.22em] text-[#0E0E10] leading-none">
-          Ignacio Luca Tovagliari<span className="tracking-normal">.</span>
+      {/* Bloque central de ancho fijo estable: Logo 100% + Nombre en Montserrat Medium borde a borde */}
+      <div className="relative z-10 w-[230px] sm:w-[270px] flex flex-col items-stretch">
+        <IltLogo size={null} color="#0E0E10" className="w-full h-auto block" />
+        <p className="mt-3 mb-0 w-full flex justify-between items-baseline whitespace-nowrap font-medium text-[13px] sm:text-[14px] tracking-[0.08em] text-[#0E0E10] leading-none">
+          <span>Ignacio</span>
+          <span>Luca</span>
+          <span>
+            Tovagliari<span className="tracking-normal">.</span>
+          </span>
         </p>
       </div>
     </section>
