@@ -236,7 +236,7 @@ export function ArchiveSection({ projects, viewMode, onChangeViewMode, onSelectP
                   /* ================= VISTA ÍNDICE POR APARTADO ================= */
                   <div className="bg-white border-x border-b border-[#D8D8DC]">
                     {/* Cabecera tabla desktop */}
-                    <div className="hidden md:grid md:grid-cols-[96px_minmax(0,1.7fr)_190px_170px_74px_34px] items-center gap-4 px-5 py-3 border-b border-[#D8D8DC] bg-white">
+                    <div className="hidden md:grid md:grid-cols-[90px_minmax(0,1.6fr)_235px_155px_70px_30px] items-center gap-4 px-5 py-3 border-b border-[#D8D8DC] bg-white">
                       <span className="tech-label text-[#6E6E77]">Código</span>
                       <span className="tech-label text-[#6E6E77]">Proyecto</span>
                       <span className="tech-label text-[#6E6E77]">Colaboración</span>
@@ -267,7 +267,7 @@ export function ArchiveSection({ projects, viewMode, onChangeViewMode, onSelectP
                           className="border-b border-[#D8D8DC] last:border-b-0 px-4 sm:px-5 py-4 cursor-pointer transition-colors duration-150 hover:bg-[#222228] hover:text-white group"
                         >
                           {/* Desktop */}
-                          <div className="hidden md:grid md:grid-cols-[96px_minmax(0,1.7fr)_190px_170px_74px_34px] items-center gap-4">
+                          <div className="hidden md:grid md:grid-cols-[90px_minmax(0,1.6fr)_235px_155px_70px_30px] items-center gap-4">
                             <span className="tech-label text-[#6E6E77] group-hover:text-white/75">
                               {project.id}
                             </span>

@@ -33,7 +33,7 @@ export function HeroCover() {
           alt="ILT ARQ."
           className="w-24 h-24 sm:w-28 sm:h-28 object-contain select-none"
           style={{
-            filter: 'invert(1) contrast(1.25)',
+            filter: 'invert(1) contrast(1.45) brightness(1.12)',
             mixBlendMode: 'screen',
           }}
         />
