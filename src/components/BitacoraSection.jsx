@@ -35,7 +35,7 @@ export function BitacoraSection({ posts: staticPosts }) {
   return (
     <section id="bitacora" className="py-16 sm:py-20 border-b border-[#D8D8DC]">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#222228] mb-10">
+        <div className="bg-white border border-[#D8D8DC] border-b-[#222228] p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <span className="tech-label text-[#6E6E77]">
               02 / Bitácora IG · {String(posts.length).padStart(2, '0')} Publicaciones Reales

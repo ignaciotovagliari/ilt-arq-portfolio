@@ -64,8 +64,8 @@ export function ArchiveSection({ projects, viewMode, onChangeViewMode, onSelectP
   return (
     <section id="archivo" className="py-12 sm:py-16 lg:py-20 border-b border-[#D8D8DC]">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Cabecera del Archivo */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#222228]">
+        {/* Cabecera del Archivo sobre superficie blanca limpia */}
+        <div className="bg-white border border-[#D8D8DC] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b-[#222228]">
           <div>
             <span className="tech-label text-[#6E6E77]">
               01 / Archivo de Arquitectura · {String(projects.length).padStart(2, '0')} Registros
@@ -355,7 +355,7 @@ export function ArchiveSection({ projects, viewMode, onChangeViewMode, onSelectP
                 </div>
 
                 {/* Pie técnico debajo: id, título y año en Montserrat Medium */}
-                <div className="pt-3 bg-white/85 px-1 pb-1 border-b border-[#D8D8DC] group-hover:border-[#222228] transition-colors duration-150">
+                <div className="pt-3 bg-white px-3 pb-3 border-x border-b border-[#D8D8DC] group-hover:border-[#222228] transition-colors duration-150">
                   <div className="flex items-center justify-between gap-2">
                     <span className="tech-label text-[#6E6E77] group-hover:text-[#222228] transition-colors duration-150">
                       {project.id}
