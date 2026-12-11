@@ -5,8 +5,8 @@ const SECTIONS = [
   { key: 'PROYECTOS', anchor: 'sec-proyectos' },
   { key: 'CONCURSOS', anchor: 'sec-concursos' },
   { key: 'URBANO', anchor: 'sec-urbano' },
-  { key: 'DETALLES', anchor: 'sec-detalles' },
-  { key: 'COLABORACIONES', anchor: 'sec-colaboraciones', isCollab: true },
+  { key: 'EXPLORACIONES MORFOLÓGICAS', anchor: 'sec-exploraciones-morfologicas' },
+  { key: 'RENDERS', anchor: 'sec-renders' },
 ];
 
 export function GallerySection({ posts, activeFilter, onSelectPost }) {
@@ -16,9 +16,9 @@ export function GallerySection({ posts, activeFilter, onSelectPost }) {
 
     return list
       .map((sec) => {
-        const items = sec.isCollab
-          ? posts.filter((p) => p.isCollaboration)
-          : posts.filter((p) => p.section === sec.key);
+        const items = posts.filter((p) =>
+          Array.isArray(p.sections) ? p.sections.includes(sec.key) : p.section === sec.key
+        );
         return { ...sec, items };
       })
       .filter((sec) => sec.items.length > 0);

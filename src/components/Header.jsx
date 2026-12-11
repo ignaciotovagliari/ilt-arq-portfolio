@@ -1,7 +1,14 @@
 import React from 'react';
 import { IltLogo } from './IltLogo';
 
-const FILTER_LABELS = ['TODO', 'PROYECTOS', 'CONCURSOS', 'URBANO', 'DETALLES', 'COLABORACIONES'];
+const FILTER_LABELS = [
+  'TODO',
+  'PROYECTOS',
+  'CONCURSOS',
+  'URBANO',
+  'EXPLORACIONES MORFOLÓGICAS',
+  'RENDERS',
+];
 
 export function Header({ activeFilter, onChangeFilter, activePost, onClosePost }) {
   const handleSelectFilter = (label) => {
