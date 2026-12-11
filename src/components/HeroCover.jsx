@@ -27,24 +27,20 @@ export function HeroCover() {
 
       {/* Bloque centrado vertical y horizontalmente */}
       <div className="relative z-10 px-6 py-12 flex flex-col items-center text-center max-w-[680px]">
-        {/* Logo ILT / ARQ. calado en blanco puro sin caja de fondo */}
+        <h1 className="sr-only">ILT / ARQ. — Ignacio Luca Tovagliari.</h1>
+
+        {/* Logo principal PNG transparente convertido a blanco puro (#FFFFFF) sobre la foto */}
         <img
-          src="/images/logo-mark.png"
-          alt="ILT ARQ."
-          className="w-24 h-24 sm:w-28 sm:h-28 object-contain select-none"
+          src="/logo-hero.png"
+          alt="ILT ARQ. — Ignacio Luca Tovagliari."
+          className="w-52 sm:w-64 md:w-72 h-auto object-contain select-none"
           style={{
-            filter: 'invert(1) contrast(1.45) brightness(1.12)',
-            mixBlendMode: 'screen',
+            filter: 'brightness(0) invert(1)',
           }}
         />
 
-        {/* Nombre en blanco, Montserrat Light (300), tracking-[0.25em] */}
-        <h1 className="mt-7 font-light tracking-[0.25em] text-base sm:text-xl text-white m-0">
-          Ignacio Luca Tovagliari.
-        </h1>
-
         {/* Bajada técnica en blanco, Montserrat Medium mayúsculas */}
-        <p className="mt-3.5 font-medium text-[11px] sm:text-xs tracking-[0.22em] uppercase text-white/90 m-0">
+        <p className="mt-7 font-medium text-[11px] sm:text-xs tracking-[0.22em] uppercase text-white/90 m-0">
           Proyecto | Representación | Archivo
         </p>
 
@@ -52,7 +48,7 @@ export function HeroCover() {
         <button
           type="button"
           onClick={handleScrollToWorks}
-          className="mt-10 border border-white bg-transparent text-white font-medium text-[11px] tracking-[0.22em] uppercase px-8 py-3.5 cursor-pointer hover:bg-white hover:text-[#222228] transition-colors duration-150 inline-flex items-center gap-2.5"
+          className="mt-9 border border-white bg-transparent text-white font-medium text-[11px] tracking-[0.22em] uppercase px-8 py-3.5 cursor-pointer hover:bg-white hover:text-[#222228] transition-colors duration-150 inline-flex items-center gap-2.5"
         >
           TRABAJOS
           <ArrowDown size={13} />
