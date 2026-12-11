@@ -54,16 +54,9 @@ export function HeroCover() {
         className="absolute left-0 right-0 top-[72%] h-px bg-[#0E0E10]"
       />
 
-      {/* Bloque central de ancho fijo estable: Logo 100% + Nombre en Montserrat Medium borde a borde */}
-      <div className="relative z-10 w-[230px] sm:w-[270px] flex flex-col items-stretch">
-        <IltLogo size={null} color="#0E0E10" className="w-full h-auto block" />
-        <p className="mt-3 mb-0 w-full flex justify-between items-baseline whitespace-nowrap font-medium text-[13px] sm:text-[14px] tracking-[0.08em] text-[#0E0E10] leading-none">
-          <span>Ignacio</span>
-          <span>Luca</span>
-          <span>
-            Tovagliari<span className="tracking-normal">.</span>
-          </span>
-        </p>
+      {/* Bloque central de ancho fijo estable: Logo + Nombre como única pieza vectorial SVG */}
+      <div className="relative z-10 w-[230px] sm:w-[270px]">
+        <IltLogo size={null} color="#0E0E10" showName className="w-full h-auto block" />
       </div>
     </section>
   );

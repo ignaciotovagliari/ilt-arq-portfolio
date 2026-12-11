@@ -1,20 +1,38 @@
 import React, { useId } from 'react';
 
 /**
- * Monograma geométrico vectorial SVG fiel a ILT / ARQ.:
- * bloque ortogonal con i, L, t calada y sello ΛRQ. inferior derecho.
+ * Monograma geométrico vectorial SVG fiel a ILT / ΛRQ.:
+ * - Columna izquierda de la "i" con punto circular calado
+ * - Escuadra "L"
+ * - Bloque superior derecho con "t" calada en blanco
+ * - Sello inferior derecho con letra griega Lambda mayúscula: "ΛRQ." (\u039B)
+ * - Opcionalmente incluye "Ignacio Luca Tovagliari." dentro del mismo viewBox
+ *   con textLength="100" lengthAdjust="spacing" para escalar como una única pieza gráfica.
  */
-export function IltLogo({ size = 24, color = '#0E0E10', className = '' }) {
+export function IltLogo({
+  size = 24,
+  color = '#0E0E10',
+  showName = false,
+  className = '',
+}) {
   const maskId = `arq-cutout-${useId().replace(/:/g, '')}`;
-  const sizeProps = size != null ? { width: size, height: size } : {};
+  const viewBox = showName ? '0 0 100 109.5' : '0 0 100 100';
+  const sizeProps =
+    size != null
+      ? { width: size, height: showName ? Math.round(size * 1.095) : size }
+      : {};
 
   return (
     <svg
       {...sizeProps}
-      viewBox="0 0 100 100"
+      viewBox={viewBox}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="ILT ARQ."
+      aria-label={
+        showName
+          ? 'ILT ΛRQ. — Ignacio Luca Tovagliari.'
+          : 'ILT ΛRQ.'
+      }
       className={className}
       style={{ display: 'block', flexShrink: 0 }}
     >
@@ -38,20 +56,20 @@ export function IltLogo({ size = 24, color = '#0E0E10', className = '' }) {
         fill={color}
       />
 
-      {/* Sello inferior derecho ARQ. con tipografía calada */}
+      {/* Sello inferior derecho ΛRQ. con letra griega Lambda (\u039B) calada */}
       <mask id={maskId}>
         <rect x="70.5" y="90" width="29.5" height="10" fill="white" />
         <text
-          x="85.2"
-          y="97.4"
+          x="85.25"
+          y="97.5"
           textAnchor="middle"
           fill="black"
           fontFamily="Montserrat, sans-serif"
-          fontSize="7.4"
+          fontSize="7.5"
           fontWeight="600"
-          letterSpacing="0.4"
+          letterSpacing="0.35"
         >
-          ARQ.
+          {'\u039BRQ.'}
         </text>
       </mask>
       <rect
@@ -62,6 +80,22 @@ export function IltLogo({ size = 24, color = '#0E0E10', className = '' }) {
         fill={color}
         mask={`url(#${maskId})`}
       />
+
+      {/* Nombre integrado dentro del mismo SVG para escalar exactamente al ancho del bloque */}
+      {showName && (
+        <text
+          x="0"
+          y="107"
+          textLength="100"
+          lengthAdjust="spacing"
+          fill={color}
+          fontFamily="Montserrat, sans-serif"
+          fontSize="5.2"
+          fontWeight="500"
+        >
+          Ignacio Luca Tovagliari.
+        </text>
+      )}
     </svg>
   );
 }
