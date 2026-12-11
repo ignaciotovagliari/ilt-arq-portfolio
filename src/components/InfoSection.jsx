@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const CONTACT_EMAIL = 'contacto@iltarq.com';
+const CONTACT_EMAIL = 'ignaciotovagliari@gmail.com';
 
 export function InfoSection() {
   const [copied, setCopied] = useState(false);
