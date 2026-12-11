@@ -59,11 +59,18 @@ function RevealPlate({ src, alt, eager, onClick }) {
   );
 }
 
-export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
-  const [lightboxIndex, setLightboxIndex] = useState(null);
-
+export function PostView({
+  post,
+  prevPost,
+  nextPost,
+  lightboxIndex,
+  onOpenLightbox,
+  onCloseLightbox,
+  onChangeLightboxIndex,
+  onBack,
+  onSelectPost,
+}) {
   useEffect(() => {
-    setLightboxIndex(null);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [post?.slug]);
 
@@ -78,7 +85,7 @@ export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
         <div className="max-w-5xl mx-auto">
           <button
             type="button"
-            onClick={onClose}
+            onClick={onBack}
             className="font-normal text-[10px] tracking-[0.18em] uppercase text-[var(--muted)] hover:text-[var(--bg)] bg-transparent border-0 p-0 cursor-pointer"
           >
             ← VOLVER
@@ -140,7 +147,7 @@ export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
               src={asset(url)}
               alt={`${post.title} — ${idx + 1}`}
               eager={idx === 0}
-              onClick={() => setLightboxIndex(idx)}
+              onClick={() => onOpenLightbox(idx)}
             />
           ))}
         </div>
@@ -181,8 +188,8 @@ export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
           images={lightboxImages}
           title={post.title}
           currentIndex={lightboxIndex}
-          onClose={() => setLightboxIndex(null)}
-          onChangeIndex={setLightboxIndex}
+          onClose={onCloseLightbox}
+          onChangeIndex={onChangeLightboxIndex}
         />
       )}
     </article>

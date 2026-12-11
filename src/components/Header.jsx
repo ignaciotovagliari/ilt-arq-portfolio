@@ -13,26 +13,18 @@ export function Header({
   activeFilter,
   onChangeFilter,
   activePost,
-  onClosePost,
+  onNavigateHome,
+  onNavigateInfo,
   inverted,
   onTogglePolarity,
 }) {
   const handleSelectFilter = (label) => {
     onChangeFilter(label);
     if (activePost) {
-      onClosePost();
-    }
-    setTimeout(() => {
-      const el = document.getElementById('proyectos');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 30);
-  };
-
-  const handleInfoClick = () => {
-    if (activePost) {
-      onClosePost();
+      onNavigateHome({ scrollToProjects: true });
+    } else {
       setTimeout(() => {
-        const el = document.getElementById('info');
+        const el = document.getElementById('proyectos');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 30);
     }
@@ -43,13 +35,10 @@ export function Header({
       <div className="w-full px-4 md:px-8 min-h-12 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         {/* Izquierda: monograma SVG compacto */}
         <a
-          href="#portada"
+          href="#/"
           onClick={(e) => {
-            if (activePost) {
-              e.preventDefault();
-              onClosePost();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+            e.preventDefault();
+            onNavigateHome({ scrollToTop: true });
           }}
           aria-label="Inicio ILT ΛRQ."
           className="inline-flex items-center shrink-0"
@@ -84,8 +73,11 @@ export function Header({
         {/* Derecha: INFO, @ILT_ARQ e interruptor de polaridad INVERTIR */}
         <div className="order-2 md:order-3 flex items-center gap-3 shrink-0">
           <a
-            href="#info"
-            onClick={handleInfoClick}
+            href="#/info"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateInfo();
+            }}
             className="font-normal text-[10px] tracking-[0.18em] uppercase text-[var(--fg)] px-1.5 py-0.5 hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors duration-150"
           >
             INFO

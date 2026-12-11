@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { asset } from '../utils/asset';
 
 const SECTIONS = [
@@ -8,38 +8,95 @@ const SECTIONS = [
   { key: 'RENDERS', anchor: 'sec-renders' },
 ];
 
+const LONG_PRESS_MS = 200;
+const MOVE_CANCEL_PX = 10;
+
 function ProjectCard({ post, onSelectPost }) {
   const previewSlides = useMemo(() => {
     const first = post.coverImage || post.images[0];
-    const rest = post.coverImage ? post.images.slice(1) : post.images.slice(1);
+    const rest = post.images.slice(1);
     return [first, ...rest].slice(0, 6).map((src) => asset(src));
   }, [post]);
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [isScrubbing, setIsScrubbing] = useState(false);
-  const preloadedRef = useRef(false);
 
+  const frameRef = useRef(null);
+  const preloadedRef = useRef(false);
+  const touchTimerRef = useRef(null);
+  const touchStartRef = useRef({ x: 0, y: 0 });
+  const lastTouchXRef = useRef(0);
+  const touchScrubbingRef = useRef(false);
+  const suppressClickRef = useRef(false);
+
+  const preloadSlides = () => {
+    if (preloadedRef.current || previewSlides.length <= 1) return;
+    preloadedRef.current = true;
+    previewSlides.slice(1).forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  };
+
+  const updateSlideFromClientX = (clientX) => {
+    const node = frameRef.current;
+    if (!node || previewSlides.length <= 1) return;
+    const rect = node.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const ratio = Math.min(0.9999, Math.max(0, (clientX - rect.left) / rect.width));
+    const idx = Math.floor(ratio * previewSlides.length);
+    setActiveSlide((prev) => (prev !== idx ? idx : prev));
+  };
+
+  // Non-passive touchmove listener so vertical scroll stays smooth until long-press scrubbing activates
+  useEffect(() => {
+    const node = frameRef.current;
+    if (!node || previewSlides.length <= 1) return;
+
+    const handleNativeTouchMove = (e) => {
+      const touch = e.touches?.[0];
+      if (!touch) return;
+      lastTouchXRef.current = touch.clientX;
+
+      if (!touchScrubbingRef.current) {
+        const dx = Math.abs(touch.clientX - touchStartRef.current.x);
+        const dy = Math.abs(touch.clientY - touchStartRef.current.y);
+        if (dx > MOVE_CANCEL_PX || dy > MOVE_CANCEL_PX) {
+          if (touchTimerRef.current) {
+            clearTimeout(touchTimerRef.current);
+            touchTimerRef.current = null;
+          }
+        }
+        return;
+      }
+
+      // En modo scrubbing táctil: bloquear scroll vertical y recorrer láminas
+      if (e.cancelable) {
+        e.preventDefault();
+      }
+      updateSlideFromClientX(touch.clientX);
+    };
+
+    node.addEventListener('touchmove', handleNativeTouchMove, { passive: false });
+    return () => {
+      node.removeEventListener('touchmove', handleNativeTouchMove);
+      if (touchTimerRef.current) {
+        clearTimeout(touchTimerRef.current);
+        touchTimerRef.current = null;
+      }
+    };
+  }, [previewSlides]);
+
+  // Desktop mouse scrubbing
   const handleMouseEnter = () => {
     if (previewSlides.length <= 1) return;
     setIsScrubbing(true);
-    if (!preloadedRef.current) {
-      preloadedRef.current = true;
-      previewSlides.slice(1).forEach((src) => {
-        const img = new Image();
-        img.src = src;
-      });
-    }
+    preloadSlides();
   };
 
   const handleMouseMove = (e) => {
     if (previewSlides.length <= 1) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    const ratio = Math.min(0.9999, Math.max(0, (e.clientX - rect.left) / rect.width));
-    const idx = Math.floor(ratio * previewSlides.length);
-    if (idx !== activeSlide) {
-      setActiveSlide(idx);
-    }
+    updateSlideFromClientX(e.clientX);
   };
 
   const handleMouseLeave = () => {
@@ -47,33 +104,92 @@ function ProjectCard({ post, onSelectPost }) {
     setIsScrubbing(false);
   };
 
+  // Mobile long-press (~200ms) touch scrubbing
+  const handleTouchStart = (e) => {
+    if (previewSlides.length <= 1) return;
+    const touch = e.touches?.[0];
+    if (!touch) return;
+
+    preloadSlides();
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+    lastTouchXRef.current = touch.clientX;
+    touchScrubbingRef.current = false;
+    suppressClickRef.current = false;
+
+    if (touchTimerRef.current) {
+      clearTimeout(touchTimerRef.current);
+    }
+
+    touchTimerRef.current = setTimeout(() => {
+      touchTimerRef.current = null;
+      touchScrubbingRef.current = true;
+      suppressClickRef.current = true;
+      setIsScrubbing(true);
+      updateSlideFromClientX(lastTouchXRef.current);
+    }, LONG_PRESS_MS);
+  };
+
+  const endTouchScrub = () => {
+    if (touchTimerRef.current) {
+      clearTimeout(touchTimerRef.current);
+      touchTimerRef.current = null;
+    }
+
+    if (touchScrubbingRef.current) {
+      touchScrubbingRef.current = false;
+      setActiveSlide(0);
+      setIsScrubbing(false);
+      // Evita que al soltar el dedo tras scrubbear se dispare el click sintético
+      setTimeout(() => {
+        suppressClickRef.current = false;
+      }, 350);
+    }
+  };
+
+  const handleCardClick = () => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
+    onSelectPost(post);
+  };
+
   return (
     <article
       role="button"
       tabIndex={0}
-      onClick={() => onSelectPost(post)}
+      onClick={handleCardClick}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           onSelectPost(post);
         }
       }}
-      className="cursor-pointer group"
+      className="cursor-pointer group select-none"
     >
       <div
-        className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--surface)]"
+        ref={frameRef}
+        className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--surface)] select-none"
+        style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none' }}
+        onContextMenu={(e) => e.preventDefault()}
         onMouseEnter={handleMouseEnter}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={endTouchScrub}
+        onTouchCancel={endTouchScrub}
       >
         <img
           src={previewSlides[activeSlide] || previewSlides[0]}
           alt={post.title}
           loading="lazy"
-          className="w-full h-full object-cover object-center block"
+          draggable={false}
+          onContextMenu={(e) => e.preventDefault()}
+          className="w-full h-full object-cover object-center block select-none pointer-events-none"
+          style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none' }}
         />
 
-        {/* Línea indicadora ultrafina de 2px en el borde inferior durante hover scrubbing */}
+        {/* Línea indicadora ultrafina de 2px en el borde inferior durante hover/touch scrubbing */}
         {previewSlides.length > 1 && (
           <div
             aria-hidden="true"
