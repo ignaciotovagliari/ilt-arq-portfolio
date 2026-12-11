@@ -1,21 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const CLICKABLE_SELECTOR = 'a, button, [role="button"], input, textarea, select, [data-clickable]';
+const CLICKABLE_SELECTOR =
+  'a, button, [role="button"], input, textarea, select, [data-clickable]';
 
 /**
- * Cursor personalizado estilo AutoCAD (rojo #E61919):
- * dos ejes ortogonales de 1px de borde a borde + pickbox central hueco (8px -> 12px sobre clicables).
- * Activo únicamente en dispositivos con puntero fino (desktop).
+ * Cursor técnico compacto (mira B&N no invasiva):
+ * - Cruz ortogonal de 18px × 18px con 4 segmentos de 1px y hueco central de 4px.
+ * - Color #FFFFFF + mix-blend-mode: difference (negro sobre blanco, blanco sobre negro/fotos).
+ * - Al pasar sobre elementos clicables aparece un pickbox hueco de 14px × 14px (150ms).
+ * - Activo únicamente en desktop (pointer: fine).
  */
 export function CadCursor() {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [hovering, setHovering] = useState(false);
 
-  const vLineRef = useRef(null);
-  const hLineRef = useRef(null);
-  const boxRef = useRef(null);
-  const posRef = useRef({ x: -100, y: -100 });
+  const cursorRef = useRef(null);
   const hoveringRef = useRef(false);
 
   useEffect(() => {
@@ -29,23 +29,13 @@ export function CadCursor() {
   useEffect(() => {
     if (!enabled) return;
 
-    const positionElements = (x, y, isHover) => {
-      const half = isHover ? 6 : 4;
-      if (vLineRef.current) {
-        vLineRef.current.style.transform = `translate3d(${x}px, 0, 0)`;
-      }
-      if (hLineRef.current) {
-        hLineRef.current.style.transform = `translate3d(0, ${y}px, 0)`;
-      }
-      if (boxRef.current) {
-        boxRef.current.style.transform = `translate3d(${x - half}px, ${y - half}px, 0)`;
-      }
-    };
-
     const handleMouseMove = (e) => {
       const x = e.clientX;
       const y = e.clientY;
-      posRef.current = { x, y };
+
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${x - 9}px, ${y - 9}px, 0)`;
+      }
 
       const target = e.target;
       const isClickable = Boolean(target?.closest?.(CLICKABLE_SELECTOR));
@@ -54,7 +44,6 @@ export function CadCursor() {
         setHovering(isClickable);
       }
 
-      positionElements(x, y, isClickable);
       setVisible(true);
     };
 
@@ -77,42 +66,45 @@ export function CadCursor() {
     };
   }, [enabled]);
 
-  useEffect(() => {
-    if (!enabled || !boxRef.current) return;
-    const { x, y } = posRef.current;
-    const half = hovering ? 6 : 4;
-    boxRef.current.style.transform = `translate3d(${x - half}px, ${y - half}px, 0)`;
-  }, [hovering, enabled]);
-
   if (!enabled) return null;
 
-  const opacityClass = visible ? 'opacity-100' : 'opacity-0';
-
   return (
-    <div aria-hidden="true" className={`fixed inset-0 z-[100] pointer-events-none ${opacityClass}`}>
-      {/* Eje Y vertical 1px de borde a borde */}
-      <div
-        ref={vLineRef}
-        className="fixed top-0 left-0 w-px h-screen bg-[#E61919]/80 will-change-transform"
-        style={{ transform: 'translate3d(-100px, 0, 0)' }}
+    <div
+      ref={cursorRef}
+      aria-hidden="true"
+      className="fixed top-0 left-0 z-[100] pointer-events-none will-change-transform"
+      style={{
+        width: '18px',
+        height: '18px',
+        mixBlendMode: 'difference',
+        visibility: visible ? 'visible' : 'hidden',
+        transform: 'translate3d(-100px, -100px, 0)',
+      }}
+    >
+      {/* 4 segmentos ortogonales de 1px (7px cada uno + hueco central de 4px = 18px) */}
+      <span
+        className="absolute top-0 left-1/2 -translate-x-1/2 bg-white"
+        style={{ width: '1px', height: '7px' }}
+      />
+      <span
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 bg-white"
+        style={{ width: '1px', height: '7px' }}
+      />
+      <span
+        className="absolute left-0 top-1/2 -translate-y-1/2 bg-white"
+        style={{ height: '1px', width: '7px' }}
+      />
+      <span
+        className="absolute right-0 top-1/2 -translate-y-1/2 bg-white"
+        style={{ height: '1px', width: '7px' }}
       />
 
-      {/* Eje X horizontal 1px de borde a borde */}
-      <div
-        ref={hLineRef}
-        className="fixed top-0 left-0 h-px w-screen bg-[#E61919]/80 will-change-transform"
-        style={{ transform: 'translate3d(0, -100px, 0)' }}
-      />
-
-      {/* Pickbox central hueco: 8px x 8px -> 12px x 12px en elementos clicables */}
-      <div
-        ref={boxRef}
-        className="fixed top-0 left-0 border border-[#E61919] bg-transparent will-change-transform transition-[width,height] duration-100"
-        style={{
-          width: hovering ? '12px' : '8px',
-          height: hovering ? '12px' : '8px',
-          transform: 'translate3d(-100px, -100px, 0)',
-        }}
+      {/* Pickbox hueco 14px × 14px en hover sobre proyectos/links (transición seca 150ms) */}
+      <span
+        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-white transition-opacity duration-150 ${
+          hovering ? 'opacity-100' : 'opacity-0'
+        }`}
+        style={{ width: '14px', height: '14px' }}
       />
     </div>
   );

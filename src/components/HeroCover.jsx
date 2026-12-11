@@ -65,11 +65,11 @@ export function HeroCover() {
         style={{ top: '72%' }}
       />
 
-      {/* Bloque central: Logo íntegro en negro puro (#0E0E10) + Nombre centrado debajo */}
-      <div className="relative z-10 flex flex-col items-center justify-center px-6">
-        <IltLogo size={136} color="#0E0E10" />
-        <p className="mt-3 mb-0 text-center font-light text-[12px] tracking-[0.22em] text-[#0E0E10] whitespace-nowrap">
-          Ignacio Luca Tovagliari.
+      {/* Bloque central: Logo íntegro y nombre con exactamente el mismo ancho de borde a borde */}
+      <div className="relative z-10 inline-flex flex-col items-stretch w-fit">
+        <IltLogo size={1} color="#0E0E10" className="w-full h-auto block" />
+        <p className="mt-3 mb-0 whitespace-nowrap font-light text-[12px] tracking-[0.22em] text-[#0E0E10] leading-none">
+          Ignacio Luca Tovagliari<span className="tracking-normal">.</span>
         </p>
       </div>
     </section>

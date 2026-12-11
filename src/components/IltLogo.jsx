@@ -1,15 +1,16 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 /**
  * Monograma geométrico vectorial SVG fiel a ILT / ARQ.:
  * bloque ortogonal con i, L, t calada y sello ΛRQ. inferior derecho.
- * Usar color="#FFFFFF" con mix-blend-difference sobre planos B&N para inversión automática.
  */
 export function IltLogo({ size = 24, color = '#0E0E10', className = '' }) {
+  const maskId = `arq-cutout-${useId().replace(/:/g, '')}`;
+  const sizeProps = size != null ? { width: size, height: size } : {};
+
   return (
     <svg
-      width={size}
-      height={size}
+      {...sizeProps}
       viewBox="0 0 100 100"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -38,7 +39,7 @@ export function IltLogo({ size = 24, color = '#0E0E10', className = '' }) {
       />
 
       {/* Sello inferior derecho ARQ. con tipografía calada */}
-      <mask id={`arq-cutout-${size}`}>
+      <mask id={maskId}>
         <rect x="70.5" y="90" width="29.5" height="10" fill="white" />
         <text
           x="85.2"
@@ -59,7 +60,7 @@ export function IltLogo({ size = 24, color = '#0E0E10', className = '' }) {
         width="29.5"
         height="10"
         fill={color}
-        mask={`url(#arq-cutout-${size})`}
+        mask={`url(#${maskId})`}
       />
     </svg>
   );
