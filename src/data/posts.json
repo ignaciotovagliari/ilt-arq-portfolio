@@ -101,7 +101,7 @@
   {
     "slug": "proyecto-nexo-2",
     "title": "Proyecto \"NEXO\" (2/2)",
-    "section": "INTERVENCIONES URBANAS",
+    "section": "URBANO",
     "caption": "Proyecto \"NEXO\" (2/2). Participación y Mención Honorífica en concurso de etapa facultativa. A1 @a1.explora.fadu.uba.",
     "isCollaboration": true,
     "collaborators": ["@jcu_arq"],
@@ -119,7 +119,7 @@
   {
     "slug": "proyecto-nexo-1",
     "title": "Proyecto \"NEXO\" (1/2)",
-    "section": "INTERVENCIONES URBANAS",
+    "section": "URBANO",
     "caption": "Proyecto \"NEXO\" (1/2). Participación y Mención Honorífica en concurso de etapa facultativa. A1 @a1.explora.fadu.uba.",
     "isCollaboration": false,
     "collaborators": [],
@@ -136,7 +136,7 @@
   {
     "slug": "jardin-barracas-1",
     "title": "Jardín de Infantes, Barracas (1/2)",
-    "section": "REPRESENTACIÓN Y DETALLES",
+    "section": "DETALLES",
     "caption": "Proyecto Jardín de Infantes, Barracas, CABA (1/2). A1 FADU · @a1.explora.fadu.uba.",
     "isCollaboration": false,
     "collaborators": [],
@@ -157,7 +157,7 @@
   {
     "slug": "curvas-conicas",
     "title": "Exploración Morfológica con Curvas Cónicas",
-    "section": "REPRESENTACIÓN Y DETALLES",
+    "section": "DETALLES",
     "caption": "Exploración Morfológica con Curvas Cónicas. Trabajo realizado para SRG en la FADU. Acercamiento arquitectónico · @catedramisuraca.",
     "isCollaboration": false,
     "collaborators": [],
@@ -178,7 +178,7 @@
   {
     "slug": "proyecto-fader",
     "title": "Proyecto FADER — Exterior e Interior",
-    "section": "REPRESENTACIÓN Y DETALLES",
+    "section": "DETALLES",
     "caption": "Renders exterior e interior del Proyecto FADER.",
     "isCollaboration": false,
     "collaborators": [],

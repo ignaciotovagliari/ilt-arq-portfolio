@@ -1,10 +1,10 @@
 import React from 'react';
-import { ArrowDown } from 'lucide-react';
 import { asset } from '../utils/asset';
 
 export function HeroCover() {
-  const handleScrollToWorks = () => {
-    const el = document.getElementById('trabajos');
+  const handleScrollToProjects = (e) => {
+    e.preventDefault();
+    const el = document.getElementById('proyectos');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -14,7 +14,7 @@ export function HeroCover() {
     <section
       id="portada"
       aria-label="Portada ILT ARQ"
-      className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-[#1A1A1E]"
+      className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-[#1A1A1E]"
     >
       <img
         src={asset('/hero-jardin.jpg')}
@@ -22,9 +22,9 @@ export function HeroCover() {
         className="absolute inset-0 w-full h-full object-cover object-center"
       />
 
-      <div className="absolute inset-0 bg-[#1A1A1E]/50" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[#1A1A1E]/40" aria-hidden="true" />
 
-      <div className="relative z-10 px-6 py-12 flex flex-col items-center text-center max-w-[680px]">
+      <div className="relative z-10 px-6 flex flex-col items-center text-center">
         <h1 className="sr-only">ILT / ARQ. — Ignacio Luca Tovagliari.</h1>
 
         <img
@@ -36,18 +36,13 @@ export function HeroCover() {
           }}
         />
 
-        <p className="mt-7 font-medium text-[11px] sm:text-xs tracking-[0.22em] uppercase text-white/90 m-0">
-          Arquitectura | Proyectos
-        </p>
-
-        <button
-          type="button"
-          onClick={handleScrollToWorks}
-          className="mt-9 border border-white bg-transparent text-white font-medium text-[11px] tracking-[0.22em] uppercase px-8 py-3.5 cursor-pointer hover:bg-white hover:text-[#1A1A1E] transition-colors duration-150 inline-flex items-center gap-2.5"
+        <a
+          href="#proyectos"
+          onClick={handleScrollToProjects}
+          className="mt-12 font-light text-[11px] sm:text-xs tracking-[0.25em] uppercase text-white pb-1.5 border-b border-white/80 hover:border-white hover:opacity-80 transition-opacity duration-300"
         >
-          TRABAJOS
-          <ArrowDown size={13} />
-        </button>
+          PROYECTOS
+        </a>
       </div>
     </section>
   );

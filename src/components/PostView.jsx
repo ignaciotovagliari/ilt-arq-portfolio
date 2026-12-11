@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2 } from 'lucide-react';
 import { Lightbox } from './Lightbox';
 import { asset } from '../utils/asset';
 
@@ -13,138 +12,117 @@ export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
 
   if (!post) return null;
 
-  const lightboxItems = post.images.map((url, idx) => ({
-    url: asset(url),
-    caption: `${post.title} — ${idx + 1} / ${post.images.length}`,
-    type: `${idx + 1} / ${post.images.length}`,
-  }));
+  const lightboxImages = post.images.map((url) => asset(url));
 
   return (
-    <article className="py-10 sm:py-14">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Retorno simple */}
-        <div className="pb-6 mb-8 border-b border-[#CCCCCC]">
+    <article className="pt-10 pb-28 sm:pt-14 sm:pb-36">
+      <div className="max-w-5xl mx-auto px-6 sm:px-10">
+        {/* Encabezado limpio sobre #EAEAEA */}
+        <header className="mb-16 sm:mb-20">
           <button
             type="button"
             onClick={onClose}
-            className="tech-label inline-flex items-center gap-2 border border-[#1A1A1E] bg-[#F7F7F7] text-[#1A1A1E] px-4 py-2 hover:bg-[#1A1A1E] hover:text-white transition-colors duration-150 cursor-pointer"
+            className="font-normal text-[11px] tracking-[0.18em] uppercase text-[#7A7A80] hover:text-[#1A1A1E] bg-transparent border-0 p-0 cursor-pointer transition-colors duration-200"
           >
-            <ArrowLeft size={14} /> Volver a Trabajos
+            ← VOLVER
           </button>
-        </div>
 
-        {/* Lienzo limpio #F7F7F7 con borde 1px #CCCCCC */}
-        <div className="bg-[#F7F7F7] border border-[#CCCCCC] p-6 sm:p-10 lg:p-12">
-          {/* Encabezado minimalista */}
-          <header className="pb-8 mb-10 border-b border-[#CCCCCC] flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-[68ch]">
-              <h1 className="font-bold text-2xl sm:text-4xl tracking-[-0.02em] leading-[1.12] text-[#1A1A1E] m-0">
-                {post.title}
-              </h1>
-
+          <div className="mt-10 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
+            <h1 className="font-medium text-sm sm:text-base tracking-[0.16em] uppercase text-[#1A1A1E] m-0">
+              {post.title}
               {post.isCollaboration && post.collaborators?.length > 0 && (
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="tech-label text-[#66666A]">CON</span>
-                  {post.collaborators.map((handle) => {
-                    const cleanHandle = handle.replace(/^@/, '');
+                <span className="text-[#7A7A80] font-normal">
+                  {' '}
+                  / CON{' '}
+                  {post.collaborators.map((handle, i) => {
+                    const clean = handle.replace(/^@/, '');
                     return (
-                      <a
-                        key={handle}
-                        href={`https://www.instagram.com/${cleanHandle}/`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="tech-label text-[#1A1A1E] border-b border-[#1A1A1E] hover:opacity-70 transition-opacity"
-                      >
-                        {handle}
-                      </a>
+                      <React.Fragment key={handle}>
+                        {i > 0 && ', '}
+                        <a
+                          href={`https://www.instagram.com/${clean}/`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="hover:text-[#1A1A1E] transition-colors duration-200"
+                        >
+                          {handle}
+                        </a>
+                      </React.Fragment>
                     );
                   })}
-                </div>
+                </span>
               )}
-
-              {post.caption && (
-                <p className="mt-4 font-normal text-[14.5px] leading-[1.75] text-[#66666A] m-0">
-                  {post.caption}
-                </p>
-              )}
-            </div>
+            </h1>
 
             {post.instagramUrl && (
               <a
                 href={post.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="tech-label shrink-0 inline-flex items-center gap-2 border border-[#1A1A1E] bg-white text-[#1A1A1E] px-4 py-2.5 hover:bg-[#1A1A1E] hover:text-white transition-colors duration-150"
+                className="font-normal text-[11px] tracking-[0.16em] uppercase text-[#7A7A80] hover:text-[#1A1A1E] transition-colors duration-200 shrink-0"
               >
-                Ver en Instagram <ArrowUpRight size={14} />
+                VER EN INSTAGRAM ↗
               </a>
             )}
-          </header>
-
-          {/* Muestra completa de TODAS las imágenes de la publicación */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-            {post.images.map((url, idx) => (
-              <figure
-                key={url}
-                className={`m-0 bg-white border border-[#CCCCCC] p-2.5 sm:p-3 ${
-                  idx === 0 || post.images.length === 1 ? 'lg:col-span-2' : ''
-                }`}
-              >
-                <div
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setLightboxIndex(idx)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setLightboxIndex(idx);
-                    }
-                  }}
-                  className="relative overflow-hidden bg-white cursor-zoom-in group flex justify-center"
-                >
-                  <img
-                    src={asset(url)}
-                    alt={`${post.title} — imagen ${idx + 1} de ${post.images.length}`}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    className="w-full max-h-[82vh] object-contain block"
-                  />
-                  <span className="tech-label absolute bottom-3 right-3 bg-[#1A1A1E] text-white px-2.5 py-1.5 inline-flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
-                    <Maximize2 size={12} /> {idx + 1} / {post.images.length}
-                  </span>
-                </div>
-              </figure>
-            ))}
           </div>
+
+          {post.caption && (
+            <p className="mt-6 max-w-xl font-light text-[13.5px] leading-[1.85] text-[#1A1A1E]/80 m-0">
+              {post.caption}
+            </p>
+          )}
+        </header>
+
+        {/* Secuencia vertical completa respetando proporciones originales */}
+        <div className="space-y-12">
+          {post.images.map((url, idx) => (
+            <div
+              key={url}
+              role="button"
+              tabIndex={0}
+              onClick={() => setLightboxIndex(idx)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setLightboxIndex(idx);
+                }
+              }}
+              className="cursor-zoom-in"
+            >
+              <img
+                src={asset(url)}
+                alt={`${post.title} — ${idx + 1}`}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                className="w-full h-auto block hover:opacity-95 transition-opacity duration-300"
+              />
+            </div>
+          ))}
         </div>
 
-        {/* Navegación inferior simple */}
+        {/* Navegación inferior mínima */}
         <nav
           aria-label="Navegación entre publicaciones"
-          className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4"
+          className="mt-24 pt-10 flex items-center justify-between gap-6"
         >
-          {prevPost && (
+          {prevPost ? (
             <button
               type="button"
               onClick={() => onSelectPost(prevPost)}
-              className="bg-[#F7F7F7] border border-[#CCCCCC] p-5 text-left cursor-pointer hover:bg-[#1A1A1E] hover:text-white hover:border-[#1A1A1E] transition-colors duration-150 group"
+              className="font-normal text-[11px] tracking-[0.18em] uppercase text-[#7A7A80] hover:text-[#1A1A1E] bg-transparent border-0 p-0 cursor-pointer transition-colors duration-200"
             >
-              <span className="tech-label text-[#66666A] group-hover:text-white/75 inline-flex items-center gap-1.5">
-                <ArrowLeft size={13} /> Anterior
-              </span>
-              <div className="font-medium text-sm mt-1.5">{prevPost.title}</div>
+              ← ANTERIOR
             </button>
+          ) : (
+            <span />
           )}
 
           {nextPost && (
             <button
               type="button"
               onClick={() => onSelectPost(nextPost)}
-              className="bg-[#F7F7F7] border border-[#CCCCCC] p-5 text-left sm:text-right cursor-pointer hover:bg-[#1A1A1E] hover:text-white hover:border-[#1A1A1E] transition-colors duration-150 group"
+              className="font-normal text-[11px] tracking-[0.18em] uppercase text-[#7A7A80] hover:text-[#1A1A1E] bg-transparent border-0 p-0 cursor-pointer transition-colors duration-200"
             >
-              <span className="tech-label text-[#66666A] group-hover:text-white/75 inline-flex items-center gap-1.5">
-                Siguiente <ArrowRight size={13} />
-              </span>
-              <div className="font-medium text-sm mt-1.5">{nextPost.title}</div>
+              SIGUIENTE →
             </button>
           )}
         </nav>
@@ -152,7 +130,8 @@ export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
 
       {lightboxIndex !== null && (
         <Lightbox
-          items={lightboxItems}
+          images={lightboxImages}
+          title={post.title}
           currentIndex={lightboxIndex}
           onClose={() => setLightboxIndex(null)}
           onChangeIndex={setLightboxIndex}

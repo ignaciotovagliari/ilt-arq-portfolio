@@ -3,10 +3,8 @@
 @theme {
   --font-sans: "Montserrat", sans-serif;
   --color-concrete: #EAEAEA;
-  --color-paper: #F7F7F7;
   --color-graphite: #1A1A1E;
-  --color-techgray: #66666A;
-  --color-rule: #CCCCCC;
+  --color-muted: #7A7A80;
 }
 
 @layer base {
@@ -33,30 +31,4 @@
     background-color: #EAEAEA;
     overflow-x: hidden;
   }
-}
-
-/* Etiquetas técnicas: Montserrat Medium (500), 11px-12px, mayúsculas, tracking amplio y tabular-nums */
-.tech-label {
-  font-weight: 500;
-  font-size: 11px;
-  line-height: 1.35;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-}
-
-.tech-value {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Marca personal en Montserrat Light (300) con tracking amplio */
-.brand-signature {
-  font-weight: 300;
-  letter-spacing: 0.2em;
-}
-
-/* Lámina / superficie blanco papel suave (#F7F7F7) recortada sobre gris hormigón (#EAEAEA) */
-.sheet-surface {
-  background-color: #F7F7F7;
-  border: 1px solid #CCCCCC;
 }
