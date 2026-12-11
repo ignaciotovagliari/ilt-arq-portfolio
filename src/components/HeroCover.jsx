@@ -1,5 +1,6 @@
 import React from 'react';
 import { IltLogo } from './IltLogo';
+import { asset } from '../utils/asset';
 
 export function HeroCover() {
   return (
@@ -9,6 +10,19 @@ export function HeroCover() {
       className="relative h-screen w-full overflow-hidden bg-white border-b border-[#0E0E10] flex flex-col items-center justify-center select-none"
     >
       <h1 className="sr-only">ILT / ARQ. — Ignacio Luca Tovagliari.</h1>
+
+      {/* Textura tipo motivo de Photoshop repetida solo en el fondo de la portada */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `url('${asset('/hero-pattern.jpg')}')`,
+          backgroundRepeat: 'repeat',
+          backgroundPosition: 'top left',
+          backgroundSize: '420px auto',
+          opacity: 0.78,
+        }}
+      />
 
       {/* Acento geométrico negro sólido en el borde superior izquierdo */}
       <div
