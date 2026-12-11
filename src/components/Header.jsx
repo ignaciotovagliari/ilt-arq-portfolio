@@ -34,7 +34,7 @@ export function Header({ viewMode, onChangeViewMode, activeDossier, onCloseDossi
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-[2px] border-b border-[#D8D8DC]">
+    <header className="sticky top-0 z-40 bg-white/82 backdrop-blur-[2px] border-b border-[#D8D8DC]">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 h-[72px] grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4">
         {/* Izquierda: Logo compacto + IGNACIO LUCA TOVAGLIARI. en Montserrat Light uppercase tracking-[0.2em] */}
         <a

@@ -23,6 +23,17 @@ export function InfoSection() {
     }
   };
 
+  const tools = [
+    'AutoCAD',
+    'Revit BIM',
+    'SketchUp',
+    'Rhino / Grasshopper',
+    'Lumion',
+    'D5 / Corona',
+    'Photoshop',
+    'Illustrator',
+  ];
+
   const education = [
     {
       period: '2025 — ACT.',
@@ -32,7 +43,7 @@ export function InfoSection() {
     {
       period: 'TÍTULO',
       title: 'Maestro Mayor de Obras (MMO)',
-      detail: 'Formación técnica en proyecto, documentación ejecutiva, cómputo y obra.',
+      detail: 'Proyecto, documentación técnica ejecutiva, cómputo y dirección de obra.',
     },
   ];
 
@@ -52,7 +63,6 @@ export function InfoSection() {
   return (
     <section id="info" className="py-16 sm:py-20">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Encabezado */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#222228] mb-10">
           <div>
             <span className="tech-label text-[#6E6E77]">03 / Perfil y Contacto</span>
@@ -65,21 +75,20 @@ export function InfoSection() {
           </span>
         </div>
 
-        {/* Layout de 2 columnas: Izquierda bio + foto / Derecha contacto, formación y premios */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Columna Izquierda: Foto + Bio */}
+          {/* Columna Izquierda: Logo / Retrato + Bio + Enfoque + Herramientas */}
           <div className="lg:col-span-5 sheet-surface p-6 sm:p-8 flex flex-col gap-6">
             <div className="aspect-square w-full overflow-hidden border border-[#D8D8DC] bg-white">
               <img
-                src="/images/logo-ilt-arq.jpg"
-                alt="Identidad ILT ARQ — Ignacio Luca Tovagliari"
+                src="/logo.jpg"
+                alt="ILT ARQ — Ignacio Luca Tovagliari"
                 loading="lazy"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover mix-blend-multiply"
               />
             </div>
 
             <div>
-              <span className="tech-label text-[#6E6E77]">Biografía</span>
+              <span className="tech-label text-[#6E6E77]">Biografía y Enfoque</span>
               <h3 className="font-semibold text-xl text-[#222228] mt-2 mb-3">
                 Ignacio Luca Tovagliari
               </h3>
@@ -89,17 +98,30 @@ export function InfoSection() {
                   <strong>FADU UBA</strong> (Buenos Aires, Argentina).
                 </p>
                 <p className="m-0">
-                  Este archivo documenta proyectos académicos y profesionales, remodelaciones,
-                  visualizaciones 3D, exploraciones morfológicas y estudios críticos de obras y
-                  arquitectos bajo la identidad <strong>ILT / ARQ.</strong>
+                  Mi enfoque combina rigor constructivo, claridad geométrica y lectura histórica:
+                  desde vivienda y equipamiento hasta remodelaciones, renders editoriales y
+                  exploraciones morfológicas documentadas en <strong>@ILT_ARQ</strong>.
                 </p>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-[#D8D8DC]">
+              <span className="tech-label text-[#6E6E77] block mb-2.5">Herramientas</span>
+              <div className="flex flex-wrap gap-1.5">
+                {tools.map((tool) => (
+                  <span
+                    key={tool}
+                    className="tech-label border border-[#D8D8DC] px-2.5 py-1 text-[#222228] bg-white"
+                  >
+                    {tool}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
 
           {/* Columna Derecha: Contacto + Copiar Correo + Formación + Premios */}
           <div className="lg:col-span-7 flex flex-col gap-6">
-            {/* Contacto directo */}
             <div className="sheet-surface p-6 sm:p-8">
               <div className="pb-3 border-b border-[#222228] flex items-center justify-between">
                 <span className="tech-label text-[#222228]">Contacto</span>
@@ -143,7 +165,7 @@ export function InfoSection() {
                     Instagram Archivo
                   </span>
                   <span className="text-sm font-medium inline-flex items-center gap-1">
-                    @ilt_arq <ArrowUpRight size={14} />
+                    @ILT_ARQ <ArrowUpRight size={14} />
                   </span>
                 </a>
 
@@ -163,7 +185,6 @@ export function InfoSection() {
               </div>
             </div>
 
-            {/* Formación */}
             <div className="sheet-surface p-6 sm:p-8">
               <div className="pb-3 border-b border-[#222228]">
                 <span className="tech-label text-[#222228]">Formación</span>
@@ -184,7 +205,6 @@ export function InfoSection() {
               </div>
             </div>
 
-            {/* Reconocimientos */}
             <div className="sheet-surface p-6 sm:p-8">
               <div className="pb-3 border-b border-[#222228]">
                 <span className="tech-label text-[#222228]">Reconocimientos y Concursos</span>

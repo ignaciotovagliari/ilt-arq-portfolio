@@ -5,9 +5,7 @@ import { Lightbox } from './Lightbox';
 const GALLERY_FILTERS = [
   { id: 'todo', label: 'Todo' },
   { id: 'planimetria', label: 'Planimetrías' },
-  { id: 'foto', label: 'Fotos' },
-  { id: 'render', label: 'Renders' },
-  { id: 'esquema', label: 'Esquemas' },
+  { id: 'renders-fotos', label: 'Renders / Fotos' },
 ];
 
 export function ProjectDossier({ project, prevProject, nextProject, onClose, onSelectProject }) {
@@ -23,16 +21,25 @@ export function ProjectDossier({ project, prevProject, nextProject, onClose, onS
   const gallery = project?.gallery || [];
 
   const counts = useMemo(() => {
-    const map = { todo: gallery.length };
-    for (const item of gallery) {
-      map[item.type] = (map[item.type] || 0) + 1;
-    }
-    return map;
+    const planimetria = gallery.filter(
+      (item) => item.type === 'planimetria' || item.type === 'esquema'
+    ).length;
+    const rendersFotos = gallery.filter(
+      (item) => item.type === 'render' || item.type === 'foto'
+    ).length;
+    return {
+      todo: gallery.length,
+      planimetria,
+      'renders-fotos': rendersFotos,
+    };
   }, [gallery]);
 
   const filteredGallery = useMemo(() => {
     if (galleryFilter === 'todo') return gallery;
-    return gallery.filter((item) => item.type === galleryFilter);
+    if (galleryFilter === 'planimetria') {
+      return gallery.filter((item) => item.type === 'planimetria' || item.type === 'esquema');
+    }
+    return gallery.filter((item) => item.type === 'render' || item.type === 'foto');
   }, [gallery, galleryFilter]);
 
   if (!project) return null;
@@ -64,7 +71,7 @@ export function ProjectDossier({ project, prevProject, nextProject, onClose, onS
           </span>
         </div>
 
-        {/* Encabezado de 2 columnas: Izquierda título + memoria / Derecha ficha técnica 1px + botón Instagram */}
+        {/* Encabezado de 2 columnas */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mb-14">
           <div className="lg:col-span-7 sheet-surface p-7 sm:p-10 flex flex-col justify-between gap-6">
             <div>
@@ -83,9 +90,7 @@ export function ProjectDossier({ project, prevProject, nextProject, onClose, onS
 
             {project.tags?.length > 0 && (
               <div className="pt-5 border-t border-[#D8D8DC]">
-                <span className="tech-label text-[#6E6E77] block mb-2.5">
-                  Materiales y Herramientas
-                </span>
+                <span className="tech-label text-[#6E6E77] block mb-2.5">Etiquetas</span>
                 <div className="flex flex-wrap gap-1.5">
                   {project.tags.map((tag) => (
                     <span
@@ -100,7 +105,6 @@ export function ProjectDossier({ project, prevProject, nextProject, onClose, onS
             )}
           </div>
 
-          {/* Ficha técnica en tabla 1px + botón prominente Ver en Instagram */}
           <aside className="lg:col-span-5 sheet-surface p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div>
               <div className="pb-3 border-b border-[#222228] flex items-center justify-between">
@@ -138,11 +142,11 @@ export function ProjectDossier({ project, prevProject, nextProject, onClose, onS
           </aside>
         </div>
 
-        {/* Galería del Dossier con filtros por tipo */}
+        {/* Galería con filtros Todo / Planimetrías / Renders / Fotos */}
         <section aria-label="Documentación gráfica del proyecto">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 mb-8 border-b border-[#222228]">
             <div>
-              <span className="tech-label text-[#6E6E77]">Documentación Gráfica</span>
+              <span className="tech-label text-[#6E6E77]">Documentación Gráfica · @ILT_ARQ</span>
               <h2 className="font-semibold text-xl text-[#222228] mt-1 m-0">
                 Láminas y Registros ({String(filteredGallery.length).padStart(2, '0')})
               </h2>
@@ -166,7 +170,8 @@ export function ProjectDossier({ project, prevProject, nextProject, onClose, onS
                         : 'bg-white text-[#222228] border-[#D8D8DC] hover:bg-[#222228] hover:text-white hover:border-[#222228]'
                     }`}
                   >
-                    {f.label} <span className="opacity-70 ml-1">{String(count).padStart(2, '0')}</span>
+                    {f.label}{' '}
+                    <span className="opacity-70 ml-1">{String(count).padStart(2, '0')}</span>
                   </button>
                 );
               })}
@@ -174,41 +179,44 @@ export function ProjectDossier({ project, prevProject, nextProject, onClose, onS
           </div>
 
           <div className="flex flex-col gap-12">
-            {filteredGallery.map((media, idx) => (
-              <figure key={`${media.src}-${idx}`} className="m-0 sheet-surface p-3 sm:p-4">
-                <div
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setLightboxIndex(idx)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setLightboxIndex(idx);
-                    }
-                  }}
-                  className="relative overflow-hidden bg-[#F4F4F6] cursor-zoom-in group"
-                >
-                  <img
-                    src={media.src}
-                    alt={media.caption}
-                    loading="lazy"
-                    className="w-full max-h-[72vh] object-cover block"
-                  />
-                  <span className="tech-label absolute bottom-3 right-3 bg-[#222228] text-white px-3 py-1.5 inline-flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity duration-150">
-                    <Maximize2 size={12} /> Ampliar / Zoom
-                  </span>
-                </div>
+            {filteredGallery.map((media, idx) => {
+              const imgUrl = media.url || media.src;
+              return (
+                <figure key={`${imgUrl}-${idx}`} className="m-0 sheet-surface p-3 sm:p-4">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setLightboxIndex(idx)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setLightboxIndex(idx);
+                      }
+                    }}
+                    className="relative overflow-hidden bg-white cursor-zoom-in group flex justify-center"
+                  >
+                    <img
+                      src={imgUrl}
+                      alt={media.caption}
+                      loading="lazy"
+                      className="w-full max-h-[75vh] object-contain block"
+                    />
+                    <span className="tech-label absolute bottom-3 right-3 bg-[#222228] text-white px-3 py-1.5 inline-flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity duration-150">
+                      <Maximize2 size={12} /> Ampliar / Zoom
+                    </span>
+                  </div>
 
-                <figcaption className="pt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#D8D8DC] mt-3.5">
-                  <span className="tech-label text-[#222228]">{media.caption}</span>
-                  <span className="tech-label text-[#6E6E77]">{media.type}</span>
-                </figcaption>
-              </figure>
-            ))}
+                  <figcaption className="pt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#D8D8DC] mt-3.5">
+                    <span className="tech-label text-[#222228]">{media.caption}</span>
+                    <span className="tech-label text-[#6E6E77]">{media.type}</span>
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
         </section>
 
-        {/* Footer del Dossier: Proyecto anterior / Proyecto siguiente */}
+        {/* Navegación inferior */}
         <nav
           aria-label="Navegación entre proyectos"
           className="mt-16 pt-6 border-t border-[#222228] grid grid-cols-1 sm:grid-cols-2 gap-4"
@@ -245,7 +253,6 @@ export function ProjectDossier({ project, prevProject, nextProject, onClose, onS
         </nav>
       </div>
 
-      {/* Lightbox interactivo con zoom */}
       {lightboxIndex !== null && (
         <Lightbox
           items={filteredGallery}

@@ -4,55 +4,45 @@
     "title": "Centro Cultural Libertador",
     "year": 2024,
     "category": "Concurso",
-    "location": "Buenos Aires, AR",
+    "location": "Argentina",
     "area": "2.450 m²",
-    "status": "1° Premio INET",
-    "description": "Proyecto ganador de las Olimpiadas de la Construcción INET 2024 (en colaboración con @vasu.arquitectura). Propone un polo cultural, educativo y paisajístico articulado mediante una plaza pública permeable que cose el tejido urbano. La estructura de hormigón visto de encofrado limpio se combina con filtros verticales de madera que tamizan el asoleamiento, generando galerías de transición entre aulas, salas de exposición y auditorio.",
-    "tags": ["Hormigón Visto", "Madera", "Equipamiento Cívico", "Revit", "Lumion"],
-    "coverImage": "/images/centro-cultural.jpg",
+    "status": "1° Premio INET 2024",
+    "description": "Proyecto ganador de las Olimpiadas de la Construcción INET 2024 (en colaboración con @vasu.arquitectura). Propone un polo cultural, educativo y paisajístico articulado mediante una plaza pública permeable que integra arquitectura, cultura y paisaje urbano.",
+    "tags": ["Concurso", "Equipamiento Cultural", "Espacio Público", "INET 2024", "@vasu.arquitectura"],
+    "coverImage": "/ig-posts/01-centro-cultural-libertador.jpg",
     "gallery": [
       {
-        "src": "/images/centro-cultural.jpg",
-        "caption": "FIG. 01 — PERSPECTIVA PEATONAL DE ACCESO Y EXPLANADA PÚBLICA",
-        "type": "render"
-      },
-      {
-        "src": "/images/nexo-axonometria.jpg",
-        "caption": "FIG. 02 — ESQUEMA AXONOMÉTRICO DE ARTICULACIÓN URBANA · ESC. 1:250",
+        "url": "/ig-posts/01-centro-cultural-libertador.jpg",
+        "caption": "FIG. 01 — PORTADA DE PROYECTO · CENTRO CULTURAL LIBERTADOR (1° PREMIO INET 2024)",
         "type": "esquema"
-      },
-      {
-        "src": "/images/curvas-conicas.jpg",
-        "caption": "FIG. 03 — ESTUDIO VOLUMÉTRICO Y MAQUETA DE CONJUNTO",
-        "type": "foto"
       }
     ],
-    "instagramUrl": "https://www.instagram.com/ilt_arq/"
+    "instagramUrl": "https://www.instagram.com/vasu.arquitectura/p/DHdxG3oRYTl/"
   },
   {
     "id": "ARQ-02",
-    "title": "Jardín de Infantes Barracas",
+    "title": "Jardín de Infantes, Barracas",
     "year": 2026,
     "category": "Equipamiento",
     "location": "Barracas, CABA",
     "area": "980 m²",
     "status": "Proyecto Académico",
-    "description": "Propuesta de equipamiento educativo de nivel inicial desarrollada en Arquitectura 1 (FADU UBA, en colaboración con @jcu_arq). Los pabellones de ladrillo visto y losas limpias de hormigón se organizan en torno a un corazón verde central que funciona como extensión pedagógica al aire libre, garantizando luz natural controlada, ventilación cruzada y escala doméstica para las salas.",
-    "tags": ["Ladrillo Visto", "Hormigón Armado", "FADU UBA", "AutoCAD", "SketchUp"],
-    "coverImage": "/images/jardin-barracas.jpg",
+    "description": "Proyecto educativo desarrollado en Arquitectura 1 (FADU UBA · @a1.explora.fadu.uba, en colaboración con @jcu_arq). Pabellones de ladrillo visto y vidrio articulados en torno a patios protegidos, acompañados de documentación técnica de vistas, cortes y detalles.",
+    "tags": ["Arquitectura Escolar", "Ladrillo Visto", "FADU UBA", "Planimetría", "@jcu_arq"],
+    "coverImage": "/ig-posts/05-jardin-barracas-2.jpg",
     "gallery": [
       {
-        "src": "/images/jardin-barracas.jpg",
-        "caption": "FIG. 01 — VISTA EXTERIOR DE PABELLONES Y PATIO ARBOLADO",
+        "url": "/ig-posts/05-jardin-barracas-2.jpg",
+        "caption": "FIG. 01 — PERSPECTIVA EXTERIOR · PABELLÓN DE LADRILLO Y VIDRIO (PARTE 2/2)",
         "type": "render"
       },
       {
-        "src": "/images/nexo-axonometria.jpg",
-        "caption": "FIG. 02 — PLANIMETRÍA ISOMÉTRICA DE RELACIÓN AULA-PATIO · ESC. 1:100",
+        "url": "/ig-posts/06-jardin-barracas-1.jpg",
+        "caption": "FIG. 02 — DOCUMENTACIÓN TÉCNICA: VISTA Y CORTE ARQUITECTÓNICO (PARTE 1/2)",
         "type": "planimetria"
       }
     ],
-    "instagramUrl": "https://www.instagram.com/ilt_arq/"
+    "instagramUrl": "https://www.instagram.com/jcu_arq/p/DgOERQxIOgS/"
   },
   {
     "id": "ARQ-03",
@@ -62,22 +52,17 @@
     "location": "CABA, Argentina",
     "area": "135 m²",
     "status": "Proyecto Académico",
-    "description": "Exploración tipológica de vivienda social urbana desarrollada en FADU UBA. Equilibra privacidad frente a la calle, racionalidad constructiva y control climático pasivo mediante dos registros claros: un basamento sólido en ladrillo visto y un volumen superior liviano protegido por lamas verticales blancas que regulan la incidencia solar directa.",
-    "tags": ["Ladrillo", "Parasoles Metálicos", "Control Solar", "Revit", "Corona"],
-    "coverImage": "/images/vivienda-social.jpg",
+    "description": "Proyecto de vivienda unifamiliar de interés social desarrollado en Arquitectura 1 (FADU UBA). Combina un basamento sólido en ladrillo visto con un volumen superior tamizado por parasoles verticales blancos para control climático y privacidad urbana.",
+    "tags": ["Vivienda Social", "Ladrillo Visto", "Parasoles Verticales", "FADU UBA"],
+    "coverImage": "/ig-posts/02-vivienda-interes-social.jpg",
     "gallery": [
       {
-        "src": "/images/vivienda-social.jpg",
-        "caption": "FIG. 01 — FACHADA DIURNA: BASAMENTO DE LADRILLO Y ENVOLVENTE TAMIZADA",
-        "type": "render"
-      },
-      {
-        "src": "/images/interior-fader.jpg",
-        "caption": "FIG. 02 — ESTUDIO DE LUZ NATURAL EN ESTAR PRINCIPAL",
+        "url": "/ig-posts/02-vivienda-interes-social.jpg",
+        "caption": "FIG. 01 — VISUALIZACIÓN DIURNA DE FACHADA · BASAMENTO Y PARASOLES",
         "type": "render"
       }
     ],
-    "instagramUrl": "https://www.instagram.com/ilt_arq/"
+    "instagramUrl": "https://www.instagram.com/ilt_arq/p/DbG4B1ND9qU/"
   },
   {
     "id": "ARQ-04",
@@ -87,121 +72,111 @@
     "location": "Buenos Aires, AR",
     "area": "1.600 m²",
     "status": "Mención Honorífica",
-    "description": "Intervención de espacio público distinguida con Mención Honorífica en concurso etapa facultad (Arquitectura 1 · FADU UBA, con @jcu_arq). Una pérgola modular ortogonal sobre plaza adoquinada ordena los recorridos peatonales, aporta sombra y articula zonas de permanencia sin obstruir las visuales urbanas.",
-    "tags": ["Espacio Público", "Estructura Metálica", "Axonometría", "Illustrator", "Rhino"],
-    "coverImage": "/images/nexo-axonometria.jpg",
+    "description": "Intervención urbana distinguida con Mención Honorífica en concurso etapa facultad (Arquitectura 1 · FADU UBA, en colaboración con @jcu_arq). Pérgola modular y plaza adoquinada que estructuran recorridos peatonales y zonas de permanencia.",
+    "tags": ["Concurso A1", "Mención Honorífica", "Axonometría", "Espacio Urbano", "@jcu_arq"],
+    "coverImage": "/ig-posts/12-nexo-2.jpg",
     "gallery": [
       {
-        "src": "/images/nexo-axonometria.jpg",
-        "caption": "FIG. 01 — AXONOMÉTRICA ISOMÉTRICA DEL SISTEMA MODULAR · ESC. 1:200",
-        "type": "esquema"
-      },
-      {
-        "src": "/images/centro-cultural.jpg",
-        "caption": "FIG. 02 — INSERCIÓN EN TEJIDO URBANO Y EXPLANADA PEATONAL",
-        "type": "render"
-      }
-    ],
-    "instagramUrl": "https://www.instagram.com/ilt_arq/"
-  },
-  {
-    "id": "ARQ-05",
-    "title": "Edificio Residencial Navarro 3430",
-    "year": 2025,
-    "category": "Vivienda",
-    "location": "Villa Devoto, CABA",
-    "area": "1.120 m²",
-    "status": "En proceso",
-    "description": "Edificio de vivienda colectiva entre medianeras (en colaboración con @jcu_arq) que jerarquiza los balcones aterrazados mediante hormigón visto de encofrado fenólico y parasoles verticales de madera natural. La profundidad de fachada protege del sol del oeste y convierte cada expansión en un ambiente semicubierto habitable.",
-    "tags": ["Vivienda Colectiva", "Hormigón Visto", "Madera", "Revit", "D5 Render"],
-    "coverImage": "/images/edificio-navarro.jpg",
-    "gallery": [
-      {
-        "src": "/images/edificio-navarro.jpg",
-        "caption": "FIG. 01 — FACHADA PRINCIPAL SOBRE CALLE NAVARRO · PERSPECTIVA DIURNA",
+        "url": "/ig-posts/12-nexo-2.jpg",
+        "caption": "FIG. 01 — PERSPECTIVA DE PLAZA ADOQUINADA Y PÉRGOLA URBANA (PARTE 2/2)",
         "type": "render"
       },
       {
-        "src": "/images/interior-fader.jpg",
-        "caption": "FIG. 02 — UNIDAD TIPO: INTEGRACIÓN ESTAR-COMEDOR Y EXPANSIÓN",
-        "type": "render"
-      }
-    ],
-    "instagramUrl": "https://www.instagram.com/ilt_arq/"
-  },
-  {
-    "id": "ARQ-06",
-    "title": "Proyecto FADER — Conjunto e Interior",
-    "year": 2026,
-    "category": "Vivienda",
-    "location": "CABA, Argentina",
-    "area": "640 m²",
-    "status": "En proceso",
-    "description": "Desarrollo arquitectónico y serie de visualización exterior e interior. Un edificio residencial de tres niveles en hormigón oscuro con balcones rehundidos y carpinterías esbeltas, complementado por interiores serenos de roble claro, revoques mates neutros y luz rasante matutina.",
-    "tags": ["Hormigón Oscuro", "Visualización 3D", "Interiorismo", "3ds Max", "Corona"],
-    "coverImage": "/images/edificio-fader.jpg",
-    "gallery": [
-      {
-        "src": "/images/edificio-fader.jpg",
-        "caption": "FIG. 01 — VISTA PEATONAL DE FACHADA EN HORMIGÓN OSCURO",
-        "type": "render"
-      },
-      {
-        "src": "/images/interior-fader.jpg",
-        "caption": "FIG. 02 — ESTAR-COMEDOR: ESTUDIO DE ILUMINACIÓN NATURAL MATUTINA",
-        "type": "render"
-      }
-    ],
-    "instagramUrl": "https://www.instagram.com/ilt_arq/"
-  },
-  {
-    "id": "ARQ-07",
-    "title": "Reforma Departamento Edificio Calderón",
-    "year": 2025,
-    "category": "Vivienda",
-    "location": "CABA, Argentina",
-    "area": "78 m²",
-    "status": "Construido",
-    "description": "Remodelación interior integral de departamento urbano. Se depuraron tabiquerías secundarias para unificar el estar y el comedor en una planta fluida, apostando por una paleta neutra de madera natural, revoques minerales mates y carpinterías minimalistas que potencian la luminosidad cotidiana.",
-    "tags": ["Remodelación", "Interiorismo", "Roble Natural", "AutoCAD", "V-Ray"],
-    "coverImage": "/images/interior-fader.jpg",
-    "gallery": [
-      {
-        "src": "/images/interior-fader.jpg",
-        "caption": "FIG. 01 — REFORMA DE ESTAR-COMEDOR Y CARPINTERÍAS DE PISO A TECHO",
-        "type": "foto"
-      },
-      {
-        "src": "/images/nexo-axonometria.jpg",
-        "caption": "FIG. 02 — ESQUEMA DE RECONFIGURACIÓN ESPACIAL · ESC. 1:50",
+        "url": "/ig-posts/13-nexo-1.jpg",
+        "caption": "FIG. 02 — AXONOMÉTRICA ISOMÉTRICA ANALÍTICA DEL CONJUNTO (PARTE 1/2)",
         "type": "planimetria"
       }
     ],
-    "instagramUrl": "https://www.instagram.com/ilt_arq/"
+    "instagramUrl": "https://www.instagram.com/jcu_arq/p/DcyluSWIDB_/"
   },
   {
-    "id": "ARQ-08",
+    "id": "ARQ-05",
+    "title": "Proyecto FADER — Exterior e Interior",
+    "year": 2026,
+    "category": "Vivienda",
+    "location": "Buenos Aires, AR",
+    "area": "640 m²",
+    "status": "En proceso",
+    "description": "Serie de visualización arquitectónica exterior e interior para edificio residencial de tres niveles en hormigón oscuro a escala peatonal, acompañado de estudios interiores de estar-comedor con iluminación natural matutina.",
+    "tags": ["Renders", "Hormigón Oscuro", "Visualización 3D", "Interiorismo"],
+    "coverImage": "/ig-posts/14-fader-exterior.jpg",
+    "gallery": [
+      {
+        "url": "/ig-posts/14-fader-exterior.jpg",
+        "caption": "FIG. 01 — RENDER EXTERIOR · FACHADA EN HORMIGÓN Y ESCALA PEATONAL",
+        "type": "render"
+      },
+      {
+        "url": "/ig-posts/11-fader-interior.jpg",
+        "caption": "FIG. 02 — RENDER INTERIOR · ESTAR-COMEDOR CON LUZ NATURAL",
+        "type": "render"
+      }
+    ],
+    "instagramUrl": "https://www.instagram.com/ilt_arq/p/DcE48xYPCCy/"
+  },
+  {
+    "id": "ARQ-06",
     "title": "Exploración Morfológica: Curvas Cónicas",
     "year": 2026,
     "category": "Detalle Constructivo",
     "location": "FADU UBA, Buenos Aires",
     "area": "120 m²",
     "status": "Proyecto Académico",
-    "description": "Investigación geométrica y estructural desarrollada en Sistemas de Representación Geométrica (SRG — Cátedra Misuraca, FADU UBA). Traduce secciones cónicas puras (parábolas, elipses e hipérbolas) en un pabellón de cáscaras continuas verificado mediante maqueta monocroma y modelado paramétrico.",
-    "tags": ["Morfología", "Curvas Cónicas", "Maqueta Física", "Rhino", "Grasshopper"],
-    "coverImage": "/images/curvas-conicas.jpg",
+    "description": "Exploración morfológica y geométrica desarrollada en Sistemas de Representación Geométrica (SRG · Cátedra Misuraca, FADU UBA). Estudia la generación espacial de un pabellón curvo paramétrico a partir de curvas cónicas.",
+    "tags": ["Curvas Cónicas", "Morfología", "SRG FADU", "@catedramisuraca"],
+    "coverImage": "/ig-posts/09-curvas-conicas-concepto.jpg",
     "gallery": [
       {
-        "src": "/images/curvas-conicas.jpg",
-        "caption": "FIG. 01 — MAQUETA MONOCROMA DE ESTUDIO MORFOLÓGICO · ESC. 1:50",
-        "type": "foto"
+        "url": "/ig-posts/09-curvas-conicas-concepto.jpg",
+        "caption": "FIG. 01 — CONCEPTO · EXPLORACIÓN MORFOLÓGICA CON CURVAS CÓNICAS",
+        "type": "render"
       },
       {
-        "src": "/images/nexo-axonometria.jpg",
-        "caption": "FIG. 02 — TRAZADO GEOMÉTRICO DE GENERATRICES CÓNICAS",
+        "url": "/ig-posts/08-curvas-conicas-reel.jpg",
+        "caption": "FIG. 02 — LÁMINA EDITORIAL Y PROCESO DE GENERACIÓN GEOMÉTRICA",
         "type": "esquema"
       }
     ],
-    "instagramUrl": "https://www.instagram.com/ilt_arq/"
+    "instagramUrl": "https://www.instagram.com/ilt_arq/p/Dfnn8dakX2b/"
+  },
+  {
+    "id": "ARQ-07",
+    "title": "Edificio 'Calderón' — Departamento",
+    "year": 2025,
+    "category": "Vivienda",
+    "location": "CABA, Argentina",
+    "area": "78 m²",
+    "status": "Construido",
+    "description": "Diseño y visualización interior de departamento urbano en Edificio 'Calderón', CABA (by @ilt_arq ~ @nachootova). Estar-comedor de paleta neutra, madera cálida y líneas depuradas pensado para maximizar amplitud y luz natural.",
+    "tags": ["Interiorismo", "Remodelación", "Paleta Neutra", "CABA"],
+    "coverImage": "/ig-posts/18-edificio-calderon.jpg",
+    "gallery": [
+      {
+        "url": "/ig-posts/18-edificio-calderon.jpg",
+        "caption": "FIG. 01 — RENDER INTERIOR · ESTAR DE DEPARTAMENTO EDIFICIO 'CALDERÓN'",
+        "type": "render"
+      }
+    ],
+    "instagramUrl": "https://www.instagram.com/ilt_arq/p/DQZ3Pqxj-_2/"
+  },
+  {
+    "id": "ARQ-08",
+    "title": "Edificio Residencial Navarro 3430",
+    "year": 2025,
+    "category": "Vivienda",
+    "location": "Navarro 3430, CABA",
+    "area": "1.120 m²",
+    "status": "En proceso",
+    "description": "Proyecto de edificio residencial multifamiliar en CABA (en colaboración con @jcu_arq). Fachada en hormigón visto y listones verticales de madera que jerarquizan los balcones y regulan el asoleamiento.",
+    "tags": ["Vivienda Colectiva", "Hormigón Visto", "Madera", "CABA", "@jcu_arq"],
+    "coverImage": "/ig-posts/19-edificio-navarro-3430.jpg",
+    "gallery": [
+      {
+        "url": "/ig-posts/19-edificio-navarro-3430.jpg",
+        "caption": "FIG. 01 — VISUALIZACIÓN EXTERIOR · FACHADA SOBRE CALLE NAVARRO 3430",
+        "type": "render"
+      }
+    ],
+    "instagramUrl": "https://www.instagram.com/jcu_arq/p/DHSc_neODqg/"
   }
 ]

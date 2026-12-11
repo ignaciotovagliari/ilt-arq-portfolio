@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Montserrat", sans-serif;
   --color-carbon: #222228;
   --color-techgray: #6E6E77;
   --color-rule: #D8D8DC;
@@ -13,37 +13,32 @@
   *::after {
     border-radius: 0px !important;
     box-shadow: none !important;
+    font-family: "Montserrat", sans-serif;
   }
 
   html {
     scroll-behavior: smooth;
-    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Montserrat", sans-serif;
     background-color: #FFFFFF;
     color: #222228;
   }
 
   body {
     margin: 0;
-    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Montserrat", sans-serif;
     font-weight: 400;
     color: #222228;
     background-color: #FFFFFF;
-    /* Trama técnica de puntos 1px (#D8D8DC) con paso de 16px × 16px */
-    background-image: radial-gradient(#D8D8DC 1px, transparent 1px);
-    background-size: 16px 16px;
-    background-position: 0 0;
+    /* Textura real adjunta en public/bg-texture.jpg sin patrones CSS */
+    background-image: url('/bg-texture.jpg');
+    background-repeat: repeat;
+    background-attachment: fixed;
+    background-position: top left;
     overflow-x: hidden;
-  }
-
-  button,
-  input,
-  textarea,
-  select {
-    font-family: inherit;
   }
 }
 
-/* Etiquetas técnicas: Montserrat Medium (500), mayúsculas pequeñas, tracking amplio, tabular-nums */
+/* Etiquetas técnicas: Montserrat Medium (500), 11px-12px, mayúsculas, tracking amplio y tabular-nums */
 .tech-label {
   font-weight: 500;
   font-size: 11px;
@@ -57,14 +52,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Marca personal en Montserrat Light (300) mayúsculas con tracking amplio */
+/* Marca personal en Montserrat Light (300) con tracking amplio */
 .brand-signature {
   font-weight: 300;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
 }
 
-/* Superficie blanca ortogonal sin sombras */
+/* Superficie blanca ortogonal sobre textura */
 .sheet-surface {
   background-color: #FFFFFF;
   border: 1px solid #D8D8DC;

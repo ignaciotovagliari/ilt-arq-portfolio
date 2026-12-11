@@ -3,54 +3,108 @@
     "id": "IG-01",
     "series": "ARQUITECTOS · 03",
     "title": "Zaha Hadid",
-    "date": "DIC 2026",
-    "image": "/images/curvas-conicas.jpg",
+    "date": "08 DIC 2026",
+    "image": "/ig-posts/04-zaha-hadid.jpg",
     "caption": "Una arquitecta adelantada a su tiempo,, Zaha Hadid. «Antes de diseñar edificios, estudiaba las formas que los hacían posible.»",
-    "url": "https://www.instagram.com/ilt_arq/"
+    "url": "https://www.instagram.com/ilt_arq/p/Dgs0EK9kZfb/"
   },
   {
     "id": "IG-02",
     "series": "PROYECTO · A1 FADU",
     "title": "Jardín de Infantes, Barracas (2/2)",
-    "date": "NOV 2026",
-    "image": "/images/jardin-barracas.jpg",
-    "caption": "Pabellones de ladrillo visto, cubierta de hormigón y expansión directa hacia patios arbolados en Barracas, CABA.",
-    "url": "https://www.instagram.com/ilt_arq/"
+    "date": "26 NOV 2026",
+    "image": "/ig-posts/05-jardin-barracas-2.jpg",
+    "caption": "Proyecto Jardín de Infantes en Barracas, CABA. En colaboración con @jcu_arq · @a1.explora.fadu.uba.",
+    "url": "https://www.instagram.com/jcu_arq/p/DgOERQxIOgS/"
   },
   {
     "id": "IG-03",
     "series": "ARQUITECTURA HISTÓRICA · 04",
-    "title": "Casa sobre el Arroyo — Amancio Williams",
-    "date": "NOV 2026",
-    "image": "/images/centro-cultural.jpg",
-    "caption": "Amancio Williams & Delfina Gálvez Bunge, Mar del Plata (1943–1945). Arco estructural de hormigón armado suspendido sobre el arroyo.",
-    "url": "https://www.instagram.com/ilt_arq/"
+    "title": "Casa sobre el Arroyo",
+    "date": "20 NOV 2026",
+    "image": "/ig-posts/07-casa-sobre-el-arroyo.jpg",
+    "caption": "Amancio Williams y Delfina Gálvez Bunge, Mar del Plata. Hito del Movimiento Moderno argentino.",
+    "url": "https://www.instagram.com/ilt_arq/p/Df-rZh1j56-/"
   },
   {
     "id": "IG-04",
-    "series": "ARQUITECTOS · 02",
-    "title": "Frank Lloyd Wright",
-    "date": "SEP 2026",
-    "image": "/images/vivienda-social.jpg",
-    "caption": "El mayor arquitecto estadounidense de todos los tiempos,, Frank Lloyd Wright. «Si inviertes en belleza, permanecerá contigo toda la vida.»",
-    "url": "https://www.instagram.com/ilt_arq/"
+    "series": "EXPLORACIÓN · SRG FADU",
+    "title": "Curvas Cónicas — Concepto",
+    "date": "11 NOV 2026",
+    "image": "/ig-posts/09-curvas-conicas-concepto.jpg",
+    "caption": "Exploración morfológica con curvas cónicas · SRG FADU (@catedramisuraca).",
+    "url": "https://www.instagram.com/ilt_arq/p/Dfnn8dakX2b/"
   },
   {
     "id": "IG-05",
-    "series": "RENDERS · FADER",
-    "title": "Render Interior & Exterior FADER",
-    "date": "SEP 2026",
-    "image": "/images/interior-fader.jpg",
-    "caption": "Estudio de iluminación matutina, madera natural y hormigón oscuro a escala peatonal en Buenos Aires.",
-    "url": "https://www.instagram.com/ilt_arq/"
+    "series": "ARQUITECTOS · 02",
+    "title": "Frank Lloyd Wright",
+    "date": "21 SEP 2026",
+    "image": "/ig-posts/10-frank-lloyd-wright.jpg",
+    "caption": "El mayor arquitecto estadounidense de todos los tiempos,, Frank Lloyd Wright. «Si inviertes en belleza, permanecerá contigo toda la vida.»",
+    "url": "https://www.instagram.com/ilt_arq/p/Ddj9XnGD9CH/"
   },
   {
     "id": "IG-06",
-    "series": "CONCURSO · A1",
-    "title": "Proyecto \"NEXO\" — Mención Honorífica",
-    "date": "SEP 2026",
-    "image": "/images/nexo-axonometria.jpg",
-    "caption": "Axonometría analítica de pérgola urbana sobre plaza adoquinada. Mención honorífica en concurso etapa facultad.",
-    "url": "https://www.instagram.com/ilt_arq/"
+    "series": "RENDERS · FADER",
+    "title": "Render Interior FADER",
+    "date": "04 SEP 2026",
+    "image": "/ig-posts/11-fader-interior.jpg",
+    "caption": "Visualización interior de estar-comedor con iluminación natural matutina.",
+    "url": "https://www.instagram.com/ilt_arq/p/Dc3-4j1vvuD/"
+  },
+  {
+    "id": "IG-07",
+    "series": "CONCURSO · A1 FADU",
+    "title": "Proyecto \"NEXO\" (1/2)",
+    "date": "02 SEP 2026",
+    "image": "/ig-posts/13-nexo-1.jpg",
+    "caption": "Axonometría isométrica · Mención Honorífica en concurso etapa facultad (@jcu_arq).",
+    "url": "https://www.instagram.com/ilt_arq/p/Dcyja8kEWaX/"
+  },
+  {
+    "id": "IG-08",
+    "series": "ARQUITECTOS · 01",
+    "title": "Antoni Gaudí",
+    "date": "07 AGO 2026",
+    "image": "/ig-posts/15-antoni-gaudi.jpg",
+    "caption": "El arquitecto de Dios,, Antoni Gaudí. «La línea recta pertenece al hombre, la línea curva, a Dios.»",
+    "url": "https://www.instagram.com/ilt_arq/p/Dbvy5QhkSvH/"
+  },
+  {
+    "id": "IG-09",
+    "series": "ARQUITECTURA HISTÓRICA · 03",
+    "title": "Torre Eiffel",
+    "date": "27 JUL 2026",
+    "image": "/ig-posts/16-torre-eiffel.jpg",
+    "caption": "Ingeniería como Arquitectura,, Torre Eiffel.",
+    "url": "https://www.instagram.com/ilt_arq/p/DbTtToIj1Ee/"
+  },
+  {
+    "id": "IG-10",
+    "series": "ARQUITECTURA HISTÓRICA · 02",
+    "title": "Florencia — Renacimiento",
+    "date": "23 JUL 2026",
+    "image": "/ig-posts/17-florencia-renacimiento.jpg",
+    "caption": "La cuna del Renacimiento,, Florencia.",
+    "url": "https://www.instagram.com/ilt_arq/p/DbJtGyIjwFl/"
+  },
+  {
+    "id": "IG-11",
+    "series": "ARQUITECTURA HISTÓRICA · 01",
+    "title": "Coliseo Romano",
+    "date": "23 MAY 2026",
+    "image": "/ig-posts/03-coliseo-romano.jpg",
+    "caption": "La grandeza del Imperio hecha arquitectura,, Coliseo Romano,, Anfiteatro Flavio.",
+    "url": "https://www.instagram.com/ilt_arq/p/DYsdA-kD76B/"
+  },
+  {
+    "id": "IG-12",
+    "series": "PROYECTO · CABA",
+    "title": "Edificio Residencial Navarro 3430",
+    "date": "16 MAR 2025",
+    "image": "/ig-posts/19-edificio-navarro-3430.jpg",
+    "caption": "Proyecto edificio residencial Navarro 3430 en colaboración con @jcu_arq.",
+    "url": "https://www.instagram.com/jcu_arq/p/DHSc_neODqg/"
   }
 ]

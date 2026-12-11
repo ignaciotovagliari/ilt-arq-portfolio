@@ -147,7 +147,7 @@ export function Lightbox({ items, currentIndex, onClose, onChangeIndex }) {
         }}
       >
         <img
-          src={item.src}
+          src={item.url || item.src}
           alt={item.caption}
           draggable={false}
           onClick={() => {
