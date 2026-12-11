@@ -9,7 +9,14 @@ const FILTER_LABELS = [
   'RENDERS',
 ];
 
-export function Header({ activeFilter, onChangeFilter, activePost, onClosePost }) {
+export function Header({
+  activeFilter,
+  onChangeFilter,
+  activePost,
+  onClosePost,
+  inverted,
+  onTogglePolarity,
+}) {
   const handleSelectFilter = (label) => {
     onChangeFilter(label);
     if (activePost) {
@@ -32,9 +39,9 @@ export function Header({ activeFilter, onChangeFilter, activePost, onClosePost }
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-[#1A1A1E]">
+    <header className="sticky top-0 z-40 bg-[var(--bg)] border-b border-[var(--rule)]">
       <div className="w-full px-4 md:px-8 min-h-12 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        {/* Izquierda: monograma SVG compacto en negro */}
+        {/* Izquierda: monograma SVG compacto */}
         <a
           href="#portada"
           onClick={(e) => {
@@ -44,13 +51,13 @@ export function Header({ activeFilter, onChangeFilter, activePost, onClosePost }
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }
           }}
-          aria-label="Inicio ILT ARQ"
+          aria-label="Inicio ILT ΛRQ."
           className="inline-flex items-center shrink-0"
         >
-          <IltLogo size={22} color="#0E0E10" />
+          <IltLogo size={22} color="var(--fg)" />
         </a>
 
-        {/* Centro: filtros de apartados con inversión a bloque negro */}
+        {/* Centro: filtros de apartados con inversión a bloque sólido */}
         <nav
           aria-label="Apartados"
           className="order-3 md:order-2 w-full md:w-auto flex flex-wrap items-center justify-start md:justify-center gap-x-2 gap-y-1"
@@ -64,8 +71,8 @@ export function Header({ activeFilter, onChangeFilter, activePost, onClosePost }
                 onClick={() => handleSelectFilter(label)}
                 className={`font-medium text-[10px] tracking-[0.18em] uppercase px-2 py-0.5 border-0 cursor-pointer transition-colors duration-150 ${
                   isActive
-                    ? 'bg-[#0E0E10] text-white'
-                    : 'bg-transparent text-[#0E0E10] hover:bg-[#0E0E10] hover:text-white'
+                    ? 'bg-[var(--fg)] text-[var(--bg)]'
+                    : 'bg-transparent text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]'
                 }`}
               >
                 {label}
@@ -74,12 +81,12 @@ export function Header({ activeFilter, onChangeFilter, activePost, onClosePost }
           })}
         </nav>
 
-        {/* Derecha: INFO y @ILT_ARQ */}
+        {/* Derecha: INFO, @ILT_ARQ e interruptor de polaridad INVERTIR */}
         <div className="order-2 md:order-3 flex items-center gap-3 shrink-0">
           <a
             href="#info"
             onClick={handleInfoClick}
-            className="font-normal text-[10px] tracking-[0.18em] uppercase text-[#0E0E10] px-1.5 py-0.5 hover:bg-[#0E0E10] hover:text-white transition-colors duration-150"
+            className="font-normal text-[10px] tracking-[0.18em] uppercase text-[var(--fg)] px-1.5 py-0.5 hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors duration-150"
           >
             INFO
           </a>
@@ -87,10 +94,30 @@ export function Header({ activeFilter, onChangeFilter, activePost, onClosePost }
             href="https://www.instagram.com/ilt_arq/"
             target="_blank"
             rel="noreferrer"
-            className="font-normal text-[10px] tracking-[0.18em] uppercase text-[#0E0E10] px-1.5 py-0.5 hover:bg-[#0E0E10] hover:text-white transition-colors duration-150"
+            className="font-normal text-[10px] tracking-[0.18em] uppercase text-[var(--fg)] px-1.5 py-0.5 hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors duration-150"
           >
             @ILT_ARQ
           </a>
+          <button
+            type="button"
+            onClick={onTogglePolarity}
+            aria-pressed={inverted}
+            aria-label="Invertir polaridad blanco y negro"
+            className="inline-flex items-center gap-1.5 font-medium text-[10px] tracking-[0.18em] uppercase text-[var(--fg)] px-1.5 py-0.5 bg-transparent border-0 cursor-pointer hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors duration-150"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-flex w-[10px] h-[10px] border border-current shrink-0"
+            >
+              <span
+                className={`w-1/2 h-full ${inverted ? 'bg-transparent' : 'bg-current'}`}
+              />
+              <span
+                className={`w-1/2 h-full ${inverted ? 'bg-current' : 'bg-transparent'}`}
+              />
+            </span>
+            <span>INVERTIR</span>
+          </button>
         </div>
       </div>
     </header>

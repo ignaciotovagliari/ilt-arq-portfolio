@@ -23,10 +23,10 @@ export function InfoSection() {
   return (
     <section
       id="info"
-      className="w-full bg-[#0E0E10] text-white py-10 px-4 md:px-8 border-t border-[#2A2A2E] scroll-mt-12"
+      className="w-full bg-[var(--fg)] text-[var(--bg)] py-10 px-4 md:px-8 border-t border-[var(--rule-inv)] scroll-mt-12"
     >
       <div className="max-w-xl flex flex-col gap-3">
-        <p className="font-light text-[12px] leading-[1.8] text-white m-0">
+        <p className="font-light text-[12px] leading-[1.8] text-[var(--bg)] m-0">
           Ignacio Luca Tovagliari. Maestro Mayor de Obras y estudiante de Arquitectura en FADU UBA,
           Buenos Aires. Proyectos, concursos, intervenciones urbanas y colaboraciones.
         </p>
@@ -37,8 +37,8 @@ export function InfoSection() {
             onClick={handleCopyEmail}
             className={`font-normal text-[10px] tracking-[0.18em] uppercase px-2 py-0.5 border-0 cursor-pointer transition-colors duration-150 ${
               copied
-                ? 'bg-white text-[#0E0E10]'
-                : 'bg-transparent text-white hover:bg-white hover:text-[#0E0E10]'
+                ? 'bg-[var(--bg)] text-[var(--fg)]'
+                : 'bg-transparent text-[var(--bg)] hover:bg-[var(--bg)] hover:text-[var(--fg)]'
             }`}
           >
             {copied ? 'COPIADO' : CONTACT_EMAIL}
@@ -48,7 +48,7 @@ export function InfoSection() {
             href="https://www.instagram.com/ilt_arq/"
             target="_blank"
             rel="noreferrer"
-            className="font-normal text-[10px] tracking-[0.18em] uppercase text-[#7A7A80] px-2 py-0.5 hover:bg-white hover:text-[#0E0E10] transition-colors duration-150"
+            className="font-normal text-[10px] tracking-[0.18em] uppercase text-[var(--muted)] px-2 py-0.5 hover:bg-[var(--bg)] hover:text-[var(--fg)] transition-colors duration-150"
           >
             @ILT_ARQ
           </a>

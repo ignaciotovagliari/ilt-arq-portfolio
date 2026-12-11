@@ -8,6 +8,28 @@
   --color-rule-dark: #2A2A2E;
 }
 
+:root {
+  --bg: #FFFFFF;
+  --fg: #0E0E10;
+  --surface: #F5F5F5;
+  --rule: #1A1A1E;
+  --rule-inv: #2A2A2E;
+  --muted: #7A7A80;
+  --pattern-filter: none;
+  --pattern-opacity: 0.78;
+}
+
+:root[data-polarity="inverted"] {
+  --bg: #0E0E10;
+  --fg: #FFFFFF;
+  --surface: #18181C;
+  --rule: #2A2A2E;
+  --rule-inv: #D4D4D8;
+  --muted: #8E8E95;
+  --pattern-filter: invert(1);
+  --pattern-opacity: 0.22;
+}
+
 @layer base {
   *,
   *::before,
@@ -20,16 +42,16 @@
   html {
     scroll-behavior: smooth;
     font-family: "Montserrat", sans-serif;
-    background-color: #FFFFFF;
-    color: #0E0E10;
+    background-color: var(--bg);
+    color: var(--fg);
   }
 
   body {
     margin: 0;
     font-family: "Montserrat", sans-serif;
     font-weight: 400;
-    color: #0E0E10;
-    background-color: #FFFFFF;
+    color: var(--fg);
+    background-color: var(--bg);
     overflow-x: hidden;
   }
 }
@@ -41,5 +63,114 @@
   *::before,
   *::after {
     cursor: none !important;
+  }
+}
+
+/* =========================================================
+   CINÉTICA MINIMALISTA — GPU ONLY (transform + clip-path)
+   ========================================================= */
+
+@keyframes cad-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes cad-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes cad-block-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes cad-logo-cut {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes polarity-curtain-sweep {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  45% {
+    clip-path: inset(0 0 0 0);
+  }
+  55% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes arch-cut-enter {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.cad-line-y {
+  transform-origin: top center;
+  animation: cad-draw-y 340ms cubic-bezier(0.16, 1, 0.3, 1) 0ms both;
+  will-change: transform;
+}
+
+.cad-line-x {
+  transform-origin: left center;
+  animation: cad-draw-x 340ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  will-change: transform;
+}
+
+.cad-block {
+  animation: cad-block-wipe 320ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+  will-change: clip-path;
+}
+
+.cad-logo-reveal {
+  animation: cad-logo-cut 380ms cubic-bezier(0.16, 1, 0.3, 1) 320ms both;
+  will-change: clip-path;
+}
+
+.polarity-curtain {
+  animation: polarity-curtain-sweep 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: clip-path;
+}
+
+.arch-cut-enter {
+  animation: arch-cut-enter 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: clip-path;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cad-line-y,
+  .cad-line-x,
+  .cad-block,
+  .cad-logo-reveal,
+  .polarity-curtain,
+  .arch-cut-enter {
+    animation: none !important;
   }
 }
