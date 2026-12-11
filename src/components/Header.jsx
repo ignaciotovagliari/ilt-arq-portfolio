@@ -11,25 +11,13 @@ const FILTER_LABELS = [
 
 export function Header({
   activeFilter,
-  onChangeFilter,
+  onSelectFilter,
   activePost,
   onNavigateHome,
   onNavigateInfo,
   inverted,
   onTogglePolarity,
 }) {
-  const handleSelectFilter = (label) => {
-    onChangeFilter(label);
-    if (activePost) {
-      onNavigateHome({ scrollToProjects: true });
-    } else {
-      setTimeout(() => {
-        const el = document.getElementById('proyectos');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 30);
-    }
-  };
-
   return (
     <header className="sticky top-0 z-40 bg-[var(--bg)] border-b border-[var(--rule)]">
       <div className="w-full px-4 md:px-8 min-h-12 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -38,7 +26,7 @@ export function Header({
           href="#/"
           onClick={(e) => {
             e.preventDefault();
-            onNavigateHome({ scrollToTop: true });
+            onNavigateHome();
           }}
           aria-label="Inicio ILT ΛRQ."
           className="inline-flex items-center shrink-0"
@@ -57,7 +45,7 @@ export function Header({
               <button
                 key={label}
                 type="button"
-                onClick={() => handleSelectFilter(label)}
+                onClick={() => onSelectFilter(label)}
                 className={`font-medium text-[10px] tracking-[0.18em] uppercase px-2 py-0.5 border-0 cursor-pointer transition-colors duration-150 ${
                   isActive
                     ? 'bg-[var(--fg)] text-[var(--bg)]'

@@ -7,16 +7,36 @@ import { PostView } from './components/PostView';
 import { InfoSection } from './components/InfoSection';
 import { CadCursor } from './components/CadCursor';
 
+const SECTION_TO_SLUG = {
+  TODO: '',
+  PROYECTOS: 'proyectos',
+  CONCURSOS: 'concursos',
+  'EXPLORACIONES MORFOLÓGICAS': 'exploraciones-morfologicas',
+  RENDERS: 'renders',
+};
+
+const SLUG_TO_SECTION = {
+  proyectos: 'PROYECTOS',
+  concursos: 'CONCURSOS',
+  'exploraciones-morfologicas': 'EXPLORACIONES MORFOLÓGICAS',
+  renders: 'RENDERS',
+};
+
+function sectionToHash(section) {
+  const slug = SECTION_TO_SLUG[section];
+  return slug ? `#/apartado/${slug}` : '#/';
+}
+
 function parseHashRoute(hash) {
   const clean = (hash || '').replace(/^#/, '');
 
-  const lightboxMatch = clean.match(/^\/proyecto\/([^/]+)\/imagen\/(\d+)$/);
+  const lightboxMatch = clean.match(/^\/lightbox\/([^/]+)\/(\d+)$/);
   if (lightboxMatch) {
     const slug = decodeURIComponent(lightboxMatch[1]);
     const post = postsData.find((p) => p.slug === slug);
     if (post) {
       const idx = Math.max(0, Math.min(post.images.length - 1, Number(lightboxMatch[2]) - 1));
-      return { view: 'lightbox', slug, lightboxIndex: idx };
+      return { view: 'lightbox', section: 'TODO', slug, lightboxIndex: idx };
     }
   }
 
@@ -25,21 +45,28 @@ function parseHashRoute(hash) {
     const slug = decodeURIComponent(projectMatch[1]);
     const post = postsData.find((p) => p.slug === slug);
     if (post) {
-      return { view: 'project', slug, lightboxIndex: null };
+      return { view: 'project', section: 'TODO', slug, lightboxIndex: null };
     }
   }
 
-  if (clean === '/info' || clean === 'info') {
-    return { view: 'info', slug: null, lightboxIndex: null };
+  const sectionMatch = clean.match(/^\/apartado\/([^/]+)$/);
+  if (sectionMatch) {
+    const secSlug = decodeURIComponent(sectionMatch[1]);
+    const section = SLUG_TO_SECTION[secSlug] || 'TODO';
+    return { view: 'grid', section, slug: null, lightboxIndex: null };
   }
 
-  return { view: 'home', slug: null, lightboxIndex: null };
+  if (clean === '/info' || clean === 'info') {
+    return { view: 'info', section: 'TODO', slug: null, lightboxIndex: null };
+  }
+
+  return { view: 'grid', section: 'TODO', slug: null, lightboxIndex: null };
 }
 
 export default function App() {
   const initialRoute = useMemo(() => parseHashRoute(window.location.hash), []);
 
-  const [activeFilter, setActiveFilter] = useState('TODO');
+  const [activeFilter, setActiveFilter] = useState(initialRoute.section);
   const [activeSlug, setActiveSlug] = useState(initialRoute.slug);
   const [lightboxIndex, setLightboxIndex] = useState(initialRoute.lightboxIndex);
   const [inverted, setInverted] = useState(false);
@@ -47,44 +74,75 @@ export default function App() {
   const [curtainColor, setCurtainColor] = useState('#0E0E10');
 
   const timersRef = useRef([]);
-  const savedGridScrollYRef = useRef(0);
-  const historyDepthRef = useRef(0);
+  const returnContextRef = useRef({
+    section: initialRoute.section,
+    scrollY: 0,
+  });
 
   useEffect(() => {
     document.documentElement.dataset.polarity = inverted ? 'inverted' : 'normal';
   }, [inverted]);
 
-  // Al cargar directamente en #/info, desplazarse a #info
+  // Si entra directo por link compartido a #/info o #/apartado/...
   useEffect(() => {
     if (initialRoute.view === 'info') {
-      requestAnimationFrame(() => {
+      setTimeout(() => {
         const el = document.getElementById('info');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+      }, 40);
+    } else if (initialRoute.view === 'grid' && initialRoute.section !== 'TODO') {
+      setTimeout(() => {
+        const el = document.getElementById('proyectos');
+        if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }, 40);
     }
-  }, [initialRoute.view]);
+  }, [initialRoute.view, initialRoute.section]);
 
-  // Sincronización con el botón Atrás / Adelante real del navegador y celular (popstate)
+  // Listener exclusivo de popstate (nunca dispara pushState dentro de useEffect)
   useEffect(() => {
     const handlePopState = (e) => {
       const route = parseHashRoute(window.location.hash);
       const state = e.state || {};
 
-      setActiveSlug(route.slug);
-      setLightboxIndex(route.lightboxIndex);
+      if (route.view === 'lightbox') {
+        setActiveSlug(route.slug);
+        setLightboxIndex(route.lightboxIndex);
+        return;
+      }
+
+      if (route.view === 'project') {
+        setActiveSlug(route.slug);
+        setLightboxIndex(null);
+        return;
+      }
 
       if (route.view === 'info') {
-        requestAnimationFrame(() => {
+        setActiveSlug(null);
+        setLightboxIndex(null);
+        setTimeout(() => {
           const el = document.getElementById('info');
           if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      } else if (route.view === 'home') {
-        const targetY =
-          typeof state.scrollY === 'number' ? state.scrollY : savedGridScrollYRef.current;
-        requestAnimationFrame(() => {
-          window.scrollTo({ top: targetY, behavior: 'instant' });
-        });
+        }, 40);
+        return;
       }
+
+      // Volviendo a la grilla: restaurar el apartado exacto y la posición de scroll previa
+      const targetSection =
+        state.section || state.returnSection || route.section || returnContextRef.current.section || 'TODO';
+      const targetScroll =
+        typeof state.scrollY === 'number'
+          ? state.scrollY
+          : typeof state.returnScroll === 'number'
+            ? state.returnScroll
+            : returnContextRef.current.scrollY || 0;
+
+      setActiveFilter(targetSection);
+      setActiveSlug(null);
+      setLightboxIndex(null);
+
+      requestAnimationFrame(() => {
+        window.scrollTo(0, targetScroll);
+      });
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -116,40 +174,91 @@ export default function App() {
     timersRef.current.push(t1, t2);
   };
 
-  // Abrir proyecto desde la grilla o navegar a otro proyecto
-  const handleSelectPost = useCallback(
-    (post) => {
-      if (!activeSlug) {
-        // Guardar la posición actual de scroll en la entrada actual del historial antes de navegar
-        savedGridScrollYRef.current = window.scrollY;
-        window.history.replaceState(
-          { ...(window.history.state || {}), view: 'home', scrollY: window.scrollY },
+  // Cambiar de apartado en la barra de filtros (replaceState con #/apartado/<slug> o #/)
+  const handleSelectFilter = useCallback(
+    (section) => {
+      setActiveFilter(section);
+
+      if (activeSlug) {
+        setActiveSlug(null);
+        setLightboxIndex(null);
+        window.history.pushState(
+          { view: 'grid', section, scrollY: 0, fromApp: true },
           '',
-          window.location.hash || '#/'
+          sectionToHash(section)
+        );
+      } else {
+        window.history.replaceState(
+          { view: 'grid', section, scrollY: window.scrollY },
+          '',
+          sectionToHash(section)
         );
       }
 
-      historyDepthRef.current += 1;
-      window.history.pushState(
-        { view: 'project', slug: post.slug, fromApp: true },
-        '',
-        `#/proyecto/${encodeURIComponent(post.slug)}`
-      );
-      setActiveSlug(post.slug);
-      setLightboxIndex(null);
+      setTimeout(() => {
+        const el = document.getElementById('proyectos');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 30);
     },
     [activeSlug]
   );
 
-  // Botón visual ← VOLVER: usa history.back() o vuelve a la grilla si entró por link directo
+  // Abrir proyecto desde la grilla (pushState) o pasar a anterior/siguiente (replaceState conservando retorno)
+  const handleSelectPost = useCallback(
+    (post) => {
+      if (!activeSlug) {
+        const savedScroll = window.scrollY;
+        returnContextRef.current = { section: activeFilter, scrollY: savedScroll };
+
+        // Guardar estado actual en la entrada de la grilla antes de apilar el proyecto
+        window.history.replaceState(
+          { view: 'grid', section: activeFilter, scrollY: savedScroll },
+          '',
+          sectionToHash(activeFilter)
+        );
+
+        window.history.pushState(
+          {
+            view: 'project',
+            slug: post.slug,
+            returnSection: activeFilter,
+            returnScroll: savedScroll,
+            fromApp: true,
+          },
+          '',
+          `#/proyecto/${encodeURIComponent(post.slug)}`
+        );
+      } else {
+        // ← ANTERIOR / SIGUIENTE →: replaceState conservando el apartado y scroll originales
+        const { section: returnSection, scrollY: returnScroll } = returnContextRef.current;
+        window.history.replaceState(
+          {
+            view: 'project',
+            slug: post.slug,
+            returnSection,
+            returnScroll,
+            fromApp: Boolean(window.history.state?.fromApp),
+          },
+          '',
+          `#/proyecto/${encodeURIComponent(post.slug)}`
+        );
+      }
+
+      setActiveSlug(post.slug);
+      setLightboxIndex(null);
+    },
+    [activeSlug, activeFilter]
+  );
+
+  // Botón visual ← VOLVER: llama a history.back() o vuelve a #/ si entró por link externo
   const handleBackFromPost = useCallback(() => {
-    if (window.history.state?.fromApp || historyDepthRef.current > 0) {
-      historyDepthRef.current = Math.max(0, historyDepthRef.current - 1);
+    if (window.history.state?.fromApp) {
       window.history.back();
       return;
     }
 
-    window.history.replaceState({ view: 'home', scrollY: 0 }, '', '#/');
+    window.history.replaceState({ view: 'grid', section: 'TODO', scrollY: 0 }, '', '#/');
+    setActiveFilter('TODO');
     setActiveSlug(null);
     setLightboxIndex(null);
     requestAnimationFrame(() => {
@@ -158,15 +267,22 @@ export default function App() {
     });
   }, []);
 
-  // Lightbox sincronizado con History API (Atrás cierra solo el Lightbox)
+  // Lightbox con pushState para que Atrás cierre primero el Lightbox
   const handleOpenLightbox = useCallback(
     (idx) => {
       if (!activeSlug) return;
-      historyDepthRef.current += 1;
+      const { section: returnSection, scrollY: returnScroll } = returnContextRef.current;
       window.history.pushState(
-        { view: 'lightbox', slug: activeSlug, index: idx, fromApp: true },
+        {
+          view: 'lightbox',
+          slug: activeSlug,
+          index: idx,
+          returnSection,
+          returnScroll,
+          fromApp: true,
+        },
         '',
-        `#/proyecto/${encodeURIComponent(activeSlug)}/imagen/${idx + 1}`
+        `#/lightbox/${encodeURIComponent(activeSlug)}/${idx + 1}`
       );
       setLightboxIndex(idx);
     },
@@ -179,7 +295,7 @@ export default function App() {
       window.history.replaceState(
         { ...(window.history.state || {}), view: 'lightbox', slug: activeSlug, index: idx },
         '',
-        `#/proyecto/${encodeURIComponent(activeSlug)}/imagen/${idx + 1}`
+        `#/lightbox/${encodeURIComponent(activeSlug)}/${idx + 1}`
       );
       setLightboxIndex(idx);
     },
@@ -188,7 +304,6 @@ export default function App() {
 
   const handleCloseLightbox = useCallback(() => {
     if (window.history.state?.view === 'lightbox') {
-      historyDepthRef.current = Math.max(0, historyDepthRef.current - 1);
       window.history.back();
       return;
     }
@@ -196,26 +311,38 @@ export default function App() {
     setLightboxIndex(null);
     if (activeSlug) {
       window.history.replaceState(
-        { view: 'project', slug: activeSlug, fromApp: true },
+        {
+          view: 'project',
+          slug: activeSlug,
+          returnSection: returnContextRef.current.section,
+          returnScroll: returnContextRef.current.scrollY,
+          fromApp: Boolean(window.history.state?.fromApp),
+        },
         '',
         `#/proyecto/${encodeURIComponent(activeSlug)}`
       );
     }
   }, [activeSlug]);
 
-  // Navegar a INFO registrando estado en el historial para que Atrás vuelva a la vista anterior
+  // Navegar a INFO con pushState guardando el apartado y scroll anterior
   const handleNavigateInfo = useCallback(() => {
     if (!activeSlug) {
-      savedGridScrollYRef.current = window.scrollY;
+      const savedScroll = window.scrollY;
+      returnContextRef.current = { section: activeFilter, scrollY: savedScroll };
       window.history.replaceState(
-        { ...(window.history.state || {}), view: 'home', scrollY: window.scrollY },
+        { view: 'grid', section: activeFilter, scrollY: savedScroll },
         '',
-        window.location.hash || '#/'
+        sectionToHash(activeFilter)
       );
     }
 
-    historyDepthRef.current += 1;
-    window.history.pushState({ view: 'info', fromApp: true }, '', '#/info');
+    const { section: returnSection, scrollY: returnScroll } = returnContextRef.current;
+    window.history.pushState(
+      { view: 'info', returnSection, returnScroll, fromApp: true },
+      '',
+      '#/info'
+    );
+
     setActiveSlug(null);
     setLightboxIndex(null);
 
@@ -223,29 +350,23 @@ export default function App() {
       const el = document.getElementById('info');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 40);
-  }, [activeSlug]);
+  }, [activeSlug, activeFilter]);
 
-  // Volver al inicio / grilla desde el Header
-  const handleNavigateHome = useCallback(
-    ({ scrollToTop = false, scrollToProjects = false } = {}) => {
-      if (activeSlug || window.location.hash === '#/info') {
-        historyDepthRef.current += 1;
-        window.history.pushState({ view: 'home', scrollY: 0, fromApp: true }, '', '#/');
-      }
-      setActiveSlug(null);
-      setLightboxIndex(null);
-
-      requestAnimationFrame(() => {
-        if (scrollToTop) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else if (scrollToProjects) {
-          const el = document.getElementById('proyectos');
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    },
-    [activeSlug]
-  );
+  // Clic en el monograma del header: volver arriba a la portada
+  const handleNavigateHome = useCallback(() => {
+    if (activeSlug || window.location.hash === '#/info') {
+      window.history.pushState(
+        { view: 'grid', section: activeFilter, scrollY: 0, fromApp: true },
+        '',
+        sectionToHash(activeFilter)
+      );
+    }
+    setActiveSlug(null);
+    setLightboxIndex(null);
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }, [activeSlug, activeFilter]);
 
   const activeIndex = useMemo(
     () => postsData.findIndex((p) => p.slug === activeSlug),
@@ -275,7 +396,7 @@ export default function App() {
 
       <Header
         activeFilter={activeFilter}
-        onChangeFilter={setActiveFilter}
+        onSelectFilter={handleSelectFilter}
         activePost={Boolean(activePost)}
         onNavigateHome={handleNavigateHome}
         onNavigateInfo={handleNavigateInfo}
