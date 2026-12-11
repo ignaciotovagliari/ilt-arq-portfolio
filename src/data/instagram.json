@@ -1,0 +1,56 @@
+[
+  {
+    "id": "IG-01",
+    "series": "ARQUITECTOS · 03",
+    "title": "Zaha Hadid",
+    "date": "DIC 2026",
+    "image": "/images/curvas-conicas.jpg",
+    "caption": "Una arquitecta adelantada a su tiempo,, Zaha Hadid. «Antes de diseñar edificios, estudiaba las formas que los hacían posible.»",
+    "url": "https://www.instagram.com/ilt_arq/"
+  },
+  {
+    "id": "IG-02",
+    "series": "PROYECTO · A1 FADU",
+    "title": "Jardín de Infantes, Barracas (2/2)",
+    "date": "NOV 2026",
+    "image": "/images/jardin-barracas.jpg",
+    "caption": "Pabellones de ladrillo visto, cubierta de hormigón y expansión directa hacia patios arbolados en Barracas, CABA.",
+    "url": "https://www.instagram.com/ilt_arq/"
+  },
+  {
+    "id": "IG-03",
+    "series": "ARQUITECTURA HISTÓRICA · 04",
+    "title": "Casa sobre el Arroyo — Amancio Williams",
+    "date": "NOV 2026",
+    "image": "/images/centro-cultural.jpg",
+    "caption": "Amancio Williams & Delfina Gálvez Bunge, Mar del Plata (1943–1945). Arco estructural de hormigón armado suspendido sobre el arroyo.",
+    "url": "https://www.instagram.com/ilt_arq/"
+  },
+  {
+    "id": "IG-04",
+    "series": "ARQUITECTOS · 02",
+    "title": "Frank Lloyd Wright",
+    "date": "SEP 2026",
+    "image": "/images/vivienda-social.jpg",
+    "caption": "El mayor arquitecto estadounidense de todos los tiempos,, Frank Lloyd Wright. «Si inviertes en belleza, permanecerá contigo toda la vida.»",
+    "url": "https://www.instagram.com/ilt_arq/"
+  },
+  {
+    "id": "IG-05",
+    "series": "RENDERS · FADER",
+    "title": "Render Interior & Exterior FADER",
+    "date": "SEP 2026",
+    "image": "/images/interior-fader.jpg",
+    "caption": "Estudio de iluminación matutina, madera natural y hormigón oscuro a escala peatonal en Buenos Aires.",
+    "url": "https://www.instagram.com/ilt_arq/"
+  },
+  {
+    "id": "IG-06",
+    "series": "CONCURSO · A1",
+    "title": "Proyecto \"NEXO\" — Mención Honorífica",
+    "date": "SEP 2026",
+    "image": "/images/nexo-axonometria.jpg",
+    "caption": "Axonometría analítica de pérgola urbana sobre plaza adoquinada. Mención honorífica en concurso etapa facultad.",
+    "url": "https://www.instagram.com/ilt_arq/"
+  }
+]

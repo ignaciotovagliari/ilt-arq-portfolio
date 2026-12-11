@@ -12,6 +12,7 @@
   *::before,
   *::after {
     border-radius: 0px !important;
+    box-shadow: none !important;
   }
 
   html {
@@ -27,10 +28,11 @@
     font-weight: 400;
     color: #222228;
     background-color: #FFFFFF;
-    /* Textura sutil de puntos grises 1px (#D8D8DC a baja opacidad), replicando la trama del logo */
-    background-image: radial-gradient(rgba(216, 216, 220, 0.72) 1px, transparent 1px);
-    background-size: 14px 14px;
+    /* Trama técnica de puntos 1px (#D8D8DC) con paso de 16px × 16px */
+    background-image: radial-gradient(#D8D8DC 1px, transparent 1px);
+    background-size: 16px 16px;
     background-position: 0 0;
+    overflow-x: hidden;
   }
 
   button,
@@ -41,11 +43,11 @@
   }
 }
 
-/* Etiquetas técnicas: Montserrat Medium (500), 11px-12px, mayúsculas, tracking amplio y tabular-nums */
+/* Etiquetas técnicas: Montserrat Medium (500), mayúsculas pequeñas, tracking amplio, tabular-nums */
 .tech-label {
   font-weight: 500;
   font-size: 11px;
-  line-height: 1.3;
+  line-height: 1.35;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
@@ -55,13 +57,15 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Superficie arquitectónica sólida sin sombras ni bordes redondeados */
-.sheet-surface {
-  background-color: #FFFFFF;
-  border: 1px solid #D8D8DC;
+/* Marca personal en Montserrat Light (300) mayúsculas con tracking amplio */
+.brand-signature {
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
-.sheet-surface-translucent {
-  background-color: rgba(255, 255, 255, 0.92);
+/* Superficie blanca ortogonal sin sombras */
+.sheet-surface {
+  background-color: #FFFFFF;
   border: 1px solid #D8D8DC;
 }
