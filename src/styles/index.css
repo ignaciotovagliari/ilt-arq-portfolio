@@ -2,9 +2,11 @@
 
 @theme {
   --font-sans: "Montserrat", sans-serif;
-  --color-carbon: #222228;
-  --color-techgray: #6E6E77;
-  --color-rule: #D8D8DC;
+  --color-concrete: #EAEAEA;
+  --color-paper: #F7F7F7;
+  --color-graphite: #1A1A1E;
+  --color-techgray: #66666A;
+  --color-rule: #CCCCCC;
 }
 
 @layer base {
@@ -19,21 +21,16 @@
   html {
     scroll-behavior: smooth;
     font-family: "Montserrat", sans-serif;
-    background-color: #FFFFFF;
-    color: #222228;
+    background-color: #EAEAEA;
+    color: #1A1A1E;
   }
 
   body {
     margin: 0;
     font-family: "Montserrat", sans-serif;
     font-weight: 400;
-    color: #222228;
-    background-color: #FFFFFF;
-    /* Textura real adjunta en public/bg-texture.jpg sin patrones CSS */
-    background-image: url('/bg-texture.jpg');
-    background-repeat: repeat;
-    background-attachment: fixed;
-    background-position: top left;
+    color: #1A1A1E;
+    background-color: #EAEAEA;
     overflow-x: hidden;
   }
 }
@@ -58,8 +55,8 @@
   letter-spacing: 0.2em;
 }
 
-/* Superficie blanca ortogonal sobre textura */
+/* Lámina / superficie blanco papel suave (#F7F7F7) recortada sobre gris hormigón (#EAEAEA) */
 .sheet-surface {
-  background-color: #FFFFFF;
-  border: 1px solid #D8D8DC;
+  background-color: #F7F7F7;
+  border: 1px solid #CCCCCC;
 }

@@ -63,11 +63,11 @@ export function Lightbox({ items, currentIndex, onClose, onChangeIndex }) {
 
   const handleMouseUp = () => setDragging(false);
 
-  const bgClass = darkBg ? 'bg-[#222228] text-white' : 'bg-white text-[#222228]';
-  const borderClass = darkBg ? 'border-white/25' : 'border-[#D8D8DC]';
+  const bgClass = darkBg ? 'bg-[#1A1A1E] text-white' : 'bg-[#F7F7F7] text-[#1A1A1E]';
+  const borderClass = darkBg ? 'border-white/25' : 'border-[#CCCCCC]';
   const btnClass = darkBg
-    ? 'border-white/40 text-white hover:bg-white hover:text-[#222228]'
-    : 'border-[#222228] text-[#222228] hover:bg-[#222228] hover:text-white';
+    ? 'border-white/40 text-white hover:bg-white hover:text-[#1A1A1E]'
+    : 'border-[#1A1A1E] text-[#1A1A1E] hover:bg-[#1A1A1E] hover:text-white';
 
   return (
     <div
@@ -87,7 +87,7 @@ export function Lightbox({ items, currentIndex, onClose, onChangeIndex }) {
 
         {/* Controles de zoom y fondo */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className={`inline-flex items-center border ${darkBg ? 'border-white/40' : 'border-[#222228]'}`}>
+          <div className={`inline-flex items-center border ${darkBg ? 'border-white/40' : 'border-[#1A1A1E]'}`}>
             <button
               type="button"
               onClick={zoomOut}
@@ -170,7 +170,7 @@ export function Lightbox({ items, currentIndex, onClose, onChangeIndex }) {
                 onChangeIndex((currentIndex - 1 + items.length) % items.length);
               }}
               className={`absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 border p-2.5 cursor-pointer transition-colors duration-150 ${btnClass} ${
-                darkBg ? 'bg-[#222228]' : 'bg-white'
+                darkBg ? 'bg-[#1A1A1E]' : 'bg-[#F7F7F7]'
               }`}
             >
               <ChevronLeft size={18} />
@@ -183,7 +183,7 @@ export function Lightbox({ items, currentIndex, onClose, onChangeIndex }) {
                 onChangeIndex((currentIndex + 1) % items.length);
               }}
               className={`absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 border p-2.5 cursor-pointer transition-colors duration-150 ${btnClass} ${
-                darkBg ? 'bg-[#222228]' : 'bg-white'
+                darkBg ? 'bg-[#1A1A1E]' : 'bg-[#F7F7F7]'
               }`}
             >
               <ChevronRight size={18} />

@@ -61,13 +61,13 @@ export default function App() {
         )}
       </main>
 
-      <footer className="bg-white border-t border-[#D8D8DC] py-6">
+      <footer className="bg-[#F7F7F7] border-t border-[#CCCCCC] py-6">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <span className="brand-signature text-[11px] text-[#222228]">
+          <span className="brand-signature text-[11px] text-[#1A1A1E]">
             ILT / ARQ. — Ignacio Luca Tovagliari.
           </span>
-          <span className="tech-label text-[#6E6E77]">
-            Archivo de Arquitectura · Buenos Aires · AR
+          <span className="tech-label text-[#66666A]">
+            Archivo de Arquitectura · FADU UBA · Buenos Aires
           </span>
         </div>
       </footer>
