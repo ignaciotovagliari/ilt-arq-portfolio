@@ -3,10 +3,13 @@ import postsData from './data/posts.json';
 import { HeroCover } from './components/HeroCover';
 import { Header } from './components/Header';
 import { GallerySection } from './components/GallerySection';
+import { BitacoraSection } from './components/BitacoraSection';
+import { StoryViewer } from './components/StoryViewer';
 import { KreaSection } from './components/KreaSection';
 import { PostView } from './components/PostView';
 import { InfoSection } from './components/InfoSection';
 import { CadCursor } from './components/CadCursor';
+import { loadBitacoraHighlights } from './services/driveBitacora';
 
 const SECTION_TO_SLUG = {
   TODO: '',
@@ -31,13 +34,24 @@ function sectionToHash(section) {
 function parseHashRoute(hash) {
   const clean = (hash || '').replace(/^#/, '');
 
+  const storyMatch = clean.match(/^\/bitacora\/([^/]+)$/);
+  if (storyMatch) {
+    return {
+      view: 'story',
+      section: 'TODO',
+      slug: null,
+      lightboxIndex: null,
+      storySlug: decodeURIComponent(storyMatch[1]),
+    };
+  }
+
   const lightboxMatch = clean.match(/^\/lightbox\/([^/]+)\/(\d+)$/);
   if (lightboxMatch) {
     const slug = decodeURIComponent(lightboxMatch[1]);
     const post = postsData.find((p) => p.slug === slug);
     if (post) {
       const idx = Math.max(0, Math.min(post.images.length - 1, Number(lightboxMatch[2]) - 1));
-      return { view: 'lightbox', section: 'TODO', slug, lightboxIndex: idx };
+      return { view: 'lightbox', section: 'TODO', slug, lightboxIndex: idx, storySlug: null };
     }
   }
 
@@ -46,7 +60,7 @@ function parseHashRoute(hash) {
     const slug = decodeURIComponent(projectMatch[1]);
     const post = postsData.find((p) => p.slug === slug);
     if (post) {
-      return { view: 'project', section: 'TODO', slug, lightboxIndex: null };
+      return { view: 'project', section: 'TODO', slug, lightboxIndex: null, storySlug: null };
     }
   }
 
@@ -54,14 +68,14 @@ function parseHashRoute(hash) {
   if (sectionMatch) {
     const secSlug = decodeURIComponent(sectionMatch[1]);
     const section = SLUG_TO_SECTION[secSlug] || 'TODO';
-    return { view: 'grid', section, slug: null, lightboxIndex: null };
+    return { view: 'grid', section, slug: null, lightboxIndex: null, storySlug: null };
   }
 
   if (clean === '/info' || clean === 'info') {
-    return { view: 'info', section: 'TODO', slug: null, lightboxIndex: null };
+    return { view: 'info', section: 'TODO', slug: null, lightboxIndex: null, storySlug: null };
   }
 
-  return { view: 'grid', section: 'TODO', slug: null, lightboxIndex: null };
+  return { view: 'grid', section: 'TODO', slug: null, lightboxIndex: null, storySlug: null };
 }
 
 export default function App() {
@@ -70,6 +84,8 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState(initialRoute.section);
   const [activeSlug, setActiveSlug] = useState(initialRoute.slug);
   const [lightboxIndex, setLightboxIndex] = useState(initialRoute.lightboxIndex);
+  const [activeStorySlug, setActiveStorySlug] = useState(initialRoute.storySlug);
+  const [highlights, setHighlights] = useState([]);
   const [inverted, setInverted] = useState(false);
   const [curtainKey, setCurtainKey] = useState(0);
   const [curtainColor, setCurtainColor] = useState('#0E0E10');
@@ -79,6 +95,17 @@ export default function App() {
     section: initialRoute.section,
     scrollY: 0,
   });
+
+  // Carga dinámica de destacadas desde Google Drive (cacheada en sessionStorage)
+  useEffect(() => {
+    let active = true;
+    loadBitacoraHighlights().then((items) => {
+      if (active) setHighlights(items);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.polarity = inverted ? 'inverted' : 'normal';
@@ -105,19 +132,29 @@ export default function App() {
       const route = parseHashRoute(window.location.hash);
       const state = e.state || {};
 
+      if (route.view === 'story') {
+        setActiveStorySlug(route.storySlug);
+        setActiveSlug(null);
+        setLightboxIndex(null);
+        return;
+      }
+
       if (route.view === 'lightbox') {
+        setActiveStorySlug(null);
         setActiveSlug(route.slug);
         setLightboxIndex(route.lightboxIndex);
         return;
       }
 
       if (route.view === 'project') {
+        setActiveStorySlug(null);
         setActiveSlug(route.slug);
         setLightboxIndex(null);
         return;
       }
 
       if (route.view === 'info') {
+        setActiveStorySlug(null);
         setActiveSlug(null);
         setLightboxIndex(null);
         setTimeout(() => {
@@ -129,7 +166,11 @@ export default function App() {
 
       // Volviendo a la grilla: restaurar el apartado exacto y la posición de scroll previa
       const targetSection =
-        state.section || state.returnSection || route.section || returnContextRef.current.section || 'TODO';
+        state.section ||
+        state.returnSection ||
+        route.section ||
+        returnContextRef.current.section ||
+        'TODO';
       const targetScroll =
         typeof state.scrollY === 'number'
           ? state.scrollY
@@ -140,6 +181,7 @@ export default function App() {
       setActiveFilter(targetSection);
       setActiveSlug(null);
       setLightboxIndex(null);
+      setActiveStorySlug(null);
 
       requestAnimationFrame(() => {
         window.scrollTo(0, targetScroll);
@@ -179,6 +221,7 @@ export default function App() {
   const handleSelectFilter = useCallback(
     (section) => {
       setActiveFilter(section);
+      setActiveStorySlug(null);
 
       if (activeSlug) {
         setActiveSlug(null);
@@ -211,7 +254,6 @@ export default function App() {
         const savedScroll = window.scrollY;
         returnContextRef.current = { section: activeFilter, scrollY: savedScroll };
 
-        // Guardar estado actual en la entrada de la grilla antes de apilar el proyecto
         window.history.replaceState(
           { view: 'grid', section: activeFilter, scrollY: savedScroll },
           '',
@@ -230,7 +272,6 @@ export default function App() {
           `#/proyecto/${encodeURIComponent(post.slug)}`
         );
       } else {
-        // ← ANTERIOR / SIGUIENTE →: replaceState conservando el apartado y scroll originales
         const { section: returnSection, scrollY: returnScroll } = returnContextRef.current;
         window.history.replaceState(
           {
@@ -245,6 +286,7 @@ export default function App() {
         );
       }
 
+      setActiveStorySlug(null);
       setActiveSlug(post.slug);
       setLightboxIndex(null);
     },
@@ -325,6 +367,74 @@ export default function App() {
     }
   }, [activeSlug]);
 
+  // Historias Destacadas (BITÁCORA): pushState al abrir, replaceState al avanzar destacada, back al cerrar
+  const handleOpenStory = useCallback(
+    (item) => {
+      const savedScroll = window.scrollY;
+      returnContextRef.current = { section: activeFilter, scrollY: savedScroll };
+
+      window.history.replaceState(
+        { view: 'grid', section: activeFilter, scrollY: savedScroll },
+        '',
+        sectionToHash(activeFilter)
+      );
+
+      window.history.pushState(
+        {
+          view: 'story',
+          highlightId: item.id,
+          storySlug: item.slug,
+          returnSection: activeFilter,
+          returnScroll: savedScroll,
+          fromApp: true,
+        },
+        '',
+        `#/bitacora/${encodeURIComponent(item.slug)}`
+      );
+
+      setActiveStorySlug(item.slug);
+    },
+    [activeFilter]
+  );
+
+  const handleChangeStoryHighlight = useCallback(
+    (nextIdx) => {
+      const nextItem = highlights[nextIdx];
+      if (!nextItem) return;
+      const { section: returnSection, scrollY: returnScroll } = returnContextRef.current;
+
+      window.history.replaceState(
+        {
+          view: 'story',
+          highlightId: nextItem.id,
+          storySlug: nextItem.slug,
+          returnSection,
+          returnScroll,
+          fromApp: Boolean(window.history.state?.fromApp),
+        },
+        '',
+        `#/bitacora/${encodeURIComponent(nextItem.slug)}`
+      );
+
+      setActiveStorySlug(nextItem.slug);
+    },
+    [highlights]
+  );
+
+  const handleCloseStory = useCallback(() => {
+    if (window.history.state?.view === 'story' && window.history.state?.fromApp) {
+      window.history.back();
+      return;
+    }
+
+    window.history.replaceState(
+      { view: 'grid', section: activeFilter, scrollY: returnContextRef.current.scrollY || 0 },
+      '',
+      sectionToHash(activeFilter)
+    );
+    setActiveStorySlug(null);
+  }, [activeFilter]);
+
   // Navegar a INFO con pushState guardando el apartado y scroll anterior
   const handleNavigateInfo = useCallback(() => {
     if (!activeSlug) {
@@ -344,6 +454,7 @@ export default function App() {
       '#/info'
     );
 
+    setActiveStorySlug(null);
     setActiveSlug(null);
     setLightboxIndex(null);
 
@@ -355,19 +466,20 @@ export default function App() {
 
   // Clic en el monograma del header: volver arriba a la portada
   const handleNavigateHome = useCallback(() => {
-    if (activeSlug || window.location.hash === '#/info') {
+    if (activeSlug || activeStorySlug || window.location.hash === '#/info') {
       window.history.pushState(
         { view: 'grid', section: activeFilter, scrollY: 0, fromApp: true },
         '',
         sectionToHash(activeFilter)
       );
     }
+    setActiveStorySlug(null);
     setActiveSlug(null);
     setLightboxIndex(null);
     requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-  }, [activeSlug, activeFilter]);
+  }, [activeSlug, activeStorySlug, activeFilter]);
 
   const activeIndex = useMemo(
     () => postsData.findIndex((p) => p.slug === activeSlug),
@@ -378,6 +490,13 @@ export default function App() {
   const prevPost =
     activeIndex >= 0 ? postsData[(activeIndex - 1 + postsData.length) % postsData.length] : null;
   const nextPost = activeIndex >= 0 ? postsData[(activeIndex + 1) % postsData.length] : null;
+
+  const activeStoryIndex = useMemo(() => {
+    if (!activeStorySlug || highlights.length === 0) return -1;
+    return highlights.findIndex(
+      (h) => h.slug === activeStorySlug || h.id === activeStorySlug
+    );
+  }, [activeStorySlug, highlights]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--fg)]">
@@ -425,11 +544,21 @@ export default function App() {
               activeFilter={activeFilter}
               onSelectPost={handleSelectPost}
             />
+            <BitacoraSection highlights={highlights} onOpenStory={handleOpenStory} />
             <KreaSection />
             <InfoSection />
           </>
         )}
       </main>
+
+      {activeStoryIndex >= 0 && (
+        <StoryViewer
+          highlights={highlights}
+          activeHighlightIndex={activeStoryIndex}
+          onChangeHighlight={handleChangeStoryHighlight}
+          onClose={handleCloseStory}
+        />
+      )}
     </div>
   );
 }
