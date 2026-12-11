@@ -2,20 +2,21 @@ import React from 'react';
 import { asset } from '../utils/asset';
 
 /**
- * Logo oficial de ILT_ARQ (Ignacio Luca Tovagliari).
+ * Monograma oficial ILT_ARQ calado en blanco limpio sobre fondo negro #0E0E10.
  */
-export function IltLogo({ size = 42 }) {
+export function IltLogo({ size = 24 }) {
   return (
     <img
       src={asset('/images/logo-mark.png')}
-      alt="ILT ARQ — Ignacio Luca Tovagliari"
+      alt="ILT ARQ."
       width={size}
       height={size}
       style={{
         width: size,
         height: size,
         objectFit: 'contain',
-        mixBlendMode: 'multiply',
+        filter: 'invert(1) contrast(1.25)',
+        mixBlendMode: 'lighten',
         display: 'block',
         flexShrink: 0,
       }}

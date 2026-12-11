@@ -2,9 +2,8 @@
 
 @theme {
   --font-sans: "Montserrat", sans-serif;
-  --color-concrete: #EAEAEA;
-  --color-graphite: #1A1A1E;
-  --color-muted: #8E8E93;
+  --color-obsidian: #0E0E10;
+  --color-muted: #6E6E75;
 }
 
 @layer base {
@@ -19,16 +18,16 @@
   html {
     scroll-behavior: smooth;
     font-family: "Montserrat", sans-serif;
-    background-color: #EAEAEA;
-    color: #1A1A1E;
+    background-color: #0E0E10;
+    color: #FFFFFF;
   }
 
   body {
     margin: 0;
     font-family: "Montserrat", sans-serif;
     font-weight: 400;
-    color: #1A1A1E;
-    background-color: #EAEAEA;
+    color: #FFFFFF;
+    background-color: #0E0E10;
     overflow-x: hidden;
   }
 }

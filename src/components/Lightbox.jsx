@@ -29,7 +29,7 @@ export function Lightbox({ images, title, currentIndex, onClose, onChangeIndex }
       aria-modal="true"
       aria-label={title}
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-[#EAEAEA] flex items-center justify-center p-4 sm:p-10 cursor-pointer"
+      className="fixed inset-0 z-50 bg-[#0E0E10] flex items-center justify-center p-3 sm:p-6 cursor-pointer"
     >
       <img
         src={src}

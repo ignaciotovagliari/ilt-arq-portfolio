@@ -13,8 +13,8 @@ export function Header({ activePost, onClosePost }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#EAEAEA]/95">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-16 h-16 flex items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 bg-[#0E0E10]/90">
+      <div className="w-full px-4 md:px-8 h-12 flex items-center justify-between gap-4">
         <a
           href="#portada"
           onClick={(e) => {
@@ -27,14 +27,14 @@ export function Header({ activePost, onClosePost }) {
           aria-label="Inicio ILT ARQ"
           className="inline-flex items-center"
         >
-          <IltLogo size={26} />
+          <IltLogo size={22} />
         </a>
 
-        <nav aria-label="Navegación principal" className="flex items-center gap-8">
+        <nav aria-label="Navegación principal" className="flex items-center gap-6">
           <a
             href="#info"
             onClick={handleInfoClick}
-            className="font-normal text-[11px] tracking-[0.18em] uppercase text-[#8E8E93] hover:text-[#1A1A1E]"
+            className="font-normal text-[10px] tracking-[0.18em] uppercase text-[#6E6E75] hover:text-white"
           >
             INFO
           </a>
@@ -42,7 +42,7 @@ export function Header({ activePost, onClosePost }) {
             href="https://www.instagram.com/ilt_arq/"
             target="_blank"
             rel="noreferrer"
-            className="font-normal text-[11px] tracking-[0.18em] uppercase text-[#8E8E93] hover:text-[#1A1A1E]"
+            className="font-normal text-[10px] tracking-[0.18em] uppercase text-[#6E6E75] hover:text-white"
           >
             @ILT_ARQ
           </a>

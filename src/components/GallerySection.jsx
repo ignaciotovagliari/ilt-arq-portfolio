@@ -27,13 +27,13 @@ export function GallerySection({ posts, onSelectPost }) {
   }, [posts, activeFilter]);
 
   return (
-    <section id="proyectos" className="pt-14 pb-28 sm:pt-20 sm:pb-36 scroll-mt-16">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-16">
-        {/* Línea silenciosa de apartados en texto plano */}
+    <section id="proyectos" className="pt-5 pb-14 scroll-mt-12">
+      <div className="w-full px-4 md:px-8">
+        {/* Línea compacta de apartados en texto plano */}
         <div
           role="tablist"
           aria-label="Apartados"
-          className="flex flex-wrap items-center gap-x-7 gap-y-2.5 mb-20 sm:mb-24"
+          className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-7"
         >
           {['TODO', ...SECTIONS.map((s) => s.key)].map((label) => {
             const isActive = activeFilter === label;
@@ -44,8 +44,8 @@ export function GallerySection({ posts, onSelectPost }) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveFilter(label)}
-                className={`font-medium text-[11px] tracking-[0.18em] uppercase bg-transparent border-0 p-0 cursor-pointer ${
-                  isActive ? 'text-[#1A1A1E]' : 'text-[#8E8E93] hover:text-[#1A1A1E]'
+                className={`font-medium text-[10px] tracking-[0.18em] uppercase bg-transparent border-0 p-0 cursor-pointer ${
+                  isActive ? 'text-white' : 'text-[#6E6E75] hover:text-white'
                 }`}
               >
                 {label}
@@ -54,15 +54,15 @@ export function GallerySection({ posts, onSelectPost }) {
           })}
         </div>
 
-        {/* Apartados separados únicamente por aire vertical */}
+        {/* Apartados con separación controlada */}
         <div>
           {visibleSections.map((sec, secIdx) => (
-            <div key={sec.key} id={sec.anchor} className={secIdx === 0 ? '' : 'mt-28'}>
-              <h2 className="font-medium text-[11px] tracking-[0.2em] uppercase text-[#8E8E93] mb-10 m-0">
+            <div key={sec.key} id={sec.anchor} className={secIdx === 0 ? '' : 'mt-12'}>
+              <h2 className="font-medium text-[10px] tracking-[0.2em] uppercase text-[#6E6E75] mb-3 m-0">
                 {sec.key}
               </h2>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-24">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-7">
                 {sec.items.map((post) => {
                   const cover = asset(post.images[0]);
                   return (
@@ -79,7 +79,7 @@ export function GallerySection({ posts, onSelectPost }) {
                       }}
                       className="cursor-pointer"
                     >
-                      <div className="aspect-[4/3] w-full overflow-hidden">
+                      <div className="aspect-[4/3] w-full overflow-hidden bg-[#161619]">
                         <img
                           src={cover}
                           alt={post.title}
@@ -88,10 +88,10 @@ export function GallerySection({ posts, onSelectPost }) {
                         />
                       </div>
 
-                      <p className="mt-3.5 mb-0 font-medium text-[11px] tracking-[0.14em] uppercase text-[#1A1A1E] leading-relaxed">
+                      <p className="mt-2 mb-0 font-medium text-[10px] tracking-[0.12em] uppercase text-white leading-snug">
                         <span>{post.title}</span>
                         {post.isCollaboration && post.collaborators?.length > 0 && (
-                          <span className="text-[#8E8E93] font-normal">
+                          <span className="text-[#6E6E75] font-normal">
                             {' '}
                             / {post.collaborators.join(', ')}
                           </span>

@@ -15,22 +15,22 @@ export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
   const lightboxImages = post.images.map((url) => asset(url));
 
   return (
-    <article className="pt-10 pb-28 sm:pt-14 sm:pb-36">
-      <div className="max-w-4xl mx-auto px-6">
-        <header className="mb-16 sm:mb-20">
+    <article className="pt-6 pb-12">
+      <div className="max-w-5xl mx-auto px-4 md:px-8">
+        <header className="mb-6">
           <button
             type="button"
             onClick={onClose}
-            className="font-normal text-[11px] tracking-[0.18em] uppercase text-[#8E8E93] hover:text-[#1A1A1E] bg-transparent border-0 p-0 cursor-pointer"
+            className="font-normal text-[10px] tracking-[0.18em] uppercase text-[#6E6E75] hover:text-white bg-transparent border-0 p-0 cursor-pointer"
           >
             ← VOLVER
           </button>
 
-          <div className="mt-10 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
-            <h1 className="font-medium text-[14px] tracking-[0.16em] uppercase text-[#1A1A1E] m-0">
+          <div className="mt-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+            <h1 className="font-medium text-[13px] tracking-[0.15em] uppercase text-white m-0">
               {post.title}
               {post.isCollaboration && post.collaborators?.length > 0 && (
-                <span className="text-[#8E8E93] font-normal">
+                <span className="text-[#6E6E75] font-normal">
                   {' '}
                   / CON{' '}
                   {post.collaborators.map((handle, i) => {
@@ -42,7 +42,7 @@ export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
                           href={`https://www.instagram.com/${clean}/`}
                           target="_blank"
                           rel="noreferrer"
-                          className="hover:text-[#1A1A1E]"
+                          className="hover:text-white"
                         >
                           {handle}
                         </a>
@@ -58,7 +58,7 @@ export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
                 href={post.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="font-normal text-[11px] tracking-[0.16em] uppercase text-[#8E8E93] hover:text-[#1A1A1E] shrink-0"
+                className="font-normal text-[10px] tracking-[0.16em] uppercase text-[#6E6E75] hover:text-white shrink-0"
               >
                 INSTAGRAM ↗
               </a>
@@ -66,14 +66,14 @@ export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
           </div>
 
           {post.caption && (
-            <p className="mt-6 max-w-[60ch] font-light text-[13px] leading-[1.85] text-[#1A1A1E]/80 m-0">
+            <p className="mt-2.5 max-w-2xl font-light text-[12px] leading-[1.7] text-[#A0A0A6] m-0">
               {post.caption}
             </p>
           )}
         </header>
 
-        {/* Columna única centrada con todas las slides respetando proporción original */}
-        <div className="space-y-16">
+        {/* Todas las slides apiladas con separación mínima */}
+        <div className="space-y-4">
           {post.images.map((url, idx) => (
             <div
               key={url}
@@ -98,16 +98,16 @@ export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
           ))}
         </div>
 
-        {/* Navegación final */}
+        {/* Navegación inferior compacta */}
         <nav
           aria-label="Navegación entre publicaciones"
-          className="mt-24 flex items-center justify-between gap-6"
+          className="mt-10 flex items-center justify-between gap-4"
         >
           {prevPost ? (
             <button
               type="button"
               onClick={() => onSelectPost(prevPost)}
-              className="font-normal text-[11px] tracking-[0.18em] uppercase text-[#8E8E93] hover:text-[#1A1A1E] bg-transparent border-0 p-0 cursor-pointer"
+              className="font-normal text-[10px] tracking-[0.18em] uppercase text-[#6E6E75] hover:text-white bg-transparent border-0 p-0 cursor-pointer"
             >
               ← ANTERIOR
             </button>
@@ -119,7 +119,7 @@ export function PostView({ post, prevPost, nextPost, onClose, onSelectPost }) {
             <button
               type="button"
               onClick={() => onSelectPost(nextPost)}
-              className="font-normal text-[11px] tracking-[0.18em] uppercase text-[#8E8E93] hover:text-[#1A1A1E] bg-transparent border-0 p-0 cursor-pointer"
+              className="font-normal text-[10px] tracking-[0.18em] uppercase text-[#6E6E75] hover:text-white bg-transparent border-0 p-0 cursor-pointer"
             >
               SIGUIENTE →
             </button>

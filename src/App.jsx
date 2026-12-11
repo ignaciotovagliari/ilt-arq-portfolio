@@ -20,7 +20,7 @@ export default function App() {
   const nextPost = activeIndex >= 0 ? postsData[(activeIndex + 1) % postsData.length] : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#EAEAEA] text-[#1A1A1E]">
+    <div className="min-h-screen flex flex-col bg-[#0E0E10] text-white">
       {!activePost && <HeroCover />}
 
       <Header activePost={Boolean(activePost)} onClosePost={() => setActiveSlug(null)} />
