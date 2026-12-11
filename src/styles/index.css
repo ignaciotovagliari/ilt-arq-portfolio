@@ -33,3 +33,13 @@
     overflow-x: hidden;
   }
 }
+
+@media (pointer: fine) {
+  html,
+  body,
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+}

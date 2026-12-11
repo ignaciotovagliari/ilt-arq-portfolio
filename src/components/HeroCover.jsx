@@ -1,98 +1,60 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { IltLogo } from './IltLogo';
 
 export function HeroCover() {
-  const [cursor, setCursor] = useState({ x: 0, y: 0, active: false });
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setCursor({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      active: true,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setCursor((prev) => ({ ...prev, active: false }));
-  };
-
   return (
     <section
       id="portada"
       aria-label="Portada ILT ARQ"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative h-screen w-full overflow-hidden bg-white select-none"
+      className="relative h-screen w-full overflow-hidden bg-white flex flex-col items-center justify-center select-none"
     >
       <h1 className="sr-only">ILT / ARQ. — Ignacio Luca Tovagliari.</h1>
 
-      {/* Cuadrante inferior derecho en negro sólido (#0E0E10) */}
+      {/* Acento geométrico negro sólido en el borde superior izquierdo */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-0 bg-[#0E0E10]"
+        style={{ width: '11%', height: '14%' }}
+      />
+
+      {/* Bloque negro sólido en el cuadrante inferior derecho (liberando el centro) */}
       <div
         aria-hidden="true"
         className="absolute bg-[#0E0E10]"
         style={{
-          left: '62%',
-          top: '66%',
+          left: '76%',
+          top: '72%',
           right: 0,
           bottom: 0,
         }}
       />
 
-      {/* Eje vertical estructural al 62% */}
+      {/* Grilla arquitectónica asimétrica de 1px (#0E0E10) rodeando el espacio central */}
       <div
         aria-hidden="true"
-        className="absolute top-0 bottom-0 w-px bg-[#1A1A1E]"
-        style={{ left: '62%' }}
+        className="absolute top-0 bottom-0 w-px bg-[#0E0E10]"
+        style={{ left: '11%' }}
       />
-
-      {/* Primer eje horizontal estructural al 28% */}
       <div
         aria-hidden="true"
-        className="absolute left-0 right-0 h-px bg-[#1A1A1E]"
-        style={{ top: '28%' }}
+        className="absolute top-0 bottom-0 w-px bg-[#0E0E10]"
+        style={{ left: '76%' }}
       />
-
-      {/* Segundo eje horizontal estructural al 66% */}
       <div
         aria-hidden="true"
-        className="absolute left-0 right-0 h-px bg-[#1A1A1E]"
-        style={{ top: '66%' }}
+        className="absolute left-0 right-0 h-px bg-[#0E0E10]"
+        style={{ top: '14%' }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute left-0 right-0 h-px bg-[#0E0E10]"
+        style={{ top: '72%' }}
       />
 
-      {/* Crosshair arquitectónico sutil de 1px siguiendo el cursor (desktop) */}
-      {cursor.active && (
-        <>
-          <div
-            aria-hidden="true"
-            className="hidden md:block absolute top-0 bottom-0 w-px pointer-events-none bg-white mix-blend-difference opacity-45"
-            style={{ transform: `translateX(${cursor.x}px)` }}
-          />
-          <div
-            aria-hidden="true"
-            className="hidden md:block absolute left-0 right-0 h-px pointer-events-none bg-white mix-blend-difference opacity-45"
-            style={{ transform: `translateY(${cursor.y}px)` }}
-          />
-        </>
-      )}
-
-      {/* Monograma SVG vectorial en la intersección principal (62% / 66%) con inversión automática blanco/negro */}
-      <div
-        className="absolute z-10 -translate-x-1/2 -translate-y-1/2 mix-blend-difference pointer-events-none"
-        style={{ left: '62%', top: '66%' }}
-      >
-        <IltLogo size={140} color="#FFFFFF" />
-      </div>
-
-      {/* Firma Ignacio Luca Tovagliari. en el plano blanco adyacente a la intersección */}
-      <div
-        className="absolute z-10 pr-5 md:pr-8 text-right pointer-events-none"
-        style={{
-          right: '38%',
-          top: 'calc(66% + 86px)',
-        }}
-      >
-        <p className="m-0 font-light text-[12px] tracking-[0.22em] text-[#0E0E10] whitespace-nowrap">
+      {/* Bloque central: Logo íntegro en negro puro (#0E0E10) + Nombre centrado debajo */}
+      <div className="relative z-10 flex flex-col items-center justify-center px-6">
+        <IltLogo size={136} color="#0E0E10" />
+        <p className="mt-3 mb-0 text-center font-light text-[12px] tracking-[0.22em] text-[#0E0E10] whitespace-nowrap">
           Ignacio Luca Tovagliari.
         </p>
       </div>

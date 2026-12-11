@@ -5,6 +5,7 @@ import { Header } from './components/Header';
 import { GallerySection } from './components/GallerySection';
 import { PostView } from './components/PostView';
 import { InfoSection } from './components/InfoSection';
+import { CadCursor } from './components/CadCursor';
 
 export default function App() {
   const [activeFilter, setActiveFilter] = useState('TODO');
@@ -22,6 +23,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#0E0E10]">
+      <CadCursor />
       {!activePost && <HeroCover />}
 
       <Header
