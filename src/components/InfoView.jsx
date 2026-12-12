@@ -16,7 +16,7 @@ const EXPERIENCE = [
     detail: 'Impresión 3D, prototipado y fabricación de maquetas arquitectónicas.',
   },
   {
-    period: 'MAR 2024 — PRESENTE',
+    period: 'MAR 2024 — ABR 2025',
     role: 'Estudio BDarquitectura',
     detail:
       'Diseño y documentación de proyectos, obras nuevas y refacciones, supervisión de obra, control de materiales, maquetas 3D y presentaciones gráficas.',
