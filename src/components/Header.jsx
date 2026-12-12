@@ -13,6 +13,7 @@ export function Header({
   activeFilter,
   onSelectFilter,
   activePost,
+  activeInfo,
   onNavigateHome,
   onNavigateInfo,
   inverted,
@@ -40,7 +41,7 @@ export function Header({
           className="order-3 md:order-2 w-full md:w-auto flex flex-wrap items-center justify-start md:justify-center gap-x-2 gap-y-1"
         >
           {FILTER_LABELS.map((label) => {
-            const isActive = !activePost && activeFilter === label;
+            const isActive = !activePost && !activeInfo && activeFilter === label;
             return (
               <button
                 key={label}
@@ -66,7 +67,11 @@ export function Header({
               e.preventDefault();
               onNavigateInfo();
             }}
-            className="font-normal text-[10px] tracking-[0.18em] uppercase text-[var(--fg)] px-1.5 py-0.5 hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors duration-150"
+            className={`font-normal text-[10px] tracking-[0.18em] uppercase px-1.5 py-0.5 transition-colors duration-150 ${
+              activeInfo
+                ? 'bg-[var(--fg)] text-[var(--bg)]'
+                : 'text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]'
+            }`}
           >
             INFO
           </a>
