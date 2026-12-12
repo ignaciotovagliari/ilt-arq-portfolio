@@ -1,5 +1,6 @@
 import React from 'react';
 import { IltLogo } from './IltLogo';
+import { asset } from '../utils/asset';
 
 export function HeroCover() {
   return (
@@ -10,24 +11,22 @@ export function HeroCover() {
     >
       <h1 className="sr-only">ILT / ΛRQ. — Ignacio Luca Tovagliari.</h1>
 
-      {/* Patrón vectorial SVG inline anclado al plano de la portada (sin Moiré y sensible a polaridad) */}
-      <svg
+      {/* Textura halftone original anclada al plano de la portada (sin desplazamiento en zoom) */}
+      <div
         aria-hidden="true"
-        className="absolute inset-0 top-0 left-0 w-full h-full pointer-events-none text-[var(--fg)] opacity-[0.12]"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <pattern
-            id="arch-grid"
-            width="12"
-            height="12"
-            patternUnits="userSpaceOnUse"
-          >
-            <circle cx="6" cy="6" r="0.75" fill="currentColor" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#arch-grid)" />
-      </svg>
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `url('${asset('/hero-pattern.jpg')}')`,
+          backgroundAttachment: 'scroll',
+          backgroundPosition: '0 0',
+          backgroundRepeat: 'repeat',
+          backgroundSize: '432px 768px',
+          transform: 'translateZ(0)',
+          imageRendering: 'crisp-edges',
+          filter: 'var(--pattern-filter)',
+          opacity: 'var(--pattern-opacity)',
+        }}
+      />
 
       {/* Acento geométrico sólido en el borde superior izquierdo */}
       <div
