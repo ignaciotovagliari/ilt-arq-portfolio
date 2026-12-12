@@ -123,25 +123,25 @@ export function InfoView({ posts, onBack, onSelectPost }) {
               MAESTRO MAYOR DE OBRAS &nbsp;·&nbsp; ESTUDIANTE DE ARQUITECTURA (FADU - UBA)
             </p>
 
+            {/* Retrato editorial en blanco y negro (marco 1px sensible a polaridad, foto siempre positiva) */}
+            {portraitVisible && (
+              <div className="aspect-[4/5] w-44 sm:w-52 rounded-none border border-current overflow-hidden bg-[var(--surface)]">
+                <img
+                  src="./portrait.jpg"
+                  alt="Ignacio Luca Tovagliari"
+                  loading="eager"
+                  onError={() => setPortraitVisible(false)}
+                  className="w-full h-full object-cover object-top block grayscale contrast-110"
+                />
+              </div>
+            )}
+
             <p className="m-0 font-normal text-[13px] leading-[1.75] text-[var(--fg)]">
               Maestro Mayor de Obras y estudiante de Arquitectura en la Universidad de Buenos Aires
               (FADU-UBA). Combino la práctica en documentación técnica, dirección de obra y
               fabricación digital con el desarrollo de proyectos académicos y concursos, buscando
               soluciones constructivas racionales, precisas y sensibles a la escala humana.
             </p>
-
-            {/* Retrato opcional en blanco y negro (se oculta limpiamente si public/portrait.jpg no existe) */}
-            {portraitVisible && (
-              <div className="w-full max-w-[260px] aspect-[4/5] border border-[var(--fg)] overflow-hidden bg-[var(--surface)] mt-1">
-                <img
-                  src={asset('/portrait.jpg')}
-                  alt="Ignacio Luca Tovagliari"
-                  loading="lazy"
-                  onError={() => setPortraitVisible(false)}
-                  className="w-full h-full object-cover object-center block grayscale"
-                />
-              </div>
-            )}
           </div>
 
           {/* Bloque de Contacto delimitado por líneas de 1px */}
