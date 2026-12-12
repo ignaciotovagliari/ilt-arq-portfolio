@@ -115,26 +115,28 @@ export function InfoView({ posts, onBack, onSelectPost }) {
         <div className="flex flex-col divide-y divide-[var(--fg)]">
           {/* Bloque Identidad + Bio */}
           <div className="px-4 md:px-8 py-8 flex flex-col gap-5">
-            <div className="w-[156px]">
-              <IltLogo size={null} color="var(--fg)" showName className="w-full h-auto block" />
+            <div className="flex flex-wrap items-start gap-4 sm:gap-5">
+              <div className="w-[136px] sm:w-[156px] shrink-0">
+                <IltLogo size={null} color="var(--fg)" showName className="w-full h-auto block" />
+              </div>
+
+              {/* Retrato cuadrado a color al lado del logo (marco 1px sensible a polaridad) */}
+              {portraitVisible && (
+                <div className="aspect-square w-[136px] sm:w-[156px] shrink-0 rounded-none border border-current overflow-hidden bg-[var(--surface)]">
+                  <img
+                    src="./portrait.jpg"
+                    alt="Ignacio Luca Tovagliari"
+                    loading="eager"
+                    onError={() => setPortraitVisible(false)}
+                    className="w-full h-full object-cover object-top block"
+                  />
+                </div>
+              )}
             </div>
 
             <p className="m-0 font-medium text-[10px] tracking-[0.18em] uppercase text-[var(--muted)] leading-relaxed">
               MAESTRO MAYOR DE OBRAS &nbsp;·&nbsp; ESTUDIANTE DE ARQUITECTURA (FADU - UBA)
             </p>
-
-            {/* Retrato editorial en blanco y negro (marco 1px sensible a polaridad, foto siempre positiva) */}
-            {portraitVisible && (
-              <div className="aspect-[4/5] w-44 sm:w-52 rounded-none border border-current overflow-hidden bg-[var(--surface)]">
-                <img
-                  src="./portrait.jpg"
-                  alt="Ignacio Luca Tovagliari"
-                  loading="eager"
-                  onError={() => setPortraitVisible(false)}
-                  className="w-full h-full object-cover object-top block grayscale contrast-110"
-                />
-              </div>
-            )}
 
             <p className="m-0 font-normal text-[13px] leading-[1.75] text-[var(--fg)]">
               Maestro Mayor de Obras y estudiante de Arquitectura en la Universidad de Buenos Aires
