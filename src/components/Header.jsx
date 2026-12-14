@@ -14,8 +14,10 @@ export function Header({
   onSelectFilter,
   activePost,
   activeInfo,
+  activeAprender,
   onNavigateHome,
   onNavigateInfo,
+  onNavigateAprender,
   inverted,
   onTogglePolarity,
 }) {
@@ -41,7 +43,7 @@ export function Header({
           className="order-3 md:order-2 w-full md:w-auto flex flex-wrap items-center justify-start md:justify-center gap-x-2 gap-y-1"
         >
           {FILTER_LABELS.map((label) => {
-            const isActive = !activePost && !activeInfo && activeFilter === label;
+            const isActive = !activePost && !activeInfo && !activeAprender && activeFilter === label;
             return (
               <button
                 key={label}
@@ -57,6 +59,21 @@ export function Header({
               </button>
             );
           })}
+
+          <a
+            href="#/aprender"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateAprender();
+            }}
+            className={`font-medium text-[10px] tracking-[0.18em] uppercase px-2 py-0.5 transition-colors duration-150 ${
+              activeAprender
+                ? 'bg-[var(--fg)] text-[var(--bg)]'
+                : 'bg-transparent text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]'
+            }`}
+          >
+            APRENDER
+          </a>
         </nav>
 
         {/* Derecha: INFO, @ILT_ARQ e interruptor de polaridad INVERTIR */}

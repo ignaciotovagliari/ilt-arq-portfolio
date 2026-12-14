@@ -9,6 +9,7 @@ import { KreaSection } from './components/KreaSection';
 import { PostView } from './components/PostView';
 import { InfoSection } from './components/InfoSection';
 import { InfoView } from './components/InfoView';
+import { AprenderView } from './components/AprenderView';
 import { CadCursor } from './components/CadCursor';
 import { loadBitacoraHighlights } from './services/driveBitacora';
 
@@ -44,6 +45,7 @@ function parseHashRoute(hash) {
       lightboxIndex: null,
       storySlug: decodeURIComponent(storyMatch[1]),
       showInfo: false,
+      showAprender: false,
     };
   }
 
@@ -60,6 +62,7 @@ function parseHashRoute(hash) {
         lightboxIndex: idx,
         storySlug: null,
         showInfo: false,
+        showAprender: false,
       };
     }
   }
@@ -76,6 +79,7 @@ function parseHashRoute(hash) {
         lightboxIndex: null,
         storySlug: null,
         showInfo: false,
+        showAprender: false,
       };
     }
   }
@@ -91,6 +95,19 @@ function parseHashRoute(hash) {
       lightboxIndex: null,
       storySlug: null,
       showInfo: false,
+      showAprender: false,
+    };
+  }
+
+  if (clean === '/aprender' || clean === 'aprender') {
+    return {
+      view: 'aprender',
+      section: 'TODO',
+      slug: null,
+      lightboxIndex: null,
+      storySlug: null,
+      showInfo: false,
+      showAprender: true,
     };
   }
 
@@ -102,6 +119,7 @@ function parseHashRoute(hash) {
       lightboxIndex: null,
       storySlug: null,
       showInfo: true,
+      showAprender: false,
     };
   }
 
@@ -112,6 +130,7 @@ function parseHashRoute(hash) {
     lightboxIndex: null,
     storySlug: null,
     showInfo: false,
+    showAprender: false,
   };
 }
 
@@ -121,6 +140,7 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState(initialRoute.section);
   const [activeSlug, setActiveSlug] = useState(initialRoute.slug);
   const [showInfo, setShowInfo] = useState(initialRoute.showInfo);
+  const [showAprender, setShowAprender] = useState(initialRoute.showAprender);
   const [lightboxIndex, setLightboxIndex] = useState(initialRoute.lightboxIndex);
   const [activeStorySlug, setActiveStorySlug] = useState(initialRoute.storySlug);
   const [highlights, setHighlights] = useState([]);
@@ -167,6 +187,7 @@ export default function App() {
 
       if (route.view === 'story') {
         setShowInfo(false);
+        setShowAprender(false);
         setActiveStorySlug(route.storySlug);
         setActiveSlug(null);
         setLightboxIndex(null);
@@ -175,6 +196,7 @@ export default function App() {
 
       if (route.view === 'lightbox') {
         setShowInfo(false);
+        setShowAprender(false);
         setActiveStorySlug(null);
         setActiveSlug(route.slug);
         setLightboxIndex(route.lightboxIndex);
@@ -183,14 +205,25 @@ export default function App() {
 
       if (route.view === 'project') {
         setShowInfo(false);
+        setShowAprender(false);
         setActiveStorySlug(null);
         setActiveSlug(route.slug);
         setLightboxIndex(null);
         return;
       }
 
+      if (route.view === 'aprender') {
+        setShowAprender(true);
+        setShowInfo(false);
+        setActiveStorySlug(null);
+        setActiveSlug(null);
+        setLightboxIndex(null);
+        return;
+      }
+
       if (route.view === 'info') {
         setShowInfo(true);
+        setShowAprender(false);
         setActiveStorySlug(null);
         setActiveSlug(null);
         setLightboxIndex(null);
@@ -212,6 +245,7 @@ export default function App() {
             : returnContextRef.current.scrollY || 0;
 
       setShowInfo(false);
+      setShowAprender(false);
       setActiveFilter(targetSection);
       setActiveSlug(null);
       setLightboxIndex(null);
@@ -257,8 +291,9 @@ export default function App() {
       setActiveFilter(section);
       setActiveStorySlug(null);
 
-      if (activeSlug || showInfo) {
+      if (activeSlug || showInfo || showAprender) {
         setShowInfo(false);
+        setShowAprender(false);
         setActiveSlug(null);
         setLightboxIndex(null);
         window.history.pushState(
@@ -279,14 +314,14 @@ export default function App() {
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 30);
     },
-    [activeSlug, showInfo]
+    [activeSlug, showInfo, showAprender]
   );
 
   // Abrir proyecto desde la grilla o desde INFO (pushState) o pasar a anterior/siguiente (replaceState)
   const handleSelectPost = useCallback(
     (post) => {
       if (!activeSlug) {
-        if (!showInfo) {
+        if (!showInfo && !showAprender) {
           const savedScroll = window.scrollY;
           returnContextRef.current = { section: activeFilter, scrollY: savedScroll };
 
@@ -325,14 +360,15 @@ export default function App() {
       }
 
       setShowInfo(false);
+      setShowAprender(false);
       setActiveStorySlug(null);
       setActiveSlug(post.slug);
       setLightboxIndex(null);
     },
-    [activeSlug, showInfo, activeFilter]
+    [activeSlug, showInfo, showAprender, activeFilter]
   );
 
-  // Botón visual ← VOLVER (Proyecto o INFO): llama a history.back() o vuelve a #/ si entró por link externo
+  // Botón visual ← VOLVER (Proyecto, INFO o APRENDER): llama a history.back() o vuelve a #/ si entró por link externo
   const handleBack = useCallback(() => {
     if (window.history.state?.fromApp) {
       window.history.back();
@@ -341,6 +377,7 @@ export default function App() {
 
     window.history.replaceState({ view: 'grid', section: 'TODO', scrollY: 0 }, '', '#/');
     setShowInfo(false);
+    setShowAprender(false);
     setActiveFilter('TODO');
     setActiveSlug(null);
     setLightboxIndex(null);
@@ -475,11 +512,39 @@ export default function App() {
     setActiveStorySlug(null);
   }, [activeFilter]);
 
+  // Abrir la vista completa APRENDER con pushState
+  const handleNavigateAprender = useCallback(() => {
+    if (showAprender) return;
+
+    if (!activeSlug && !showInfo) {
+      const savedScroll = window.scrollY;
+      returnContextRef.current = { section: activeFilter, scrollY: savedScroll };
+      window.history.replaceState(
+        { view: 'grid', section: activeFilter, scrollY: savedScroll },
+        '',
+        sectionToHash(activeFilter)
+      );
+    }
+
+    const { section: returnSection, scrollY: returnScroll } = returnContextRef.current;
+    window.history.pushState(
+      { view: 'aprender', returnSection, returnScroll, fromApp: true },
+      '',
+      '#/aprender'
+    );
+
+    setShowAprender(true);
+    setShowInfo(false);
+    setActiveStorySlug(null);
+    setActiveSlug(null);
+    setLightboxIndex(null);
+  }, [showAprender, showInfo, activeSlug, activeFilter]);
+
   // Abrir la vista completa INFO con pushState guardando el apartado y scroll anterior
   const handleNavigateInfo = useCallback(() => {
     if (showInfo) return;
 
-    if (!activeSlug) {
+    if (!activeSlug && !showAprender) {
       const savedScroll = window.scrollY;
       returnContextRef.current = { section: activeFilter, scrollY: savedScroll };
       window.history.replaceState(
@@ -497,14 +562,15 @@ export default function App() {
     );
 
     setShowInfo(true);
+    setShowAprender(false);
     setActiveStorySlug(null);
     setActiveSlug(null);
     setLightboxIndex(null);
-  }, [showInfo, activeSlug, activeFilter]);
+  }, [showInfo, showAprender, activeSlug, activeFilter]);
 
   // Clic en el monograma del header: volver arriba a la portada
   const handleNavigateHome = useCallback(() => {
-    if (activeSlug || showInfo || activeStorySlug || window.location.hash === '#/info') {
+    if (activeSlug || showInfo || showAprender || activeStorySlug) {
       window.history.pushState(
         { view: 'grid', section: activeFilter, scrollY: 0, fromApp: true },
         '',
@@ -512,13 +578,14 @@ export default function App() {
       );
     }
     setShowInfo(false);
+    setShowAprender(false);
     setActiveStorySlug(null);
     setActiveSlug(null);
     setLightboxIndex(null);
     requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-  }, [activeSlug, showInfo, activeStorySlug, activeFilter]);
+  }, [activeSlug, showInfo, showAprender, activeStorySlug, activeFilter]);
 
   const activeIndex = useMemo(
     () => postsData.findIndex((p) => p.slug === activeSlug),
@@ -537,7 +604,7 @@ export default function App() {
     );
   }, [activeStorySlug, highlights]);
 
-  const isSubView = Boolean(activePost) || showInfo;
+  const isSubView = Boolean(activePost) || showInfo || showAprender;
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--fg)]">
@@ -560,8 +627,10 @@ export default function App() {
         onSelectFilter={handleSelectFilter}
         activePost={Boolean(activePost)}
         activeInfo={showInfo}
+        activeAprender={showAprender}
         onNavigateHome={handleNavigateHome}
         onNavigateInfo={handleNavigateInfo}
+        onNavigateAprender={handleNavigateAprender}
         inverted={inverted}
         onTogglePolarity={handleTogglePolarity}
       />
@@ -579,6 +648,8 @@ export default function App() {
             onBack={handleBack}
             onSelectPost={handleSelectPost}
           />
+        ) : showAprender ? (
+          <AprenderView onBack={handleBack} />
         ) : showInfo ? (
           <InfoView
             posts={postsData}
