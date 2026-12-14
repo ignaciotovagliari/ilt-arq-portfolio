@@ -14,10 +14,8 @@ export function Header({
   onSelectFilter,
   activePost,
   activeInfo,
-  activeAprender,
   onNavigateHome,
   onNavigateInfo,
-  onNavigateAprender,
   inverted,
   onTogglePolarity,
 }) {
@@ -43,7 +41,7 @@ export function Header({
           className="order-3 md:order-2 w-full md:w-auto flex flex-wrap items-center justify-start md:justify-center gap-x-2 gap-y-1"
         >
           {FILTER_LABELS.map((label) => {
-            const isActive = !activePost && !activeInfo && !activeAprender && activeFilter === label;
+            const isActive = !activePost && !activeInfo && activeFilter === label;
             return (
               <button
                 key={label}
@@ -59,24 +57,9 @@ export function Header({
               </button>
             );
           })}
-
-          <a
-            href="#/aprender"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateAprender();
-            }}
-            className={`font-medium text-[10px] tracking-[0.18em] uppercase px-2 py-0.5 transition-colors duration-150 ${
-              activeAprender
-                ? 'bg-[var(--fg)] text-[var(--bg)]'
-                : 'bg-transparent text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]'
-            }`}
-          >
-            APRENDER
-          </a>
         </nav>
 
-        {/* Derecha: INFO, @ILT_ARQ e interruptor de polaridad INVERTIR */}
+        {/* Derecha: INFO, @ILT_ARQ e interruptor dinámico NEGATIVO / POSITIVO */}
         <div className="order-2 md:order-3 flex items-center gap-3 shrink-0">
           <a
             href="#/info"
@@ -104,7 +87,7 @@ export function Header({
             type="button"
             onClick={onTogglePolarity}
             aria-pressed={inverted}
-            aria-label="Invertir polaridad blanco y negro"
+            aria-label={inverted ? 'Cambiar a modo positivo' : 'Cambiar a modo negativo'}
             className="inline-flex items-center gap-1.5 font-medium text-[10px] tracking-[0.18em] uppercase text-[var(--fg)] px-1.5 py-0.5 bg-transparent border-0 cursor-pointer hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors duration-150"
           >
             <span
@@ -118,7 +101,7 @@ export function Header({
                 className={`w-1/2 h-full ${inverted ? 'bg-current' : 'bg-transparent'}`}
               />
             </span>
-            <span>INVERTIR</span>
+            <span>{inverted ? 'POSITIVO' : 'NEGATIVO'}</span>
           </button>
         </div>
       </div>
