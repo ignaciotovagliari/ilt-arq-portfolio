@@ -1,19 +1,33 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 /**
- * Carrusel 3D en abanico (estilo Coverflow de krea-3d-estudio.vercel.app)
- * sobre escenario oscuro obsidiana con controles de vidrio esmerilado.
+ * Carrusel 3D en abanico estilo Krea con avance automático suave (3.5s)
+ * que se pausa al pasar el cursor o tocar en mobile.
  */
 export function BitacoraSection({ highlights, onOpenStory }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const touchStartX = useRef(null);
 
-  if (!highlights || highlights.length === 0) {
+  const total = highlights?.length || 0;
+
+  useEffect(() => {
+    if (total <= 1 || paused) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const id = setInterval(() => {
+      setActiveIndex((i) => (i + 1) % total);
+    }, 3500);
+
+    return () => clearInterval(id);
+  }, [total, paused]);
+
+  if (!highlights || total === 0) {
     return null;
   }
 
-  const total = highlights.length;
   const safeIndex = ((activeIndex % total) + total) % total;
 
   const prev = () => setActiveIndex((i) => (i - 1 + total) % total);
@@ -27,28 +41,35 @@ export function BitacoraSection({ highlights, onOpenStory }) {
   };
 
   const handleTouchStart = (e) => {
+    setPaused(true);
     touchStartX.current = e.touches[0].clientX;
   };
 
   const handleTouchEnd = (e) => {
-    if (touchStartX.current === null) return;
-    const dx = e.changedTouches[0].clientX - touchStartX.current;
-    touchStartX.current = null;
-    if (dx > 40) prev();
-    else if (dx < -40) next();
+    if (touchStartX.current !== null) {
+      const dx = e.changedTouches[0].clientX - touchStartX.current;
+      touchStartX.current = null;
+      if (dx > 40) prev();
+      else if (dx < -40) next();
+    }
+    setPaused(false);
   };
 
   return (
     <section
       id="bitacora"
       aria-label="Bitácora"
-      className="w-full px-3 sm:px-6 pb-14 sm:pb-20 scroll-mt-20"
+      className="w-full px-4 sm:px-8 lg:px-12 pb-16 sm:pb-24 scroll-mt-20"
     >
-      <div className="max-w-5xl mx-auto rounded-[28px] sm:rounded-[34px] obsidian-stage text-white border border-white/10 px-5 sm:px-9 py-10 sm:py-14 overflow-hidden shadow-[0_24px_64px_rgba(14,14,16,0.18)]">
-        {/* Cabecera + flechas de vidrio */}
+      <div
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        className="max-w-[1440px] mx-auto rounded-[28px] sm:rounded-[36px] obsidian-stage text-white border border-white/10 px-5 sm:px-10 lg:px-14 py-10 sm:py-14 overflow-hidden shadow-[0_24px_64px_rgba(14,14,16,0.18)]"
+      >
+        {/* Cabecera + controles de vidrio */}
         <div className="flex items-center justify-between gap-4 mb-8 sm:mb-10">
           <div>
-            <h2 className="m-0 text-[clamp(1.4rem,2.6vw,2rem)] font-semibold tracking-[-0.025em] text-white">
+            <h2 className="m-0 text-[clamp(1.4rem,2.6vw,2.1rem)] font-semibold tracking-[-0.025em] text-white">
               Bitácora
             </h2>
             <p className="mt-1 mb-0 text-[12px] font-light text-white/55">
@@ -80,8 +101,8 @@ export function BitacoraSection({ highlights, onOpenStory }) {
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="relative h-[320px] sm:h-[380px] flex items-center justify-center select-none"
-          style={{ perspective: '1100px' }}
+          className="relative h-[330px] sm:h-[400px] flex items-center justify-center select-none"
+          style={{ perspective: '1200px' }}
         >
           {highlights.map((item, idx) => {
             const offset = getOffset(idx);
@@ -89,9 +110,9 @@ export function BitacoraSection({ highlights, onOpenStory }) {
             if (abs > 2) return null;
 
             const isCenter = offset === 0;
-            const translateX = offset * 175;
-            const translateZ = isCenter ? 0 : abs === 1 ? -110 : -220;
-            const rotateY = offset * -20;
+            const translateX = offset * 195;
+            const translateZ = isCenter ? 0 : abs === 1 ? -115 : -230;
+            const rotateY = offset * -18;
             const scale = isCenter ? 1 : abs === 1 ? 0.85 : 0.7;
             const opacity = isCenter ? 1 : abs === 1 ? 0.62 : 0.28;
             const zIndex = 30 - abs * 10;
@@ -102,7 +123,7 @@ export function BitacoraSection({ highlights, onOpenStory }) {
                 type="button"
                 onClick={() => (isCenter ? onOpenStory(item) : setActiveIndex(idx))}
                 aria-label={isCenter ? `Abrir historia ${item.title}` : `Centrar ${item.title}`}
-                className="group absolute w-[205px] sm:w-[245px] aspect-[4/5] rounded-[22px] overflow-hidden bg-[#18181D] border p-0 text-left cursor-pointer will-change-transform"
+                className="group absolute w-[210px] sm:w-[255px] aspect-[4/5] rounded-[22px] overflow-hidden bg-[#18181D] border p-0 text-left cursor-pointer will-change-transform"
                 style={{
                   transform: `translate3d(${translateX}px, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
                   opacity,
@@ -112,7 +133,7 @@ export function BitacoraSection({ highlights, onOpenStory }) {
                     ? '0 26px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.12) inset'
                     : '0 14px 30px rgba(0,0,0,0.4)',
                   transition:
-                    'transform 480ms cubic-bezier(0.16, 1, 0.3, 1), opacity 380ms ease, border-color 250ms ease',
+                    'transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 380ms ease, border-color 250ms ease',
                 }}
               >
                 <img
@@ -121,19 +142,16 @@ export function BitacoraSection({ highlights, onOpenStory }) {
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   className={`w-full h-full object-cover object-center block transition-all duration-500 ${
-                    isCenter
-                      ? 'grayscale-0 group-hover:scale-[1.03]'
-                      : 'grayscale'
+                    isCenter ? 'grayscale-0 group-hover:scale-[1.03]' : 'grayscale'
                   }`}
                 />
 
-                {/* Barra inferior de vidrio esmerilado */}
                 <div className="absolute inset-x-2.5 bottom-2.5 px-3 py-2.5 rounded-2xl glass-dark flex items-center justify-between gap-2">
                   <span className="font-medium text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-white truncate">
                     {item.title}
                   </span>
                   {isCenter && (
-                    <span className="text-[9px] font-medium tracking-[0.14em] uppercase text-white/70 shrink-0">
+                    <span className="text-[9px] font-medium tracking-[0.14em] uppercase text-white/75 shrink-0">
                       Ver ↗
                     </span>
                   )}

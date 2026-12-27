@@ -27,8 +27,8 @@ export function Header({
   };
 
   return (
-    <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
-      <div className="max-w-5xl mx-auto pointer-events-auto">
+    <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-4 sm:px-8 lg:px-12 pointer-events-none">
+      <div className="max-w-[1440px] mx-auto pointer-events-auto">
         <div className="h-[50px] px-3 sm:px-4 rounded-full backdrop-blur-xl bg-[var(--glass-bg)] border border-[var(--border)] shadow-[0_6px_24px_rgba(0,0,0,0.05)] flex items-center justify-between gap-3">
           {/* Izquierda: Monograma */}
           <button

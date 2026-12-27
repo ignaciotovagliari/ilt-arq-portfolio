@@ -1,8 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
 
-const IMAGE_DURATION_MS = 4500;
-const HOLD_THRESHOLD_MS = 180;
+const AUTO_ADVANCE_MS = 5000;
 
+/**
+ * Visor editorial fluido para Historias de Bitácora:
+ * - Cero re-renders por frame (sin requestAnimationFrame en React)
+ * - Precarga automática de las próximas 2 slides para transición instantánea
+ * - Formato galería de estudio con vidrio esmerilado + tira de miniaturas abajo
+ */
 export function StoryViewer({
   highlights,
   activeHighlightIndex,
@@ -11,38 +17,40 @@ export function StoryViewer({
 }) {
   const highlight = highlights[activeHighlightIndex];
   const [slideIndex, setSlideIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [autoPlay, setAutoPlay] = useState(true);
   const [muted, setMuted] = useState(true);
-
   const videoRef = useRef(null);
-  const rafRef = useRef(null);
-  const elapsedRef = useRef(0);
-  const lastTickRef = useRef(null);
+  const touchStartX = useRef(null);
 
-  const holdTimerRef = useRef(null);
-  const didHoldRef = useRef(false);
-  const pointerStartRef = useRef({ x: 0, y: 0 });
-  const stageRef = useRef(null);
+  const slides = highlight?.slides || [];
+  const slide = slides[slideIndex] || null;
 
-  const slide = highlight?.slides?.[slideIndex] || null;
-
-  // Reset al cambiar de destacada
+  // Reset al cambiar de colección
   useEffect(() => {
     setSlideIndex(0);
-    setProgress(0);
-    elapsedRef.current = 0;
-    lastTickRef.current = null;
+    setLoaded(false);
   }, [activeHighlightIndex]);
 
-  // Reset de progreso al cambiar de slide
+  // Reset de estado de carga al cambiar de slide
   useEffect(() => {
-    setProgress(0);
-    elapsedRef.current = 0;
-    lastTickRef.current = null;
-  }, [slideIndex, highlight?.id]);
+    setLoaded(false);
+  }, [slide?.id]);
 
-  // Bloquear scroll de fondo mientras está abierto el visor
+  // Precargar las próximas 2 imágenes para evitar trabas
+  useEffect(() => {
+    if (!slides.length) return;
+    const toPreload = [slides[slideIndex + 1], slides[slideIndex + 2]].filter(
+      (s) => s && s.type === 'image' && s.url
+    );
+    toPreload.forEach((s) => {
+      const img = new Image();
+      img.referrerPolicy = 'no-referrer';
+      img.src = s.url;
+    });
+  }, [slides, slideIndex]);
+
+  // Bloquear scroll de fondo
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -53,14 +61,14 @@ export function StoryViewer({
 
   const handleNext = useCallback(() => {
     if (!highlight) return;
-    if (slideIndex < highlight.slides.length - 1) {
+    if (slideIndex < slides.length - 1) {
       setSlideIndex((i) => i + 1);
     } else if (activeHighlightIndex < highlights.length - 1) {
       onChangeHighlight(activeHighlightIndex + 1);
     } else {
       onClose();
     }
-  }, [highlight, slideIndex, activeHighlightIndex, highlights.length, onChangeHighlight, onClose]);
+  }, [highlight, slideIndex, slides.length, activeHighlightIndex, highlights.length, onChangeHighlight, onClose]);
 
   const handlePrev = useCallback(() => {
     if (!highlight) return;
@@ -68,62 +76,31 @@ export function StoryViewer({
       setSlideIndex((i) => i - 1);
     } else if (activeHighlightIndex > 0) {
       onChangeHighlight(activeHighlightIndex - 1);
-    } else {
-      setProgress(0);
-      elapsedRef.current = 0;
-      if (videoRef.current) {
-        videoRef.current.currentTime = 0;
-      }
     }
   }, [highlight, slideIndex, activeHighlightIndex, onChangeHighlight]);
 
-  // Avance automático en imágenes (4.5s) con soporte de pausa
+  // Auto-avance limpio con setTimeout solo después de que la imagen cargó
   useEffect(() => {
-    if (!slide || slide.type !== 'image' || paused) {
-      lastTickRef.current = null;
-      return;
-    }
+    if (!autoPlay || !slide || slide.type !== 'image' || !loaded) return;
+    const timer = setTimeout(handleNext, AUTO_ADVANCE_MS);
+    return () => clearTimeout(timer);
+  }, [autoPlay, slide, loaded, handleNext]);
 
-    const tick = (now) => {
-      if (lastTickRef.current === null) {
-        lastTickRef.current = now;
-      }
-      const delta = now - lastTickRef.current;
-      lastTickRef.current = now;
-      elapsedRef.current += delta;
-
-      const pct = Math.min(1, elapsedRef.current / IMAGE_DURATION_MS);
-      setProgress(pct);
-
-      if (pct >= 1) {
-        handleNext();
-        return;
-      }
-
-      rafRef.current = requestAnimationFrame(tick);
-    };
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [slide, paused, handleNext]);
-
-  // Sincronizar pausa/play y sonido en videos
+  // Sincronizar video
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video || slide?.type !== 'video') return;
-    video.muted = muted;
-    if (paused) {
-      video.pause();
+    const v = videoRef.current;
+    if (!v || slide?.type !== 'video') return;
+    v.muted = muted;
+    if (autoPlay) {
+      v.play().catch(() => {});
     } else {
-      video.play().catch(() => {});
+      v.pause();
     }
-  }, [paused, muted, slide]);
+  }, [autoPlay, muted, slide]);
 
-  // Atajos de teclado (ArrowLeft, ArrowRight, Escape)
+  // Teclado
   useEffect(() => {
-    const handleKeyDown = (e) => {
+    const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
@@ -133,60 +110,25 @@ export function StoryViewer({
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         handlePrev();
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        setAutoPlay((p) => !p);
       }
     };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleNext, handlePrev, onClose]);
 
-  const handlePointerDown = (e) => {
-    // Ignorar si se tocó un botón del encabezado (SONIDO / CERRAR)
-    if (e.target.closest('button')) return;
-
-    didHoldRef.current = false;
-    pointerStartRef.current = { x: e.clientX, y: e.clientY };
-
-    if (holdTimerRef.current) clearTimeout(holdTimerRef.current);
-    holdTimerRef.current = setTimeout(() => {
-      didHoldRef.current = true;
-      setPaused(true);
-    }, HOLD_THRESHOLD_MS);
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
   };
 
-  const handlePointerUp = (e) => {
-    if (holdTimerRef.current) {
-      clearTimeout(holdTimerRef.current);
-      holdTimerRef.current = null;
-    }
-
-    if (didHoldRef.current) {
-      didHoldRef.current = false;
-      setPaused(false);
-      return;
-    }
-
-    if (e.target.closest('button')) return;
-
-    const stage = stageRef.current;
-    if (!stage) return;
-    const rect = stage.getBoundingClientRect();
-    const relX = e.clientX - rect.left;
-
-    if (relX < rect.width / 3) {
-      handlePrev();
-    } else {
-      handleNext();
-    }
-  };
-
-  const handlePointerCancel = () => {
-    if (holdTimerRef.current) {
-      clearTimeout(holdTimerRef.current);
-      holdTimerRef.current = null;
-    }
-    didHoldRef.current = false;
-    setPaused(false);
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (dx > 45) handlePrev();
+    else if (dx < -45) handleNext();
   };
 
   if (!highlight || !slide) return null;
@@ -196,100 +138,155 @@ export function StoryViewer({
       role="dialog"
       aria-modal="true"
       aria-label={`Bitácora: ${highlight.title}`}
-      className="fixed inset-0 z-50 bg-[#0E0E10] text-white flex items-center justify-center select-none"
+      className="fixed inset-0 z-[100] bg-[#0B0B0E]/92 backdrop-blur-2xl text-white flex flex-col justify-between p-3 sm:p-6 select-none"
       onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          onClose();
-        }
+        if (e.target === e.currentTarget) onClose();
       }}
     >
-      {/* Marco vertical 9:16 centrado en desktop con borde 1px y pantalla completa en mobile */}
+      {/* Barra superior de vidrio */}
+      <div className="max-w-5xl w-full mx-auto flex items-center justify-between gap-3 px-4 py-2.5 rounded-full glass-dark">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="font-semibold text-[11px] tracking-[0.16em] uppercase text-white truncate">
+            {highlight.title}
+          </span>
+          <span className="text-[10px] font-medium tracking-[0.12em] text-white/55 tabular-nums shrink-0">
+            {String(slideIndex + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setAutoPlay((p) => !p)}
+            aria-label={autoPlay ? 'Pausar' : 'Reproducir'}
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border-0 cursor-pointer transition-colors"
+          >
+            {autoPlay ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+          </button>
+
+          {slide.type === 'video' && (
+            <button
+              type="button"
+              onClick={() => setMuted((m) => !m)}
+              aria-label={muted ? 'Activar sonido' : 'Silenciar'}
+              className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border-0 cursor-pointer transition-colors"
+            >
+              {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar visor"
+            className="w-8 h-8 rounded-full bg-white text-[#0E0E10] hover:bg-white/90 flex items-center justify-center border-0 cursor-pointer transition-colors"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Escenario central fluido */}
       <div
-        ref={stageRef}
-        onPointerDown={handlePointerDown}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerCancel}
-        onPointerLeave={handlePointerCancel}
-        onContextMenu={(e) => e.preventDefault()}
-        className="relative w-full h-[100dvh] sm:h-[88dvh] sm:max-h-[820px] sm:w-auto sm:aspect-[9/16] bg-[#0E0E10] sm:border sm:border-white/25 overflow-hidden flex items-center justify-center"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="relative flex-1 min-h-0 w-full max-w-5xl mx-auto my-4 flex items-center justify-center"
       >
-        {/* Contenido multimedia (imagen o video) */}
-        {slide.type === 'video' ? (
-          <video
-            key={slide.id}
-            ref={videoRef}
-            src={slide.url}
-            poster={slide.posterUrl}
-            autoPlay
-            playsInline
-            muted={muted}
-            onTimeUpdate={(e) => {
-              const v = e.currentTarget;
-              if (v.duration && Number.isFinite(v.duration)) {
-                setProgress(Math.min(1, v.currentTime / v.duration));
-              }
-            }}
-            onEnded={handleNext}
-            className="w-full h-full object-contain block pointer-events-none"
-          />
-        ) : (
-          <img
-            key={slide.id}
-            src={slide.url}
-            alt={`${highlight.title} — ${slideIndex + 1}`}
-            referrerPolicy="no-referrer"
-            draggable={false}
-            className="w-full h-full object-contain block pointer-events-none"
-          />
-        )}
+        {/* Flecha izquierda */}
+        <button
+          type="button"
+          onClick={handlePrev}
+          aria-label="Anterior"
+          className="hidden sm:flex absolute left-0 z-20 w-11 h-11 rounded-full glass-dark hover:bg-white/20 text-white items-center justify-center cursor-pointer transition-colors"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
 
-        {/* Capa superior: barras de progreso de 2px + título + controles */}
-        <div className="absolute top-0 left-0 right-0 z-10 p-3 bg-[#0E0E10]/70">
-          {/* Barras horizontales ultrafinas de 2px */}
-          <div className="flex items-center gap-1 w-full">
-            {highlight.slides.map((s, idx) => {
-              const fillPct =
-                idx < slideIndex ? 100 : idx === slideIndex ? progress * 100 : 0;
-              return (
-                <div
-                  key={s.id}
-                  className="flex-1 h-[2px] bg-white/25 overflow-hidden"
-                >
-                  <div
-                    className="h-full bg-white"
-                    style={{ width: `${fillPct}%` }}
-                  />
-                </div>
-              );
-            })}
-          </div>
+        {/* Contenedor multimedia */}
+        <div className="relative h-full w-full sm:px-16 flex items-center justify-center">
+          {!loaded && (
+            <div
+              aria-hidden="true"
+              className="absolute w-10 h-10 rounded-full border-2 border-white/20 border-t-white animate-spin"
+            />
+          )}
 
-          {/* Título + botones SONIDO/MUTE y ✕ CERRAR */}
-          <div className="mt-2.5 flex items-center justify-between gap-3">
-            <span className="font-medium text-[10px] tracking-[0.18em] uppercase text-white truncate">
-              {highlight.title}
-            </span>
+          {slide.type === 'video' ? (
+            <video
+              key={slide.id}
+              ref={videoRef}
+              src={slide.url}
+              poster={slide.posterUrl}
+              autoPlay
+              playsInline
+              muted={muted}
+              onLoadedData={() => setLoaded(true)}
+              onEnded={handleNext}
+              className={`max-h-full max-w-full rounded-2xl object-contain shadow-[0_24px_70px_rgba(0,0,0,0.65)] transition-opacity duration-300 ${
+                loaded ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          ) : (
+            <img
+              key={slide.id}
+              src={slide.url}
+              alt={`${highlight.title} — ${slideIndex + 1}`}
+              referrerPolicy="no-referrer"
+              onLoad={() => setLoaded(true)}
+              onError={() => setLoaded(true)}
+              draggable={false}
+              className={`max-h-full max-w-full rounded-2xl object-contain shadow-[0_24px_70px_rgba(0,0,0,0.65)] transition-opacity duration-300 ${
+                loaded ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          )}
+        </div>
 
-            <div className="flex items-center gap-3 shrink-0">
-              {slide.type === 'video' && (
-                <button
-                  type="button"
-                  onClick={() => setMuted((m) => !m)}
-                  className="font-medium text-[10px] tracking-[0.18em] uppercase text-white/80 hover:text-white bg-transparent border border-white/40 px-2 py-0.5 cursor-pointer"
-                >
-                  {muted ? 'MUTE' : 'SONIDO'}
-                </button>
-              )}
+        {/* Flecha derecha */}
+        <button
+          type="button"
+          onClick={handleNext}
+          aria-label="Siguiente"
+          className="hidden sm:flex absolute right-0 z-20 w-11 h-11 rounded-full glass-dark hover:bg-white/20 text-white items-center justify-center cursor-pointer transition-colors"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+      </div>
 
+      {/* Tira inferior interactiva de miniaturas */}
+      <div className="max-w-5xl w-full mx-auto overflow-x-auto no-scrollbar">
+        <div className="flex items-center justify-center gap-2 w-max mx-auto py-1">
+          {slides.map((s, idx) => {
+            const isActive = idx === slideIndex;
+            const thumb = s.type === 'video' ? s.posterUrl : s.url;
+            return (
               <button
+                key={s.id}
                 type="button"
-                onClick={onClose}
-                className="font-medium text-[10px] tracking-[0.18em] uppercase text-white/80 hover:text-white bg-transparent border-0 p-0 cursor-pointer"
+                onClick={() => setSlideIndex(idx)}
+                aria-label={`Ver slide ${idx + 1}`}
+                className={`relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border p-0 cursor-pointer transition-all duration-200 shrink-0 ${
+                  isActive
+                    ? 'border-white scale-105 opacity-100'
+                    : 'border-white/15 opacity-45 hover:opacity-80'
+                }`}
               >
-                ✕ CERRAR
+                {thumb ? (
+                  <img
+                    src={thumb}
+                    alt=""
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover block"
+                  />
+                ) : (
+                  <span className="w-full h-full bg-white/10 flex items-center justify-center text-[9px] text-white">
+                    {idx + 1}
+                  </span>
+                )}
               </button>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
     </div>

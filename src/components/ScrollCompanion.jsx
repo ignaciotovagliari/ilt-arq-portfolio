@@ -1,24 +1,25 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const SECTIONS = [
-  { id: 'portada', label: 'Inicio' },
+  { id: 'portada', label: 'Portada' },
   { id: 'proyectos', label: 'Obras' },
   { id: 'bitacora', label: 'Bitácora' },
   { id: 'krea3d', label: 'Krea 3D' },
 ];
 
 /**
- * Acompañante arquitectónico al scrollear:
- * 1. Fondo atmosférico sutil con planos monocromáticos que se desplazan suavemente con el scroll
- *    (da profundidad real a los efectos de vidrio esmerilado).
- * 2. Barra vertical flotante de vidrio en el borde derecho (desktop) con progreso y salto rápido.
+ * Acompañante creativo de scroll arquitectónico:
+ * 1. Plano de proyección ortogonal + lámina translúcida en perspectiva que se desplaza al scrollear.
+ * 2. Cota de nivel arquitectónica flotante en vidrio esmerilado (abajo a la derecha):
+ *    el símbolo real de nivelación (círculo en 4 cuadrantes) rota en vivo con el scroll
+ *    y actualiza la cota en metros (N +0.00 m → N -12.00 m) junto a la sección activa.
  */
 export function ScrollCompanion({ isSubView = false }) {
-  const [progress, setProgress] = useState(0);
-  const [activeId, setActiveId] = useState('portada');
-  const orb1Ref = useRef(null);
-  const orb2Ref = useRef(null);
-  const ringRef = useRef(null);
+  const [ratio, setRatio] = useState(0);
+  const [activeLabel, setActiveLabel] = useState('Portada');
+  const planeRef = useRef(null);
+  const lineHRef = useRef(null);
+  const datumRef = useRef(null);
 
   useEffect(() => {
     let rafId = 0;
@@ -29,32 +30,35 @@ export function ScrollCompanion({ isSubView = false }) {
         1,
         document.documentElement.scrollHeight - window.innerHeight
       );
-      const ratio = Math.max(0, Math.min(1, scrollY / maxScroll));
-      setProgress(ratio);
+      const r = Math.max(0, Math.min(1, scrollY / maxScroll));
+      setRatio(r);
 
-      // Movimiento GPU suave de los planos ambientales al scrollear
-      if (orb1Ref.current) {
-        orb1Ref.current.style.transform = `translate3d(${(ratio * 60 - 30).toFixed(1)}px, ${(ratio * 140).toFixed(1)}px, 0)`;
+      // Movimiento arquitectónico sutil de planos y líneas de proyección
+      if (planeRef.current) {
+        const y = (r * -90 + 30).toFixed(1);
+        const rot = (-12 + r * 24).toFixed(2);
+        planeRef.current.style.transform = `translate3d(0, ${y}px, 0) rotate(${rot}deg)`;
       }
-      if (orb2Ref.current) {
-        orb2Ref.current.style.transform = `translate3d(${(-ratio * 70 + 35).toFixed(1)}px, ${(-ratio * 120).toFixed(1)}px, 0)`;
+      if (lineHRef.current) {
+        const yPct = (18 + r * 64).toFixed(2);
+        lineHRef.current.style.transform = `translate3d(0, ${yPct}vh, 0)`;
       }
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(0, ${(ratio * -40).toFixed(1)}px, 0) rotate(${(ratio * 45).toFixed(1)}deg)`;
+      if (datumRef.current) {
+        datumRef.current.style.transform = `rotate(${(r * 360).toFixed(1)}deg)`;
       }
 
       if (!isSubView) {
-        let current = 'portada';
+        let label = 'Portada';
         for (const sec of SECTIONS) {
           const el = document.getElementById(sec.id);
           if (el) {
             const rect = el.getBoundingClientRect();
             if (rect.top <= window.innerHeight * 0.42) {
-              current = sec.id;
+              label = sec.label;
             }
           }
         }
-        setActiveId(current);
+        setActiveLabel(label);
       }
     };
 
@@ -74,77 +78,68 @@ export function ScrollCompanion({ isSubView = false }) {
     };
   }, [isSubView]);
 
-  const jumpTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const elevationMeters = (ratio * 12).toFixed(2);
+  const elevationText = ratio < 0.01 ? 'N ±0.00 m' : `N -${elevationMeters} m`;
+
+  const handleDatumClick = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <>
-      {/* Planos atmosféricos monocromáticos que acompañan el scroll (dan profundidad al vidrio) */}
+      {/* Ejes de proyección y plano arquitectónico translúcido vinculados al scroll */}
       <div
         aria-hidden="true"
         className="fixed inset-0 -z-10 pointer-events-none overflow-hidden"
       >
+        {/* Línea guía horizontal que desciende al ritmo de lectura */}
         <div
-          ref={orb1Ref}
-          className="absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full will-change-transform"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(14,14,16,0.08) 0%, rgba(14,14,16,0) 70%)',
-          }}
+          ref={lineHRef}
+          className="absolute top-0 left-0 right-0 h-px bg-black/[0.05] will-change-transform"
         />
+
+        {/* Plano geométrico translúcido que rota suavemente al scrollear */}
         <div
-          ref={orb2Ref}
-          className="absolute bottom-[-120px] right-[-100px] w-[540px] h-[540px] rounded-full will-change-transform"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(115,115,123,0.11) 0%, rgba(115,115,123,0) 70%)',
-          }}
-        />
-        <div
-          ref={ringRef}
-          className="hidden md:block absolute top-[22%] right-[6%] w-[340px] h-[340px] rounded-[48px] border border-black/[0.045] will-change-transform"
+          ref={planeRef}
+          className="hidden md:block absolute top-[28%] right-[-4%] w-[460px] h-[460px] rounded-[40px] border border-black/[0.06] bg-white/30 backdrop-blur-[2px] will-change-transform"
         />
       </div>
 
-      {/* Indicador de progreso flotante de vidrio en desktop */}
+      {/* Cota de nivel arquitectónica interactiva en vidrio esmerilado (esquina inferior derecha) */}
       {!isSubView && (
-        <aside
-          aria-label="Progreso de lectura"
-          className="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-3 px-2.5 py-3.5 rounded-full glass-panel"
+        <button
+          type="button"
+          onClick={handleDatumClick}
+          title="Volver al nivel ±0.00 (Portada)"
+          aria-label={`Nivel actual ${elevationText} — ${activeLabel}. Clic para volver arriba.`}
+          className="hidden lg:inline-flex fixed bottom-6 right-6 z-40 items-center gap-3 pl-2.5 pr-4 py-2 rounded-full glass-panel hover:bg-white transition-colors cursor-pointer"
         >
-          <div className="relative w-[3px] h-20 rounded-full bg-black/10 overflow-hidden">
-            <div
-              className="w-full rounded-full bg-[#0E0E10] transition-[height] duration-150 ease-out"
-              style={{ height: `${Math.max(8, Math.round(progress * 100))}%` }}
-            />
-          </div>
+          {/* Símbolo técnico real de cota de nivel arquitectónica que rota con el scroll */}
+          <svg
+            ref={datumRef}
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            className="shrink-0 will-change-transform"
+          >
+            <circle cx="12" cy="12" r="9" stroke="#0E0E10" strokeWidth="1.25" />
+            <path d="M12 3 A9 9 0 0 1 21 12 L12 12 Z" fill="#0E0E10" />
+            <path d="M12 21 A9 9 0 0 1 3 12 L12 12 Z" fill="#0E0E10" />
+            <line x1="12" y1="0.5" x2="12" y2="23.5" stroke="#0E0E10" strokeWidth="1" />
+            <line x1="0.5" y1="12" x2="23.5" y2="12" stroke="#0E0E10" strokeWidth="1" />
+          </svg>
 
-          <div className="flex flex-col items-center gap-2 pt-0.5">
-            {SECTIONS.map((sec) => {
-              const isActive = activeId === sec.id;
-              return (
-                <button
-                  key={sec.id}
-                  type="button"
-                  onClick={() => jumpTo(sec.id)}
-                  title={sec.label}
-                  aria-label={`Ir a ${sec.label}`}
-                  className={`rounded-full border-0 p-0 cursor-pointer transition-all duration-200 ${
-                    isActive
-                      ? 'w-2 h-2 bg-[#0E0E10] scale-110'
-                      : 'w-1.5 h-1.5 bg-black/25 hover:bg-black/60'
-                  }`}
-                />
-              );
-            })}
+          <div className="flex flex-col items-start leading-tight">
+            <span className="text-[10px] font-semibold tracking-[0.12em] uppercase text-[#0E0E10] tabular-nums">
+              {elevationText}
+            </span>
+            <span className="text-[9px] font-medium tracking-[0.16em] uppercase text-[var(--accent)]">
+              {activeLabel}
+            </span>
           </div>
-
-          <span className="text-[9px] font-medium tracking-[0.06em] text-[var(--accent)] tabular-nums">
-            {String(Math.round(progress * 100)).padStart(2, '0')}
-          </span>
-        </aside>
+        </button>
       )}
     </>
   );

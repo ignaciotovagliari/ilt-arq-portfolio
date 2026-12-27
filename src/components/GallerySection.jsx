@@ -100,7 +100,7 @@ export function GallerySection({ posts, activeFilter, onSelectFilter, onSelectPo
     <section
       id="proyectos"
       aria-label="Obras"
-      className="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-16 sm:pb-24 scroll-mt-20"
+      className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-16 sm:pt-24 pb-16 sm:pb-24 scroll-mt-20"
     >
       {/* Cabecera + Filtros de vidrio */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-9 sm:mb-11">
