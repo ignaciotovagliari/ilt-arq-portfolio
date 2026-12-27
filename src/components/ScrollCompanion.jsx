@@ -112,7 +112,11 @@ export function ScrollCompanion({ isSubView = false }) {
           onClick={handleDatumClick}
           title="Volver al nivel ±0.00 (Portada)"
           aria-label={`Nivel actual ${elevationText} — ${activeLabel}. Clic para volver arriba.`}
-          className="hidden lg:inline-flex fixed bottom-6 right-6 z-40 items-center gap-3 pl-2.5 pr-4 py-2 rounded-full glass-panel hover:bg-white transition-colors cursor-pointer"
+          className={`hidden lg:inline-flex fixed bottom-6 right-6 z-40 items-center gap-3 pl-2.5 pr-4 py-2 rounded-full glass-panel hover:bg-white transition-all duration-300 cursor-pointer ${
+            ratio > 0.03
+              ? 'opacity-100 translate-y-0'
+              : 'opacity-0 translate-y-3 pointer-events-none'
+          }`}
         >
           {/* Símbolo técnico real de cota de nivel arquitectónica que rota con el scroll */}
           <svg
