@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, Check, Copy, Printer } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { IltLogo } from './IltLogo';
 
 const CONTACT_EMAIL = 'ignaciotovagliari@gmail.com';
@@ -109,29 +109,24 @@ export function InfoView({ posts, onBack, onSelectPost }) {
       className="view-enter w-full pt-[80px] sm:pt-[92px] pb-16 sm:pb-24 px-4 sm:px-6"
     >
       <div className="max-w-4xl mx-auto">
-        {/* Barra de acciones superior */}
-        <div className="no-print flex items-center justify-between gap-4 mb-6">
+        {/* Barra superior */}
+        <div className="flex items-center justify-between gap-4 mb-6">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border-strong)] text-[var(--fg)] text-[11px] font-medium tracking-[0.1em] uppercase transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-panel hover:bg-white text-[var(--fg)] text-[11px] font-medium tracking-[0.1em] uppercase transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Volver
           </button>
 
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[var(--fg)] text-white text-[11px] font-medium tracking-[0.1em] uppercase hover:opacity-85 transition-opacity cursor-pointer border-0"
-          >
-            <Printer className="w-3.5 h-3.5" />
-            Imprimir / PDF
-          </button>
+          <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-[var(--accent)]">
+            Currículum
+          </span>
         </div>
 
         {/* Documento de Currículum Vitae */}
-        <div className="rounded-[24px] sm:rounded-[28px] bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
+        <div className="rounded-[24px] sm:rounded-[28px] glass-panel overflow-hidden">
           {/* 1. CABECERA EJECUTIVA DEL CV */}
           <div className="p-6 sm:p-10 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="flex items-center gap-5">

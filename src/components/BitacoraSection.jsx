@@ -1,52 +1,164 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+/**
+ * Carrusel 3D en abanico (estilo Coverflow de krea-3d-estudio.vercel.app)
+ * sobre escenario oscuro obsidiana con controles de vidrio esmerilado.
+ */
 export function BitacoraSection({ highlights, onOpenStory }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef(null);
+
   if (!highlights || highlights.length === 0) {
     return null;
   }
+
+  const total = highlights.length;
+  const safeIndex = ((activeIndex % total) + total) % total;
+
+  const prev = () => setActiveIndex((i) => (i - 1 + total) % total);
+  const next = () => setActiveIndex((i) => (i + 1) % total);
+
+  const getOffset = (idx) => {
+    let diff = idx - safeIndex;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+  };
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (dx > 40) prev();
+    else if (dx < -40) next();
+  };
 
   return (
     <section
       id="bitacora"
       aria-label="Bitácora"
-      className="w-full px-3 sm:px-6 pb-12 sm:pb-16 scroll-mt-20"
+      className="w-full px-3 sm:px-6 pb-14 sm:pb-20 scroll-mt-20"
     >
-      <div className="max-w-5xl mx-auto rounded-[24px] sm:rounded-[30px] bg-[#0E0E10] text-white border border-black/10 px-5 sm:px-9 py-9 sm:py-11">
-        <div className="flex items-baseline justify-between gap-4 mb-6">
-          <h2 className="m-0 text-[clamp(1.35rem,2.5vw,1.85rem)] font-semibold tracking-[-0.02em] text-white">
-            Bitácora
-          </h2>
-          <span className="text-[11px] font-normal text-white/50">
-            Proceso y registro
-          </span>
+      <div className="max-w-5xl mx-auto rounded-[28px] sm:rounded-[34px] obsidian-stage text-white border border-white/10 px-5 sm:px-9 py-10 sm:py-14 overflow-hidden shadow-[0_24px_64px_rgba(14,14,16,0.18)]">
+        {/* Cabecera + flechas de vidrio */}
+        <div className="flex items-center justify-between gap-4 mb-8 sm:mb-10">
+          <div>
+            <h2 className="m-0 text-[clamp(1.4rem,2.6vw,2rem)] font-semibold tracking-[-0.025em] text-white">
+              Bitácora
+            </h2>
+            <p className="mt-1 mb-0 text-[12px] font-light text-white/55">
+              Historias y registro de proceso
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Historia anterior"
+              className="w-10 h-10 rounded-full glass-dark hover:bg-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Historia siguiente"
+              className="w-10 h-10 rounded-full glass-dark hover:bg-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
-        <div className="overflow-x-auto no-scrollbar -mx-1 px-1">
-          <div className="flex items-stretch gap-3.5 w-max">
-            {highlights.map((item) => (
+        {/* Escenario 3D Coverflow */}
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="relative h-[320px] sm:h-[380px] flex items-center justify-center select-none"
+          style={{ perspective: '1100px' }}
+        >
+          {highlights.map((item, idx) => {
+            const offset = getOffset(idx);
+            const abs = Math.abs(offset);
+            if (abs > 2) return null;
+
+            const isCenter = offset === 0;
+            const translateX = offset * 175;
+            const translateZ = isCenter ? 0 : abs === 1 ? -110 : -220;
+            const rotateY = offset * -20;
+            const scale = isCenter ? 1 : abs === 1 ? 0.85 : 0.7;
+            const opacity = isCenter ? 1 : abs === 1 ? 0.62 : 0.28;
+            const zIndex = 30 - abs * 10;
+
+            return (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => onOpenStory(item)}
-                className="group relative w-[134px] sm:w-[152px] aspect-[4/5] shrink-0 rounded-2xl overflow-hidden bg-[#18181D] border border-white/10 hover:border-white/30 p-0 text-left cursor-pointer transition-all duration-300"
+                onClick={() => (isCenter ? onOpenStory(item) : setActiveIndex(idx))}
+                aria-label={isCenter ? `Abrir historia ${item.title}` : `Centrar ${item.title}`}
+                className="group absolute w-[205px] sm:w-[245px] aspect-[4/5] rounded-[22px] overflow-hidden bg-[#18181D] border p-0 text-left cursor-pointer will-change-transform"
+                style={{
+                  transform: `translate3d(${translateX}px, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
+                  opacity,
+                  zIndex,
+                  borderColor: isCenter ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.1)',
+                  boxShadow: isCenter
+                    ? '0 26px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.12) inset'
+                    : '0 14px 30px rgba(0,0,0,0.4)',
+                  transition:
+                    'transform 480ms cubic-bezier(0.16, 1, 0.3, 1), opacity 380ms ease, border-color 250ms ease',
+                }}
               >
                 <img
                   src={item.coverUrl}
                   alt={item.title}
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center block grayscale group-hover:grayscale-0 transition-all duration-400 group-hover:scale-[1.03]"
+                  className={`w-full h-full object-cover object-center block transition-all duration-500 ${
+                    isCenter
+                      ? 'grayscale-0 group-hover:scale-[1.03]'
+                      : 'grayscale'
+                  }`}
                 />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"
-                />
-                <span className="absolute inset-x-3 bottom-2.5 font-medium text-[10px] tracking-[0.12em] uppercase text-white leading-snug line-clamp-2">
-                  {item.title}
-                </span>
+
+                {/* Barra inferior de vidrio esmerilado */}
+                <div className="absolute inset-x-2.5 bottom-2.5 px-3 py-2.5 rounded-2xl glass-dark flex items-center justify-between gap-2">
+                  <span className="font-medium text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-white truncate">
+                    {item.title}
+                  </span>
+                  {isCenter && (
+                    <span className="text-[9px] font-medium tracking-[0.14em] uppercase text-white/70 shrink-0">
+                      Ver ↗
+                    </span>
+                  )}
+                </div>
               </button>
-            ))}
-          </div>
+            );
+          })}
+        </div>
+
+        {/* Puntos indicadores */}
+        <div className="mt-7 flex items-center justify-center gap-1.5">
+          {highlights.map((item, idx) => {
+            const active = idx === safeIndex;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`Ir a ${item.title}`}
+                className={`h-1.5 rounded-full border-0 p-0 cursor-pointer transition-all duration-300 ${
+                  active ? 'w-6 bg-white' : 'w-1.5 bg-white/25 hover:bg-white/50'
+                }`}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

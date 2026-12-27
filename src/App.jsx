@@ -10,6 +10,7 @@ import { KreaSection } from './components/KreaSection';
 import { PostView } from './components/PostView';
 import { InfoSection } from './components/InfoSection';
 import { InfoView } from './components/InfoView';
+import { ScrollCompanion } from './components/ScrollCompanion';
 import { loadBitacoraHighlights } from './services/driveBitacora';
 
 const SECTION_TO_SLUG = {
@@ -560,7 +561,8 @@ export default function App() {
   const isSubView = Boolean(activePost) || showInfo;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--fg)]">
+    <div className="min-h-screen flex flex-col text-[var(--fg)] relative">
+      <ScrollCompanion isSubView={isSubView} />
       <Header
         activePost={Boolean(activePost)}
         activeInfo={showInfo}
