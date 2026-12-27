@@ -59,12 +59,12 @@ export function BitacoraSection({ highlights, onOpenStory }) {
     <section
       id="bitacora"
       aria-label="Bitácora"
-      className="w-full px-4 sm:px-8 lg:px-12 pb-16 sm:pb-24 scroll-mt-20"
+      className="page-wrap pb-16 sm:pb-24 scroll-mt-20"
     >
       <div
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="max-w-[1440px] mx-auto rounded-[28px] sm:rounded-[36px] obsidian-stage text-white border border-white/10 px-5 sm:px-10 lg:px-14 py-10 sm:py-14 overflow-hidden shadow-[0_24px_64px_rgba(14,14,16,0.18)]"
+        className="w-full rounded-[28px] sm:rounded-[36px] obsidian-stage text-white border border-white/10 px-5 sm:px-10 lg:px-14 py-10 sm:py-14 overflow-hidden shadow-[0_24px_64px_rgba(14,14,16,0.18)]"
       >
         {/* Cabecera + controles de vidrio */}
         <div className="flex items-center justify-between gap-4 mb-8 sm:mb-10">

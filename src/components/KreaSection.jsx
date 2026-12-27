@@ -7,7 +7,7 @@ export function KreaSection() {
     <section
       id="krea3d"
       aria-label="krea3d.estudio"
-      className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pb-16 sm:pb-20 scroll-mt-20"
+      className="page-wrap pb-16 sm:pb-20 scroll-mt-20"
     >
       <div className="rounded-[24px] glass-panel px-5 sm:px-8 py-6 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div className="flex items-center gap-4">

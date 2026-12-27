@@ -509,7 +509,7 @@ export default function App() {
     window.history.pushState(
       { view: 'info', returnSection, returnScroll, fromApp: true },
       '',
-      '#/curriculum'
+      '#/info'
     );
 
     setShowInfo(true);

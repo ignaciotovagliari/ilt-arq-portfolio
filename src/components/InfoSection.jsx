@@ -7,7 +7,7 @@ export function InfoSection() {
   };
 
   return (
-    <footer id="info" className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pb-10">
+    <footer id="info" className="page-wrap pb-10">
       <div className="pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-[var(--accent)]">
         <span className="font-medium text-[var(--fg)]">
           Ignacio Luca Tovagliari · ILT / ΛRQ.

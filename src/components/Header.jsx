@@ -27,8 +27,8 @@ export function Header({
   };
 
   return (
-    <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-4 sm:px-8 lg:px-12 pointer-events-none">
-      <div className="max-w-[1440px] mx-auto pointer-events-auto">
+    <header className="fixed top-3 sm:top-4 inset-x-0 z-50 pointer-events-none">
+      <div className="page-wrap pointer-events-auto">
         <div className="h-[50px] px-3 sm:px-4 rounded-full backdrop-blur-xl bg-[var(--glass-bg)] border border-[var(--border)] shadow-[0_6px_24px_rgba(0,0,0,0.05)] flex items-center justify-between gap-3">
           {/* Izquierda: Monograma */}
           <button
@@ -75,7 +75,7 @@ export function Header({
                   : 'bg-transparent text-[var(--accent)] hover:text-[var(--fg)]'
               }`}
             >
-              Currículum
+              Info
             </button>
           </nav>
 
@@ -113,7 +113,7 @@ export function Header({
               onClick={handleInfo}
               className="w-full text-left px-4 py-3 rounded-2xl text-[12px] font-medium tracking-[0.1em] uppercase text-[var(--fg)] hover:bg-[var(--surface-subtle)] bg-transparent border-0 cursor-pointer"
             >
-              Currículum
+              Info
             </button>
           </div>
         )}

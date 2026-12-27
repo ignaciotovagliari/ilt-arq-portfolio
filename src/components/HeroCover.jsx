@@ -12,20 +12,20 @@ export function HeroCover({ onNavigateInfo }) {
     <section
       id="portada"
       aria-label="Portada ILT / ΛRQ. — Ignacio Luca Tovagliari."
-      className="relative w-full min-h-[100svh] flex flex-col justify-between pt-20 sm:pt-24 pb-7 sm:pb-10 px-5 sm:px-10 lg:px-14 border-b border-black/[0.08] bg-white/45 backdrop-blur-md"
+      className="relative w-full min-h-[100svh] flex flex-col justify-between pt-20 sm:pt-24 pb-7 sm:pb-10 border-b border-black/[0.08] bg-white/35 backdrop-blur-sm"
     >
-      {/* Franja superior a ancho completo */}
-      <div className="w-full max-w-[1440px] mx-auto flex items-center justify-between text-[10px] sm:text-[11px] font-medium tracking-[0.22em] uppercase text-[var(--accent)]">
+      {/* Franja superior alineada al rail global */}
+      <div className="page-wrap flex items-center justify-between text-[10px] sm:text-[11px] font-medium tracking-[0.22em] uppercase text-[var(--accent)]">
         <span>ARQUITECTURA</span>
         <span>BUENOS AIRES · AR</span>
       </div>
 
-      {/* Centro: protagonismo absoluto del logo ocupando la pantalla con aire */}
-      <div className="relative flex-1 w-full max-w-[1440px] mx-auto flex flex-col items-center justify-center py-12 sm:py-16">
-        <span aria-hidden="true" className="hidden md:block absolute top-6 left-0 text-[12px] font-light text-black/20 select-none">+</span>
-        <span aria-hidden="true" className="hidden md:block absolute top-6 right-0 text-[12px] font-light text-black/20 select-none">+</span>
-        <span aria-hidden="true" className="hidden md:block absolute bottom-6 left-0 text-[12px] font-light text-black/20 select-none">+</span>
-        <span aria-hidden="true" className="hidden md:block absolute bottom-6 right-0 text-[12px] font-light text-black/20 select-none">+</span>
+      {/* Centro: protagonismo absoluto del logo */}
+      <div className="relative flex-1 page-wrap flex flex-col items-center justify-center py-12 sm:py-16">
+        <span aria-hidden="true" className="hidden md:block absolute top-6 left-12 text-[12px] font-light text-black/20 select-none">+</span>
+        <span aria-hidden="true" className="hidden md:block absolute top-6 right-12 text-[12px] font-light text-black/20 select-none">+</span>
+        <span aria-hidden="true" className="hidden md:block absolute bottom-6 left-12 text-[12px] font-light text-black/20 select-none">+</span>
+        <span aria-hidden="true" className="hidden md:block absolute bottom-6 right-12 text-[12px] font-light text-black/20 select-none">+</span>
 
         <div className="w-[235px] sm:w-[295px] lg:w-[325px]">
           <IltLogo size={null} color="#0E0E10" showName className="w-full h-auto block" />
@@ -36,8 +36,8 @@ export function HeroCover({ onNavigateInfo }) {
         </p>
       </div>
 
-      {/* Franja inferior a ancho completo */}
-      <div className="w-full max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+      {/* Franja inferior alineada al rail global */}
+      <div className="page-wrap flex flex-wrap items-center justify-between gap-4">
         <button
           type="button"
           onClick={handleExplore}
@@ -52,7 +52,7 @@ export function HeroCover({ onNavigateInfo }) {
           onClick={onNavigateInfo}
           className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full glass-panel hover:bg-white text-[11px] font-medium tracking-[0.12em] uppercase text-[var(--fg)] cursor-pointer transition-colors"
         >
-          Currículum
+          Info
           <ArrowUpRight className="w-3.5 h-3.5" />
         </button>
       </div>
