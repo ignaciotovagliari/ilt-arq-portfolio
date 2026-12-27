@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { asset } from '../utils/asset';
 
@@ -9,6 +9,40 @@ const FILTERS = [
   { id: 'EXPLORACIONES MORFOLÓGICAS', label: 'Exploraciones' },
   { id: 'RENDERS', label: 'Renders' },
 ];
+
+/**
+ * Orden curado según proporción real medida de cada portada:
+ * - Fila 1 (7+5): Jardín 1/2 (4:3 apaisada) + Centro Cultural Libertador (4:5 vertical)
+ * - Fila 2 (5+7): Curvas Cónicas (4:5 vertical) + Jardín 2/2 (4:3 apaisada)
+ * - Fila 3 (6+6): Vivienda Social (4:3) + Navarro 3430 (4:3)
+ * - Fila 4 (6+6): NEXO 1/2 (4:3) + NEXO 2/2 (4:3)
+ * - Fila 5 (7+5): FADER (3:2 ancha) + Calderón (4:3)
+ */
+const CURATED_ORDER = [
+  'jardin-de-infantes-1',
+  'centro-cultural-libertador',
+  'curvas-conicas',
+  'jardin-barracas-2',
+  'vivienda-interes-social',
+  'navarro-3430',
+  'proyecto-nexo-1',
+  'proyecto-nexo-2',
+  'proyecto-fader',
+  'edificio-calderon',
+];
+
+const LAYOUT_BY_SLUG = {
+  'jardin-de-infantes-1': { col: 'lg:col-span-7', aspect: 'aspect-[4/3]', theme: 'light' },
+  'centro-cultural-libertador': { col: 'lg:col-span-5', aspect: 'aspect-[4/5]', theme: 'dark' },
+  'curvas-conicas': { col: 'lg:col-span-5', aspect: 'aspect-[4/5]', theme: 'dark' },
+  'jardin-barracas-2': { col: 'lg:col-span-7', aspect: 'aspect-[4/3]', theme: 'light' },
+  'vivienda-interes-social': { col: 'lg:col-span-6', aspect: 'aspect-[4/3]', theme: 'light' },
+  'navarro-3430': { col: 'lg:col-span-6', aspect: 'aspect-[4/3]', theme: 'dark' },
+  'proyecto-nexo-1': { col: 'lg:col-span-6', aspect: 'aspect-[4/3]', theme: 'dark' },
+  'proyecto-nexo-2': { col: 'lg:col-span-6', aspect: 'aspect-[4/3]', theme: 'light' },
+  'proyecto-fader': { col: 'lg:col-span-7', aspect: 'aspect-[3/2]', theme: 'light' },
+  'edificio-calderon': { col: 'lg:col-span-5', aspect: 'aspect-[4/3.6]', theme: 'dark' },
+};
 
 function getPostSections(post) {
   if (Array.isArray(post.sections) && post.sections.length > 0) {
@@ -21,78 +55,50 @@ function formatShortSection(section) {
   return section === 'EXPLORACIONES MORFOLÓGICAS' ? 'Exploraciones' : section;
 }
 
-/**
- * Ritmo experimental asimétrico en grilla de 12 columnas:
- * alterna obras panorámicas, piezas verticales desplazadas y una obra destacada a ancho completo.
- */
-function getExperimentalSlot(idx, isAll) {
-  if (!isAll) {
-    return idx % 2 === 0
-      ? { colClass: 'lg:col-span-7', aspectClass: 'aspect-[16/10]', offsetClass: '' }
-      : { colClass: 'lg:col-span-5', aspectClass: 'aspect-[4/4.3]', offsetClass: 'lg:mt-14' };
+function getSlotForPost(post, idx, isAll) {
+  const base = LAYOUT_BY_SLUG[post.slug];
+  if (isAll && base) {
+    return base;
   }
-
-  const pattern = idx % 5;
-  if (pattern === 0) {
-    return { colClass: 'lg:col-span-7', aspectClass: 'aspect-[16/10]', offsetClass: '' };
-  }
-  if (pattern === 1) {
-    return { colClass: 'lg:col-span-5', aspectClass: 'aspect-[4/4.3]', offsetClass: 'lg:mt-16' };
-  }
-  if (pattern === 2) {
-    return { colClass: 'lg:col-span-5', aspectClass: 'aspect-[4/4.2]', offsetClass: '' };
-  }
-  if (pattern === 3) {
-    return { colClass: 'lg:col-span-7', aspectClass: 'aspect-[16/10]', offsetClass: 'lg:mt-14' };
-  }
-  // pattern === 4 (ej: Centro Cultural Libertador 1.º Puesto Nacional): protagonista a ancho completo
+  // En filtros específicos: respetar proporción real (vertical vs apaisada) e intercalar claro/oscuro
+  const isVertical =
+    post.slug === 'centro-cultural-libertador' || post.slug === 'curvas-conicas';
   return {
-    colClass: 'lg:col-span-12',
-    aspectClass: 'aspect-[16/10] lg:aspect-[21/9]',
-    offsetClass: 'lg:my-4',
+    col: isVertical ? 'lg:col-span-5' : 'lg:col-span-6',
+    aspect: isVertical ? 'aspect-[4/5]' : 'aspect-[4/3]',
+    theme: idx % 2 === 0 ? 'light' : 'dark',
   };
 }
 
+/**
+ * Tarjeta experimental ordenada con marco intercalado blanco/negro:
+ * - Previsualización liviana por crossfade CSS puro a la 2.ª lámina al pasar el mouse
+ *   (cero re-renders en mousemove, cero descargas masivas, cero trabas al hacer clic).
+ */
 function ExperimentalCard({ post, index, slot, onSelectPost }) {
-  const [scrubIndex, setScrubIndex] = useState(0);
-  const [isScrubbing, setIsScrubbing] = useState(false);
+  const [hoverArmed, setHoverArmed] = useState(false);
 
-  const previewSlides = useMemo(() => {
-    const raw = post.coverImage
-      ? [post.coverImage, ...post.images.filter((img) => img !== post.coverImage)]
-      : post.images;
-    return raw.slice(0, 6);
-  }, [post.coverImage, post.images]);
+  const primarySrc = asset(post.coverImage || post.images[0]);
+  const secondaryRaw = post.images.find((img) => img !== (post.coverImage || post.images[0]));
+  const secondarySrc = secondaryRaw ? asset(secondaryRaw) : null;
 
-  const activeImage = asset(previewSlides[scrubIndex] || post.images[0]);
   const primarySection = formatShortSection(getPostSections(post)[0] || '');
   const orderNumber = String(index + 1).padStart(2, '0');
-
-  const handleMouseMove = (e) => {
-    if (previewSlides.length <= 1) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const relX = Math.max(0, Math.min(0.9999, (e.clientX - rect.left) / rect.width));
-    setScrubIndex(Math.floor(relX * previewSlides.length));
-    setIsScrubbing(true);
-  };
-
-  const handleMouseLeave = () => {
-    setScrubIndex(0);
-    setIsScrubbing(false);
-  };
+  const isDark = slot.theme === 'dark';
 
   return (
-    <div className={`col-span-12 ${slot.colClass} ${slot.offsetClass}`}>
+    <div className={`col-span-12 ${slot.col}`}>
       <button
         type="button"
         onClick={() => onSelectPost(post)}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="group w-full text-left bg-transparent border-0 p-0 cursor-pointer flex flex-col"
+        onMouseEnter={() => {
+          if (secondarySrc && !hoverArmed) setHoverArmed(true);
+        }}
+        className="group w-full h-full text-left bg-transparent border-0 p-0 cursor-pointer flex flex-col"
       >
-        {/* Cabecera editorial con número de orden gigante */}
-        <div className="flex items-baseline justify-between gap-4 mb-2.5 px-1">
-          <span className="font-light text-[clamp(1.6rem,2.6vw,2.35rem)] leading-none tracking-[-0.04em] text-black/20 group-hover:text-[#0E0E10] transition-colors duration-300 tabular-nums">
+        {/* Cabecera numérica ordenada */}
+        <div className="flex items-baseline justify-between gap-4 mb-2 px-1">
+          <span className="font-light text-[clamp(1.4rem,2.2vw,2rem)] leading-none tracking-[-0.04em] text-black/25 group-hover:text-[#0E0E10] transition-colors duration-200 tabular-nums">
             {orderNumber}
           </span>
           <span className="text-[10px] font-medium tracking-[0.16em] uppercase text-[var(--accent)]">
@@ -100,42 +106,57 @@ function ExperimentalCard({ post, index, slot, onSelectPost }) {
           </span>
         </div>
 
-        {/* Marco de vidrio esmerilado con imagen real y hover scrubbing */}
-        <div className="rounded-[24px] glass-panel p-2.5 transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_24px_56px_rgba(14,14,16,0.12)]">
+        {/* Marco intercalado: Blanco vidrio (light) o Negro obsidiana (dark) */}
+        <div
+          className={`flex-1 flex flex-col rounded-[22px] p-2.5 transition-all duration-300 ease-out group-hover:-translate-y-1 ${
+            isDark
+              ? 'bg-[#0E0E10] text-white border border-black/20 shadow-[0_18px_44px_rgba(14,14,16,0.16)] group-hover:shadow-[0_24px_56px_rgba(14,14,16,0.26)]'
+              : 'glass-panel text-[#0E0E10] group-hover:shadow-[0_22px_50px_rgba(14,14,16,0.11)]'
+          }`}
+        >
           <div
-            className={`relative w-full overflow-hidden rounded-[16px] bg-[var(--surface-subtle)] ${slot.aspectClass}`}
+            className={`relative w-full overflow-hidden rounded-[15px] ${slot.aspect} ${
+              isDark ? 'bg-[#18181D]' : 'bg-[var(--surface-subtle)]'
+            }`}
           >
+            {/* Imagen principal */}
             <img
-              src={activeImage}
+              src={primarySrc}
               alt={post.title}
               loading="lazy"
-              className="w-full h-full object-cover object-center block transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              decoding="async"
+              className="w-full h-full object-cover object-center block transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
 
-            {previewSlides.length > 1 && isScrubbing && (
-              <div aria-hidden="true" className="absolute inset-x-3 bottom-3 flex gap-1">
-                {previewSlides.map((_, idx) => (
-                  <span
-                    key={idx}
-                    className={`h-[2.5px] flex-1 rounded-full ${
-                      idx === scrubIndex ? 'bg-white' : 'bg-white/40'
-                    }`}
-                  />
-                ))}
-              </div>
+            {/* Segunda lámina en crossfade CSS puro (se carga solo al hacer hover, sin trabar el click) */}
+            {secondarySrc && hoverArmed && (
+              <img
+                src={secondarySrc}
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+                className="hidden lg:block absolute inset-0 w-full h-full object-cover object-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out pointer-events-none"
+              />
             )}
           </div>
 
-          {/* Pie cinético */}
+          {/* Pie de obra */}
           <div className="pt-3.5 pb-1 px-2 flex items-center justify-between gap-4">
-            <h3 className="m-0 font-semibold text-[15px] sm:text-[17px] tracking-[-0.015em] text-[var(--fg)] leading-snug transition-transform duration-300 group-hover:translate-x-1.5">
+            <h3
+              className={`m-0 font-semibold text-[14.5px] sm:text-[16px] tracking-[-0.015em] leading-snug transition-transform duration-300 group-hover:translate-x-1 ${
+                isDark ? 'text-white' : 'text-[#0E0E10]'
+              }`}
+            >
               {post.title}
             </h3>
 
-            <span className="inline-flex items-center gap-1 text-[10px] font-medium tracking-[0.14em] uppercase text-[var(--accent)] group-hover:text-[#0E0E10] shrink-0 transition-colors">
-              <span className="hidden sm:inline opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                Abrir
-              </span>
+            <span
+              className={`inline-flex items-center gap-1 text-[10px] font-medium tracking-[0.14em] uppercase shrink-0 transition-colors ${
+                isDark
+                  ? 'text-white/55 group-hover:text-white'
+                  : 'text-[var(--accent)] group-hover:text-[#0E0E10]'
+              }`}
+            >
               <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </div>
@@ -146,74 +167,38 @@ function ExperimentalCard({ post, index, slot, onSelectPost }) {
 }
 
 /**
- * Vista experimental ÍNDICE (estilo Locomotive / Obys / Lusion):
- * Lista tipográfica de gran escala con ventana flotante de vidrio que sigue el cursor.
+ * Vista ÍNDICE limpia (sin previsualización de imágenes).
  */
 function ExperimentalIndex({ posts, onSelectPost }) {
-  const [hoveredPost, setHoveredPost] = useState(null);
-  const previewRef = useRef(null);
-
-  const handleMouseMove = (e) => {
-    if (!previewRef.current) return;
-    const x = Math.min(window.innerWidth - 340, e.clientX + 28);
-    const y = Math.max(84, Math.min(window.innerHeight - 250, e.clientY - 110));
-    previewRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-  };
-
   return (
-    <div onMouseMove={handleMouseMove} className="relative view-enter">
-      {/* Ventana flotante de vidrio con preview en vivo (solo desktop) */}
-      <div
-        ref={previewRef}
-        aria-hidden="true"
-        className={`hidden lg:block fixed top-0 left-0 z-40 w-[300px] rounded-2xl glass-panel p-2 pointer-events-none transition-opacity duration-200 ${
-          hoveredPost ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{ willChange: 'transform' }}
-      >
-        {hoveredPost && (
-          <div className="aspect-[4/3] w-full rounded-xl overflow-hidden bg-[var(--surface-subtle)]">
-            <img
-              src={asset(hoveredPost.coverImage || hoveredPost.images[0])}
-              alt=""
-              className="w-full h-full object-cover block"
-            />
-          </div>
-        )}
-      </div>
+    <div className="view-enter rounded-[24px] glass-panel divide-y divide-black/[0.08] overflow-hidden">
+      {posts.map((post, idx) => {
+        const primarySection = formatShortSection(getPostSections(post)[0] || '');
+        return (
+          <button
+            key={post.slug}
+            type="button"
+            onClick={() => onSelectPost(post)}
+            className="group w-full text-left px-5 sm:px-8 py-5 sm:py-6 bg-transparent hover:bg-[#0E0E10] text-[var(--fg)] hover:text-white border-0 cursor-pointer transition-colors duration-200 flex items-center justify-between gap-4"
+          >
+            <div className="flex items-baseline gap-4 sm:gap-7 min-w-0">
+              <span className="font-light text-[13px] sm:text-[15px] text-[var(--accent)] group-hover:text-white/55 tabular-nums shrink-0">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className="font-medium text-[clamp(1rem,2vw,1.65rem)] tracking-[-0.02em] leading-tight truncate transition-transform duration-200 group-hover:translate-x-1.5">
+                {post.title}
+              </span>
+            </div>
 
-      {/* Lista editorial experimental */}
-      <div className="rounded-[26px] glass-panel divide-y divide-black/[0.08] overflow-hidden">
-        {posts.map((post, idx) => {
-          const primarySection = formatShortSection(getPostSections(post)[0] || '');
-          return (
-            <button
-              key={post.slug}
-              type="button"
-              onClick={() => onSelectPost(post)}
-              onMouseEnter={() => setHoveredPost(post)}
-              onMouseLeave={() => setHoveredPost(null)}
-              className="group w-full text-left px-5 sm:px-8 py-5 sm:py-6 bg-transparent hover:bg-[#0E0E10] text-[var(--fg)] hover:text-white border-0 cursor-pointer transition-colors duration-200 flex items-center justify-between gap-4"
-            >
-              <div className="flex items-baseline gap-4 sm:gap-7 min-w-0">
-                <span className="font-light text-[13px] sm:text-[15px] text-[var(--accent)] group-hover:text-white/55 tabular-nums shrink-0">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <span className="font-medium text-[clamp(1.05rem,2.2vw,1.85rem)] tracking-[-0.025em] leading-tight truncate transition-transform duration-300 group-hover:translate-x-2">
-                  {post.title}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-4 shrink-0">
-                <span className="hidden sm:inline text-[10px] font-medium tracking-[0.16em] uppercase text-[var(--accent)] group-hover:text-white/65">
-                  {primarySection}
-                </span>
-                <ArrowUpRight className="w-4 h-4 text-[var(--accent)] group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
-            </button>
-          );
-        })}
-      </div>
+            <div className="flex items-center gap-4 shrink-0">
+              <span className="hidden sm:inline text-[10px] font-medium tracking-[0.16em] uppercase text-[var(--accent)] group-hover:text-white/65">
+                {primarySection}
+              </span>
+              <ArrowUpRight className="w-4 h-4 text-[var(--accent)] group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -221,9 +206,19 @@ function ExperimentalIndex({ posts, onSelectPost }) {
 export function GallerySection({ posts, activeFilter, onSelectFilter, onSelectPost }) {
   const [viewMode, setViewMode] = useState('espacial');
 
-  const filteredPosts = useMemo(() => {
-    if (activeFilter === 'TODO') return posts;
-    return posts.filter((p) => getPostSections(p).includes(activeFilter));
+  const orderedPosts = useMemo(() => {
+    const filtered =
+      activeFilter === 'TODO'
+        ? posts
+        : posts.filter((p) => getPostSections(p).includes(activeFilter));
+
+    if (activeFilter !== 'TODO') return filtered;
+
+    return [...filtered].sort((a, b) => {
+      const ia = CURATED_ORDER.indexOf(a.slug);
+      const ib = CURATED_ORDER.indexOf(b.slug);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
   }, [posts, activeFilter]);
 
   return (
@@ -233,13 +228,12 @@ export function GallerySection({ posts, activeFilter, onSelectFilter, onSelectPo
       className="page-wrap pt-16 sm:pt-24 pb-16 sm:pb-24 scroll-mt-20"
     >
       {/* Cabecera + Selector de Vista + Filtros */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10 sm:mb-12">
         <div className="flex flex-wrap items-center gap-4">
           <h2 className="m-0 text-[clamp(1.7rem,3.2vw,2.5rem)] font-semibold tracking-[-0.03em] leading-none text-[var(--fg)]">
             Obras
           </h2>
 
-          {/* Selector minimalista Espacial / Índice */}
           <div className="inline-flex items-center p-1 rounded-full glass-panel">
             <button
               type="button"
@@ -293,20 +287,20 @@ export function GallerySection({ posts, activeFilter, onSelectFilter, onSelectPo
         </div>
       </div>
 
-      {/* Muestra Experimental */}
+      {/* Muestra Experimental Ordenada o Índice sin preview */}
       {viewMode === 'indice' ? (
-        <ExperimentalIndex posts={filteredPosts} onSelectPost={onSelectPost} />
+        <ExperimentalIndex posts={orderedPosts} onSelectPost={onSelectPost} />
       ) : (
         <div
           key={activeFilter}
-          className="view-enter grid grid-cols-12 gap-x-6 sm:gap-x-8 gap-y-12 sm:gap-y-16 items-start"
+          className="view-enter grid grid-cols-12 gap-x-5 sm:gap-x-7 gap-y-10 sm:gap-y-12 items-stretch"
         >
-          {filteredPosts.map((post, idx) => (
+          {orderedPosts.map((post, idx) => (
             <ExperimentalCard
               key={post.slug}
               post={post}
               index={idx}
-              slot={getExperimentalSlot(idx, activeFilter === 'TODO')}
+              slot={getSlotForPost(post, idx, activeFilter === 'TODO')}
               onSelectPost={onSelectPost}
             />
           ))}

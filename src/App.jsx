@@ -125,6 +125,7 @@ export default function App() {
   const [lightboxIndex, setLightboxIndex] = useState(initialRoute.lightboxIndex);
   const [activeStorySlug, setActiveStorySlug] = useState(initialRoute.storySlug);
   const [highlights, setHighlights] = useState([]);
+  const [activeNavSection, setActiveNavSection] = useState('proyectos');
 
   const lenisRef = useRef(null);
   const returnContextRef = useRef({
@@ -178,6 +179,23 @@ export default function App() {
       active = false;
     };
   }, []);
+
+  // Detectar automáticamente cuándo el usuario scrollea a Bitácora para activar su recuadro en el header
+  useEffect(() => {
+    if (activeSlug || showInfo) return;
+    const onScroll = () => {
+      const bitacoraEl = document.getElementById('bitacora');
+      if (!bitacoraEl) return;
+      const rect = bitacoraEl.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.45 && rect.bottom >= 120) {
+        setActiveNavSection('bitacora');
+      } else {
+        setActiveNavSection('proyectos');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [activeSlug, showInfo, highlights.length]);
 
   // Si entra directo por link compartido a #/apartado/...
   useEffect(() => {
@@ -282,6 +300,9 @@ export default function App() {
 
   const handleNavigateSection = useCallback(
     (sectionId) => {
+      if (sectionId === 'bitacora' || sectionId === 'proyectos') {
+        setActiveNavSection(sectionId);
+      }
       const wasSubView = Boolean(activeSlug) || showInfo || Boolean(activeStorySlug);
       if (wasSubView) {
         setShowInfo(false);
@@ -566,6 +587,7 @@ export default function App() {
       <Header
         activePost={Boolean(activePost)}
         activeInfo={showInfo}
+        activeNavSection={activeNavSection}
         onNavigateHome={handleNavigateHome}
         onNavigateInfo={handleNavigateInfo}
         onNavigateSection={handleNavigateSection}

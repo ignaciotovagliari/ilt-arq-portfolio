@@ -8,9 +8,18 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 export function BitacoraSection({ highlights, onOpenStory }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const touchStartX = useRef(null);
 
   const total = highlights?.length || 0;
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   useEffect(() => {
     if (total <= 1 || paused) return;
@@ -110,7 +119,7 @@ export function BitacoraSection({ highlights, onOpenStory }) {
             if (abs > 2) return null;
 
             const isCenter = offset === 0;
-            const translateX = offset * 195;
+            const translateX = offset * (isMobile ? 118 : 195);
             const translateZ = isCenter ? 0 : abs === 1 ? -115 : -230;
             const rotateY = offset * -18;
             const scale = isCenter ? 1 : abs === 1 ? 0.85 : 0.7;

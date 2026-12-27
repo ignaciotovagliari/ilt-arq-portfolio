@@ -5,6 +5,7 @@ import { IltLogo } from './IltLogo';
 export function Header({
   activePost,
   activeInfo,
+  activeNavSection = 'proyectos',
   onNavigateHome,
   onNavigateInfo,
   onNavigateSection,
@@ -52,7 +53,7 @@ export function Header({
               type="button"
               onClick={() => handleJump('proyectos')}
               className={`px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-[0.08em] uppercase transition-colors cursor-pointer border-0 ${
-                !activePost && !activeInfo
+                !activePost && !activeInfo && activeNavSection === 'proyectos'
                   ? 'bg-[var(--fg)] text-white'
                   : 'bg-transparent text-[var(--accent)] hover:text-[var(--fg)]'
               }`}
@@ -62,7 +63,11 @@ export function Header({
             <button
               type="button"
               onClick={() => handleJump('bitacora')}
-              className="px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-[0.08em] uppercase bg-transparent text-[var(--accent)] hover:text-[var(--fg)] transition-colors cursor-pointer border-0"
+              className={`px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-[0.08em] uppercase transition-colors cursor-pointer border-0 ${
+                !activePost && !activeInfo && activeNavSection === 'bitacora'
+                  ? 'bg-[var(--fg)] text-white'
+                  : 'bg-transparent text-[var(--accent)] hover:text-[var(--fg)]'
+              }`}
             >
               Bitácora
             </button>

@@ -79,9 +79,9 @@ export function PostView({
   const lightboxImages = post.images.map((url) => asset(url));
 
   return (
-    <article key={post.slug} className="view-enter pt-[80px] sm:pt-[90px] pb-16 sm:pb-20">
-      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 mb-8">
-        <header className="rounded-[24px] sm:rounded-[28px] bg-[#0E0E10] text-white border border-black/10 px-6 sm:px-9 py-7 sm:py-10">
+    <article key={post.slug} className="pt-[80px] sm:pt-[92px] pb-16 sm:pb-24">
+      <div className="page-wrap mb-8 sm:mb-10">
+        <header className="post-enter-header rounded-[24px] sm:rounded-[30px] bg-[#0E0E10] text-white border border-black/10 px-6 sm:px-10 py-7 sm:py-10 shadow-[0_22px_60px_rgba(14,14,16,0.16)]">
           <div className="flex items-center justify-between gap-3 mb-6">
             <button
               type="button"
@@ -139,9 +139,9 @@ export function PostView({
         </header>
       </div>
 
-      {/* Todas las láminas en proporción original */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="space-y-4 sm:space-y-5">
+      {/* Todas las láminas en proporción original con entrada fluida */}
+      <div className="post-enter-body page-wrap">
+        <div className="max-w-5xl mx-auto space-y-5 sm:space-y-6">
           {post.images.map((url, idx) => (
             <RevealPlate
               key={url}
@@ -156,7 +156,7 @@ export function PostView({
         {/* Navegación Anterior / Siguiente */}
         <nav
           aria-label="Navegación entre obras"
-          className="mt-10 pt-6 border-t border-[var(--border)] flex items-center justify-between gap-4"
+          className="max-w-5xl mx-auto mt-10 pt-6 border-t border-[var(--border)] flex items-center justify-between gap-4"
         >
           {prevPost ? (
             <button

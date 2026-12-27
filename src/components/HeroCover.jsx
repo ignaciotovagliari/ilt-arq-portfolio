@@ -12,7 +12,7 @@ export function HeroCover({ onNavigateInfo }) {
     <section
       id="portada"
       aria-label="Portada ILT / ΛRQ. — Ignacio Luca Tovagliari."
-      className="relative w-full min-h-[100svh] flex flex-col justify-between pt-20 sm:pt-24 pb-7 sm:pb-10 border-b border-black/[0.08] bg-white/35 backdrop-blur-sm"
+      className="relative w-full min-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-6 sm:pb-10 border-b border-black/[0.08] bg-white/35 backdrop-blur-sm"
     >
       {/* Franja superior alineada al rail global */}
       <div className="page-wrap flex items-center justify-between text-[10px] sm:text-[11px] font-medium tracking-[0.22em] uppercase text-[var(--accent)]">
