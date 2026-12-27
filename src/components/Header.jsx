@@ -1,109 +1,186 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { IltLogo } from './IltLogo';
 
-const FILTER_LABELS = [
-  'TODO',
-  'PROYECTOS',
-  'CONCURSOS',
-  'EXPLORACIONES MORFOLÓGICAS',
-  'RENDERS',
-];
-
 export function Header({
-  activeFilter,
-  onSelectFilter,
   activePost,
   activeInfo,
   onNavigateHome,
   onNavigateInfo,
+  onNavigateSection,
   inverted,
   onTogglePolarity,
 }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleJump = (sectionId) => {
+    setMenuOpen(false);
+    onNavigateSection?.(sectionId);
+  };
+
+  const handleInfo = () => {
+    setMenuOpen(false);
+    onNavigateInfo?.();
+  };
+
+  const handleHome = () => {
+    setMenuOpen(false);
+    onNavigateHome?.();
+  };
+
   return (
-    <header className="sticky top-0 z-40 bg-[var(--bg)] border-b border-[var(--rule)]">
-      <div className="w-full px-4 md:px-8 min-h-12 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        {/* Izquierda: monograma SVG compacto */}
-        <a
-          href="#/"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigateHome();
-          }}
-          aria-label="Inicio ILT ΛRQ."
-          className="inline-flex items-center shrink-0"
-        >
-          <IltLogo size={22} color="var(--fg)" />
-        </a>
-
-        {/* Centro: filtros de apartados con inversión a bloque sólido */}
-        <nav
-          aria-label="Apartados"
-          className="order-3 md:order-2 w-full md:w-auto flex flex-wrap items-center justify-start md:justify-center gap-x-2 gap-y-1"
-        >
-          {FILTER_LABELS.map((label) => {
-            const isActive = !activePost && !activeInfo && activeFilter === label;
-            return (
-              <button
-                key={label}
-                type="button"
-                onClick={() => onSelectFilter(label)}
-                className={`font-medium text-[10px] tracking-[0.18em] uppercase px-2 py-0.5 border-0 cursor-pointer transition-colors duration-150 ${
-                  isActive
-                    ? 'bg-[var(--fg)] text-[var(--bg)]'
-                    : 'bg-transparent text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]'
-                }`}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Derecha: INFO, @ILT_ARQ e interruptor dinámico NEGATIVO / POSITIVO */}
-        <div className="order-2 md:order-3 flex items-center gap-3 shrink-0">
-          <a
-            href="#/info"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateInfo();
-            }}
-            className={`font-normal text-[10px] tracking-[0.18em] uppercase px-1.5 py-0.5 transition-colors duration-150 ${
-              activeInfo
-                ? 'bg-[var(--fg)] text-[var(--bg)]'
-                : 'text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]'
-            }`}
-          >
-            INFO
-          </a>
-          <a
-            href="https://www.instagram.com/ilt_arq/"
-            target="_blank"
-            rel="noreferrer"
-            className="font-normal text-[10px] tracking-[0.18em] uppercase text-[var(--fg)] px-1.5 py-0.5 hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors duration-150"
-          >
-            @ILT_ARQ
-          </a>
+    <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
+      <div className="max-w-6xl mx-auto pointer-events-auto">
+        <div className="h-[52px] sm:h-[56px] px-3 sm:px-4 rounded-full backdrop-blur-xl bg-[var(--glass-bg)] border border-[var(--glass-border)] shadow-[0_10px_34px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3">
+          {/* Izquierda: Logo + Brand */}
           <button
             type="button"
-            onClick={onTogglePolarity}
-            aria-pressed={inverted}
-            aria-label={inverted ? 'Cambiar a modo positivo' : 'Cambiar a modo negativo'}
-            className="inline-flex items-center gap-1.5 font-medium text-[10px] tracking-[0.18em] uppercase text-[var(--fg)] px-1.5 py-0.5 bg-transparent border-0 cursor-pointer hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors duration-150"
+            onClick={handleHome}
+            aria-label="Volver al inicio"
+            className="inline-flex items-center gap-2.5 pl-1.5 pr-2 py-1 rounded-full bg-transparent border-0 cursor-pointer hover:opacity-75 transition-opacity"
           >
-            <span
-              aria-hidden="true"
-              className="inline-flex w-[10px] h-[10px] border border-current shrink-0"
+            <IltLogo size={20} color="var(--fg)" />
+            <span className="font-semibold text-[11px] sm:text-[12px] tracking-[0.14em] uppercase text-[var(--fg)] whitespace-nowrap">
+              ILT / ΛRQ.
+            </span>
+          </button>
+
+          {/* Centro: Navegación limpia (Desktop) */}
+          <nav
+            aria-label="Navegación principal"
+            className="hidden md:flex items-center gap-1"
+          >
+            <button
+              type="button"
+              onClick={() => handleJump('proyectos')}
+              className={`px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-[0.1em] uppercase transition-colors cursor-pointer border-0 ${
+                !activePost && !activeInfo
+                  ? 'bg-[var(--fg)] text-[var(--bg)]'
+                  : 'bg-transparent text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-subtle)]'
+              }`}
+            >
+              Obras
+            </button>
+            <button
+              type="button"
+              onClick={() => handleJump('bitacora')}
+              className="px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-[0.1em] uppercase bg-transparent text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer border-0"
+            >
+              Bitácora
+            </button>
+            <button
+              type="button"
+              onClick={() => handleJump('krea3d')}
+              className="px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-[0.1em] uppercase bg-transparent text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer border-0"
+            >
+              Krea 3D
+            </button>
+            <button
+              type="button"
+              onClick={handleInfo}
+              className={`px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-[0.1em] uppercase transition-colors cursor-pointer border-0 ${
+                activeInfo
+                  ? 'bg-[var(--fg)] text-[var(--bg)]'
+                  : 'bg-transparent text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-subtle)]'
+              }`}
+            >
+              Info
+            </button>
+          </nav>
+
+          {/* Derecha: Polaridad + CTA Instagram + Menú móvil */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={onTogglePolarity}
+              aria-pressed={inverted}
+              aria-label={inverted ? 'Cambiar a modo positivo' : 'Cambiar a modo negativo'}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--surface-subtle)] text-[var(--fg)] border border-[var(--border)] text-[10px] font-medium tracking-[0.14em] uppercase hover:border-[var(--border-strong)] transition-colors cursor-pointer"
             >
               <span
-                className={`w-1/2 h-full ${inverted ? 'bg-transparent' : 'bg-current'}`}
+                aria-hidden="true"
+                className="inline-block w-2.5 h-2.5 rounded-full border border-[var(--fg)] overflow-hidden shrink-0"
+                style={{
+                  background: inverted
+                    ? 'linear-gradient(90deg, #FFFFFF 50%, #0A0A0D 50%)'
+                    : 'linear-gradient(90deg, #0A0A0D 50%, #FFFFFF 50%)',
+                }}
               />
-              <span
-                className={`w-1/2 h-full ${inverted ? 'bg-current' : 'bg-transparent'}`}
-              />
-            </span>
-            <span>{inverted ? 'POSITIVO' : 'NEGATIVO'}</span>
-          </button>
+              <span className="hidden sm:inline">{inverted ? 'POSITIVO' : 'NEGATIVO'}</span>
+            </button>
+
+            <a
+              href="https://www.instagram.com/ilt_arq/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-[var(--fg)] text-[var(--bg)] text-[11px] font-semibold tracking-[0.08em] uppercase hover:opacity-85 transition-opacity whitespace-nowrap"
+            >
+              @ILT_ARQ
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={menuOpen}
+              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-[var(--fg)] text-[var(--bg)] border-0 cursor-pointer"
+            >
+              {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
+
+        {/* Drawer móvil esmerilado */}
+        {menuOpen && (
+          <div className="md:hidden mt-2 p-3 rounded-3xl backdrop-blur-xl bg-[var(--glass-bg)] border border-[var(--glass-border)] shadow-[0_20px_50px_rgba(0,0,0,0.16)] flex flex-col gap-1">
+            <button
+              type="button"
+              onClick={() => handleJump('proyectos')}
+              className="w-full text-left px-4 py-3 rounded-2xl text-[12px] font-semibold tracking-[0.12em] uppercase text-[var(--fg)] hover:bg-[var(--surface-subtle)] bg-transparent border-0 cursor-pointer"
+            >
+              Obras
+            </button>
+            <button
+              type="button"
+              onClick={() => handleJump('bitacora')}
+              className="w-full text-left px-4 py-3 rounded-2xl text-[12px] font-semibold tracking-[0.12em] uppercase text-[var(--fg)] hover:bg-[var(--surface-subtle)] bg-transparent border-0 cursor-pointer"
+            >
+              Bitácora
+            </button>
+            <button
+              type="button"
+              onClick={() => handleJump('krea3d')}
+              className="w-full text-left px-4 py-3 rounded-2xl text-[12px] font-semibold tracking-[0.12em] uppercase text-[var(--fg)] hover:bg-[var(--surface-subtle)] bg-transparent border-0 cursor-pointer"
+            >
+              Krea 3D Estudio
+            </button>
+            <button
+              type="button"
+              onClick={handleInfo}
+              className="w-full text-left px-4 py-3 rounded-2xl text-[12px] font-semibold tracking-[0.12em] uppercase text-[var(--fg)] hover:bg-[var(--surface-subtle)] bg-transparent border-0 cursor-pointer"
+            >
+              Info &amp; Perfil
+            </button>
+            <div className="pt-2 mt-1 border-t border-[var(--border)] flex items-center justify-between gap-2 px-2">
+              <button
+                type="button"
+                onClick={onTogglePolarity}
+                className="px-3.5 py-2 rounded-full bg-[var(--surface-subtle)] text-[var(--fg)] text-[10px] font-medium tracking-[0.14em] uppercase border border-[var(--border)] cursor-pointer"
+              >
+                {inverted ? 'MODO POSITIVO' : 'MODO NEGATIVO'}
+              </button>
+              <a
+                href="https://www.instagram.com/ilt_arq/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[var(--fg)] text-[var(--bg)] text-[11px] font-semibold tracking-[0.1em] uppercase"
+              >
+                @ILT_ARQ <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </header>
   );

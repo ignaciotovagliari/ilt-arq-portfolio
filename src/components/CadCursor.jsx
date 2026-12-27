@@ -4,65 +4,62 @@ const CLICKABLE_SELECTOR =
   'a, button, [role="button"], input, textarea, select, [data-clickable]';
 
 /**
- * Cursor técnico compacto (mira B&N no invasiva):
- * - Cruz ortogonal de 18px × 18px con 4 segmentos de 1px y hueco central de 4px.
- * - Color #FFFFFF + mix-blend-mode: difference (negro sobre blanco, blanco sobre negro/fotos).
- * - Al pasar sobre elementos clicables aparece un pickbox hueco de 14px × 14px (150ms).
- * - Activo únicamente en desktop (pointer: fine).
+ * Puntero de estudio (Lusion / Melius):
+ * - Activo solo en desktop (pointer: fine), sin ocultar el cursor nativo de forma invasiva
+ * - Anillo flotante suave con inercia que se expande al pasar sobre elementos interactivos
+ * - mix-blend-mode: difference para legibilidad automática sobre claro y oscuro
  */
 export function CadCursor() {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [hovering, setHovering] = useState(false);
-
-  const cursorRef = useRef(null);
-  const hoveringRef = useRef(false);
+  const [isHovering, setIsHovering] = useState(false);
+  const ringRef = useRef(null);
 
   useEffect(() => {
     const mq = window.matchMedia('(pointer: fine)');
-    const updateMatch = () => setEnabled(mq.matches);
-    updateMatch();
-    mq.addEventListener?.('change', updateMatch);
-    return () => mq.removeEventListener?.('change', updateMatch);
+    const sync = () => setEnabled(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
   }, []);
 
   useEffect(() => {
     if (!enabled) return;
 
-    const handleMouseMove = (e) => {
-      const x = e.clientX;
-      const y = e.clientY;
+    let targetX = -100;
+    let targetY = -100;
+    let currentX = -100;
+    let currentY = -100;
+    let rafId = 0;
 
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate3d(${x - 9}px, ${y - 9}px, 0)`;
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.22;
+      currentY += (targetY - currentY) * 0.22;
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
       }
+      rafId = requestAnimationFrame(tick);
+    };
 
+    const handleMove = (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      setVisible(true);
       const target = e.target;
-      const isClickable = Boolean(target?.closest?.(CLICKABLE_SELECTOR));
-      if (isClickable !== hoveringRef.current) {
-        hoveringRef.current = isClickable;
-        setHovering(isClickable);
-      }
-
-      setVisible(true);
+      const clickable = target instanceof Element && Boolean(target.closest(CLICKABLE_SELECTOR));
+      setIsHovering(clickable);
     };
 
-    const handleMouseLeave = () => {
-      setVisible(false);
-    };
+    const handleLeave = () => setVisible(false);
 
-    const handleMouseEnter = () => {
-      setVisible(true);
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    document.documentElement.addEventListener('mouseleave', handleMouseLeave);
-    document.documentElement.addEventListener('mouseenter', handleMouseEnter);
+    rafId = requestAnimationFrame(tick);
+    window.addEventListener('mousemove', handleMove, { passive: true });
+    document.addEventListener('mouseleave', handleLeave);
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
-      document.documentElement.removeEventListener('mouseenter', handleMouseEnter);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('mousemove', handleMove);
+      document.removeEventListener('mouseleave', handleLeave);
     };
   }, [enabled]);
 
@@ -70,41 +67,23 @@ export function CadCursor() {
 
   return (
     <div
-      ref={cursorRef}
+      ref={ringRef}
       aria-hidden="true"
-      className="fixed top-0 left-0 z-[100] pointer-events-none will-change-transform"
+      className="fixed top-0 left-0 z-[120] pointer-events-none"
       style={{
-        width: '18px',
-        height: '18px',
+        opacity: visible ? 1 : 0,
         mixBlendMode: 'difference',
-        visibility: visible ? 'visible' : 'hidden',
-        transform: 'translate3d(-100px, -100px, 0)',
+        willChange: 'transform',
+        transition: 'opacity 180ms ease',
       }}
     >
-      {/* 4 segmentos ortogonales de 1px (7px cada uno + hueco central de 4px = 18px) */}
-      <span
-        className="absolute top-0 left-1/2 -translate-x-1/2 bg-white"
-        style={{ width: '1px', height: '7px' }}
-      />
-      <span
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 bg-white"
-        style={{ width: '1px', height: '7px' }}
-      />
-      <span
-        className="absolute left-0 top-1/2 -translate-y-1/2 bg-white"
-        style={{ height: '1px', width: '7px' }}
-      />
-      <span
-        className="absolute right-0 top-1/2 -translate-y-1/2 bg-white"
-        style={{ height: '1px', width: '7px' }}
-      />
-
-      {/* Pickbox hueco 14px × 14px en hover sobre proyectos/links (transición seca 150ms) */}
-      <span
-        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-white transition-opacity duration-150 ${
-          hovering ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{ width: '14px', height: '14px' }}
+      <div
+        className="rounded-full border border-white -translate-x-1/2 -translate-y-1/2 transition-all duration-200 ease-out"
+        style={{
+          width: isHovering ? 42 : 22,
+          height: isHovering ? 42 : 22,
+          backgroundColor: isHovering ? 'rgba(255,255,255,0.12)' : 'transparent',
+        }}
       />
     </div>
   );

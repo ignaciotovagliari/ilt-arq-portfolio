@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Lenis from 'lenis';
 import postsData from './data/posts.json';
 import { HeroCover } from './components/HeroCover';
 import { Header } from './components/Header';
@@ -126,13 +127,51 @@ export default function App() {
   const [highlights, setHighlights] = useState([]);
   const [inverted, setInverted] = useState(false);
   const [curtainKey, setCurtainKey] = useState(0);
-  const [curtainColor, setCurtainColor] = useState('#0E0E10');
+  const [curtainColor, setCurtainColor] = useState('#07070A');
 
   const timersRef = useRef([]);
+  const lenisRef = useRef(null);
   const returnContextRef = useRef({
     section: initialRoute.section,
     scrollY: 0,
   });
+
+  // Lenis smooth inertia scroll (Krea 3D / Melius / Arrakis / Zentry)
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
+
+    let rafId = 0;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  // Pausar Lenis cuando hay modal abierto (Lightbox o StoryViewer)
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (lightboxIndex !== null || activeStorySlug) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [lightboxIndex, activeStorySlug]);
 
   // Carga dinámica de destacadas desde Google Drive (cacheada en sessionStorage)
   useEffect(() => {
@@ -197,7 +236,6 @@ export default function App() {
         return;
       }
 
-      // Volviendo a la grilla: restaurar el apartado exacto y la posición de scroll previa
       const targetSection =
         state.section ||
         state.returnSection ||
@@ -237,7 +275,7 @@ export default function App() {
     timersRef.current = [];
 
     const nextInverted = !inverted;
-    setCurtainColor(nextInverted ? '#0E0E10' : '#FFFFFF');
+    setCurtainColor(nextInverted ? '#07070A' : '#F4F4F6');
     setCurtainKey((k) => k + 1);
 
     const t1 = setTimeout(() => {
@@ -246,7 +284,7 @@ export default function App() {
 
     const t2 = setTimeout(() => {
       setCurtainKey(0);
-    }, 420);
+    }, 440);
 
     timersRef.current.push(t1, t2);
   };
@@ -273,16 +311,35 @@ export default function App() {
           sectionToHash(section)
         );
       }
-
-      setTimeout(() => {
-        const el = document.getElementById('proyectos');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 30);
     },
     [activeSlug, showInfo]
   );
 
-  // Abrir proyecto desde la grilla o desde INFO (pushState) o pasar a anterior/siguiente (replaceState)
+  // Saltar a una sección del home desde el header (incluso desde PostView o InfoView)
+  const handleNavigateSection = useCallback(
+    (sectionId) => {
+      const wasSubView = Boolean(activeSlug) || showInfo || Boolean(activeStorySlug);
+      if (wasSubView) {
+        setShowInfo(false);
+        setActiveStorySlug(null);
+        setActiveSlug(null);
+        setLightboxIndex(null);
+        window.history.pushState(
+          { view: 'grid', section: activeFilter, scrollY: 0, fromApp: true },
+          '',
+          sectionToHash(activeFilter)
+        );
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, wasSubView ? 60 : 10);
+    },
+    [activeSlug, showInfo, activeStorySlug, activeFilter]
+  );
+
+  // Abrir proyecto desde la grilla, portada o INFO (pushState) o pasar a anterior/siguiente (replaceState)
   const handleSelectPost = useCallback(
     (post) => {
       if (!activeSlug) {
@@ -332,7 +389,6 @@ export default function App() {
     [activeSlug, showInfo, activeFilter]
   );
 
-  // Botón visual ← VOLVER (Proyecto o INFO): llama a history.back() o vuelve a #/ si entró por link externo
   const handleBack = useCallback(() => {
     if (window.history.state?.fromApp) {
       window.history.back();
@@ -350,7 +406,6 @@ export default function App() {
     });
   }, []);
 
-  // Lightbox con pushState para que Atrás cierre primero el Lightbox
   const handleOpenLightbox = useCallback(
     (idx) => {
       if (!activeSlug) return;
@@ -407,7 +462,6 @@ export default function App() {
     }
   }, [activeSlug]);
 
-  // Historias Destacadas (BITÁCORA): pushState al abrir, replaceState al avanzar destacada, back al cerrar
   const handleOpenStory = useCallback(
     (item) => {
       const savedScroll = window.scrollY;
@@ -475,7 +529,6 @@ export default function App() {
     setActiveStorySlug(null);
   }, [activeFilter]);
 
-  // Abrir la vista completa INFO con pushState guardando el apartado y scroll anterior
   const handleNavigateInfo = useCallback(() => {
     if (showInfo) return;
 
@@ -502,7 +555,6 @@ export default function App() {
     setLightboxIndex(null);
   }, [showInfo, activeSlug, activeFilter]);
 
-  // Clic en el monograma del header: volver arriba a la portada
   const handleNavigateHome = useCallback(() => {
     if (activeSlug || showInfo || activeStorySlug || window.location.hash === '#/info') {
       window.history.pushState(
@@ -543,7 +595,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--fg)]">
       <CadCursor />
 
-      {/* Cortina de barrido rápido (clip-path 400ms) al cambiar polaridad */}
+      {/* Cortina de barrido rápido (clip-path 420ms) al cambiar polaridad */}
       {curtainKey > 0 && (
         <div
           key={curtainKey}
@@ -553,18 +605,23 @@ export default function App() {
         />
       )}
 
-      {!isSubView && <HeroCover />}
-
       <Header
-        activeFilter={activeFilter}
-        onSelectFilter={handleSelectFilter}
         activePost={Boolean(activePost)}
         activeInfo={showInfo}
         onNavigateHome={handleNavigateHome}
         onNavigateInfo={handleNavigateInfo}
+        onNavigateSection={handleNavigateSection}
         inverted={inverted}
         onTogglePolarity={handleTogglePolarity}
       />
+
+      {!isSubView && (
+        <HeroCover
+          posts={postsData}
+          onSelectPost={handleSelectPost}
+          onNavigateInfo={handleNavigateInfo}
+        />
+      )}
 
       <main className="flex-1">
         {activePost ? (
@@ -590,6 +647,7 @@ export default function App() {
             <GallerySection
               posts={postsData}
               activeFilter={activeFilter}
+              onSelectFilter={handleSelectFilter}
               onSelectPost={handleSelectPost}
             />
             <BitacoraSection highlights={highlights} onOpenStory={handleOpenStory} />
