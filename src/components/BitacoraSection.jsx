@@ -155,12 +155,13 @@ export function BitacoraSection({ highlights, onOpenStory }) {
                   }`}
                 />
 
-                <div className="absolute inset-x-2.5 bottom-2.5 px-3 py-2.5 rounded-2xl glass-dark flex items-center justify-between gap-2">
-                  <span className="font-medium text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-white truncate">
+                {/* Barra inferior de alto contraste (legible incluso sobre fotos blancas) */}
+                <div className="absolute inset-x-2.5 bottom-2.5 px-3 py-2 rounded-2xl bg-[#0E0E10]/88 backdrop-blur-md border border-white/15 shadow-[0_8px_22px_rgba(0,0,0,0.45)] flex items-center justify-between gap-2">
+                  <span className="font-semibold text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-white truncate">
                     {item.title}
                   </span>
                   {isCenter && (
-                    <span className="text-[9px] font-medium tracking-[0.14em] uppercase text-white/75 shrink-0">
+                    <span className="px-2 py-0.5 rounded-full bg-white text-[#0E0E10] text-[9px] font-semibold tracking-[0.12em] uppercase shrink-0">
                       Ver ↗
                     </span>
                   )}

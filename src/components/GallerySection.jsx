@@ -11,37 +11,37 @@ const FILTERS = [
 ];
 
 /**
- * Orden curado según proporción real medida de cada portada:
- * - Fila 1 (7+5): Jardín 1/2 (4:3 apaisada) + Centro Cultural Libertador (4:5 vertical)
- * - Fila 2 (5+7): Curvas Cónicas (4:5 vertical) + Jardín 2/2 (4:3 apaisada)
- * - Fila 3 (6+6): Vivienda Social (4:3) + Navarro 3430 (4:3)
- * - Fila 4 (6+6): NEXO 1/2 (4:3) + NEXO 2/2 (4:3)
- * - Fila 5 (7+5): FADER (3:2 ancha) + Calderón (4:3)
+ * Ritmo variado 1 → 3 → 2 → 3 → 1 respetando las proporciones reales de cada obra:
+ * - Fila 1 (12): Jardín 1/2 (panorámica protagonista)
+ * - Fila 2 (4+4+4): Centro Cultural Libertador (4:5) · Curvas Cónicas (4:5) · Calderón (4:5)
+ * - Fila 3 (7+5): Jardín 2/2 (4:3) · Vivienda Social (4:3)
+ * - Fila 4 (4+4+4): Navarro 3430 · NEXO 1/2 · NEXO 2/2
+ * - Fila 5 (12): Proyecto FADER (3:2 ancha de cierre)
  */
 const CURATED_ORDER = [
   'jardin-de-infantes-1',
   'centro-cultural-libertador',
   'curvas-conicas',
+  'edificio-calderon',
   'jardin-barracas-2',
   'vivienda-interes-social',
   'navarro-3430',
   'proyecto-nexo-1',
   'proyecto-nexo-2',
   'proyecto-fader',
-  'edificio-calderon',
 ];
 
 const LAYOUT_BY_SLUG = {
-  'jardin-de-infantes-1': { col: 'lg:col-span-7', aspect: 'aspect-[4/3]', theme: 'light' },
-  'centro-cultural-libertador': { col: 'lg:col-span-5', aspect: 'aspect-[4/5]', theme: 'dark' },
-  'curvas-conicas': { col: 'lg:col-span-5', aspect: 'aspect-[4/5]', theme: 'dark' },
-  'jardin-barracas-2': { col: 'lg:col-span-7', aspect: 'aspect-[4/3]', theme: 'light' },
-  'vivienda-interes-social': { col: 'lg:col-span-6', aspect: 'aspect-[4/3]', theme: 'light' },
-  'navarro-3430': { col: 'lg:col-span-6', aspect: 'aspect-[4/3]', theme: 'dark' },
-  'proyecto-nexo-1': { col: 'lg:col-span-6', aspect: 'aspect-[4/3]', theme: 'dark' },
-  'proyecto-nexo-2': { col: 'lg:col-span-6', aspect: 'aspect-[4/3]', theme: 'light' },
-  'proyecto-fader': { col: 'lg:col-span-7', aspect: 'aspect-[3/2]', theme: 'light' },
-  'edificio-calderon': { col: 'lg:col-span-5', aspect: 'aspect-[4/3.6]', theme: 'dark' },
+  'jardin-de-infantes-1': { col: 'lg:col-span-12', aspect: 'aspect-[4/3] lg:aspect-[16/8.5]' },
+  'centro-cultural-libertador': { col: 'sm:col-span-6 lg:col-span-4', aspect: 'aspect-[4/5]' },
+  'curvas-conicas': { col: 'sm:col-span-6 lg:col-span-4', aspect: 'aspect-[4/5]' },
+  'edificio-calderon': { col: 'sm:col-span-6 lg:col-span-4', aspect: 'aspect-[4/5]' },
+  'jardin-barracas-2': { col: 'lg:col-span-7', aspect: 'aspect-[4/3]' },
+  'vivienda-interes-social': { col: 'lg:col-span-5', aspect: 'aspect-[4/3]' },
+  'navarro-3430': { col: 'sm:col-span-6 lg:col-span-4', aspect: 'aspect-[4/3]' },
+  'proyecto-nexo-1': { col: 'sm:col-span-6 lg:col-span-4', aspect: 'aspect-[4/3]' },
+  'proyecto-nexo-2': { col: 'sm:col-span-6 lg:col-span-4', aspect: 'aspect-[4/3]' },
+  'proyecto-fader': { col: 'lg:col-span-12', aspect: 'aspect-[3/2] lg:aspect-[16/8]' },
 };
 
 function getPostSections(post) {
@@ -55,36 +55,42 @@ function formatShortSection(section) {
   return section === 'EXPLORACIONES MORFOLÓGICAS' ? 'Exploraciones' : section;
 }
 
-function getSlotForPost(post, idx, isAll) {
-  const base = LAYOUT_BY_SLUG[post.slug];
-  if (isAll && base) {
-    return base;
+function getSlotForPost(post, idx, count, isAll) {
+  if (isAll && LAYOUT_BY_SLUG[post.slug]) {
+    return LAYOUT_BY_SLUG[post.slug];
   }
-  // En filtros específicos: respetar proporción real (vertical vs apaisada) e intercalar claro/oscuro
-  const isVertical =
-    post.slug === 'centro-cultural-libertador' || post.slug === 'curvas-conicas';
-  return {
-    col: isVertical ? 'lg:col-span-5' : 'lg:col-span-6',
-    aspect: isVertical ? 'aspect-[4/5]' : 'aspect-[4/3]',
-    theme: idx % 2 === 0 ? 'light' : 'dark',
-  };
+  if (count === 1) {
+    return { col: 'lg:col-span-12', aspect: 'aspect-[4/3] lg:aspect-[16/9]' };
+  }
+  if (count === 3) {
+    return { col: 'sm:col-span-6 lg:col-span-4', aspect: 'aspect-[4/3]' };
+  }
+  return idx % 2 === 0
+    ? { col: 'lg:col-span-7', aspect: 'aspect-[4/3]' }
+    : { col: 'lg:col-span-5', aspect: 'aspect-[4/3]' };
 }
 
 /**
- * Tarjeta experimental ordenada con marco intercalado blanco/negro:
- * - Previsualización liviana por crossfade CSS puro a la 2.ª lámina al pasar el mouse
- *   (cero re-renders en mousemove, cero descargas masivas, cero trabas al hacer clic).
+ * Tarjeta blanca en vidrio esmerilado con previsualización en GRILLA DE IMÁGENES
+ * (contact sheet) dentro del mismo recuadro al pasar el cursor en desktop.
  */
 function ExperimentalCard({ post, index, slot, onSelectPost }) {
   const [hoverArmed, setHoverArmed] = useState(false);
 
   const primarySrc = asset(post.coverImage || post.images[0]);
-  const secondaryRaw = post.images.find((img) => img !== (post.coverImage || post.images[0]));
-  const secondarySrc = secondaryRaw ? asset(secondaryRaw) : null;
+  const contactImages = useMemo(
+    () => post.images.slice(0, 6).map((url) => asset(url)),
+    [post.images]
+  );
 
   const primarySection = formatShortSection(getPostSections(post)[0] || '');
   const orderNumber = String(index + 1).padStart(2, '0');
-  const isDark = slot.theme === 'dark';
+  const gridColsClass =
+    contactImages.length <= 2
+      ? 'grid-cols-2 grid-rows-1'
+      : contactImages.length <= 4
+        ? 'grid-cols-2 grid-rows-2'
+        : 'grid-cols-3 grid-rows-2';
 
   return (
     <div className={`col-span-12 ${slot.col}`}>
@@ -92,13 +98,13 @@ function ExperimentalCard({ post, index, slot, onSelectPost }) {
         type="button"
         onClick={() => onSelectPost(post)}
         onMouseEnter={() => {
-          if (secondarySrc && !hoverArmed) setHoverArmed(true);
+          if (contactImages.length > 1 && !hoverArmed) setHoverArmed(true);
         }}
         className="group w-full h-full text-left bg-transparent border-0 p-0 cursor-pointer flex flex-col"
       >
-        {/* Cabecera numérica ordenada */}
+        {/* Cabecera numérica */}
         <div className="flex items-baseline justify-between gap-4 mb-2 px-1">
-          <span className="font-light text-[clamp(1.4rem,2.2vw,2rem)] leading-none tracking-[-0.04em] text-black/25 group-hover:text-[#0E0E10] transition-colors duration-200 tabular-nums">
+          <span className="font-light text-[clamp(1.35rem,2.1vw,1.9rem)] leading-none tracking-[-0.04em] text-black/25 group-hover:text-[#0E0E10] transition-colors duration-200 tabular-nums">
             {orderNumber}
           </span>
           <span className="text-[10px] font-medium tracking-[0.16em] uppercase text-[var(--accent)]">
@@ -106,59 +112,53 @@ function ExperimentalCard({ post, index, slot, onSelectPost }) {
           </span>
         </div>
 
-        {/* Marco intercalado: Blanco vidrio (light) o Negro obsidiana (dark) */}
-        <div
-          className={`flex-1 flex flex-col rounded-[22px] p-2.5 transition-all duration-300 ease-out group-hover:-translate-y-1 ${
-            isDark
-              ? 'bg-[#0E0E10] text-white border border-black/20 shadow-[0_18px_44px_rgba(14,14,16,0.16)] group-hover:shadow-[0_24px_56px_rgba(14,14,16,0.26)]'
-              : 'glass-panel text-[#0E0E10] group-hover:shadow-[0_22px_50px_rgba(14,14,16,0.11)]'
-          }`}
-        >
+        {/* Marco blanco en vidrio esmerilado */}
+        <div className="flex-1 flex flex-col rounded-[22px] glass-panel text-[#0E0E10] p-2.5 transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_22px_50px_rgba(14,14,16,0.11)]">
           <div
-            className={`relative w-full overflow-hidden rounded-[15px] ${slot.aspect} ${
-              isDark ? 'bg-[#18181D]' : 'bg-[var(--surface-subtle)]'
-            }`}
+            className={`relative w-full overflow-hidden rounded-[15px] bg-[var(--surface-subtle)] ${slot.aspect}`}
           >
-            {/* Imagen principal */}
+            {/* Portada principal */}
             <img
               src={primarySrc}
               alt={post.title}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover object-center block transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              className="w-full h-full object-cover object-center block transition-all duration-500 ease-out group-hover:scale-[1.03]"
             />
 
-            {/* Segunda lámina en crossfade CSS puro (se carga solo al hacer hover, sin trabar el click) */}
-            {secondarySrc && hoverArmed && (
-              <img
-                src={secondarySrc}
-                alt=""
+            {/* Previsualización en grilla de imágenes dentro del recuadro (hover desktop) */}
+            {contactImages.length > 1 && hoverArmed && (
+              <div
                 aria-hidden="true"
-                decoding="async"
-                className="hidden lg:block absolute inset-0 w-full h-full object-cover object-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out pointer-events-none"
-              />
+                className={`hidden lg:grid ${gridColsClass} gap-1.5 p-1.5 absolute inset-0 bg-white/92 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out pointer-events-none`}
+              >
+                {contactImages.map((src, i) => (
+                  <div
+                    key={src}
+                    className="w-full h-full overflow-hidden rounded-[8px] bg-[var(--surface-subtle)]"
+                  >
+                    <img
+                      src={src}
+                      alt=""
+                      decoding="async"
+                      className="w-full h-full object-cover object-center block"
+                      style={{
+                        transitionDelay: `${i * 25}ms`,
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
             )}
           </div>
 
           {/* Pie de obra */}
           <div className="pt-3.5 pb-1 px-2 flex items-center justify-between gap-4">
-            <h3
-              className={`m-0 font-semibold text-[14.5px] sm:text-[16px] tracking-[-0.015em] leading-snug transition-transform duration-300 group-hover:translate-x-1 ${
-                isDark ? 'text-white' : 'text-[#0E0E10]'
-              }`}
-            >
+            <h3 className="m-0 font-semibold text-[14.5px] sm:text-[16px] tracking-[-0.015em] text-[#0E0E10] leading-snug transition-transform duration-300 group-hover:translate-x-1">
               {post.title}
             </h3>
 
-            <span
-              className={`inline-flex items-center gap-1 text-[10px] font-medium tracking-[0.14em] uppercase shrink-0 transition-colors ${
-                isDark
-                  ? 'text-white/55 group-hover:text-white'
-                  : 'text-[var(--accent)] group-hover:text-[#0E0E10]'
-              }`}
-            >
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
+            <ArrowUpRight className="w-4 h-4 text-[var(--accent)] group-hover:text-[#0E0E10] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
         </div>
       </button>
@@ -287,7 +287,7 @@ export function GallerySection({ posts, activeFilter, onSelectFilter, onSelectPo
         </div>
       </div>
 
-      {/* Muestra Experimental Ordenada o Índice sin preview */}
+      {/* Muestra Experimental Variada (1 → 3 → 2 → 3 → 1) o Índice limpio */}
       {viewMode === 'indice' ? (
         <ExperimentalIndex posts={orderedPosts} onSelectPost={onSelectPost} />
       ) : (
@@ -300,7 +300,7 @@ export function GallerySection({ posts, activeFilter, onSelectFilter, onSelectPo
               key={post.slug}
               post={post}
               index={idx}
-              slot={getSlotForPost(post, idx, activeFilter === 'TODO')}
+              slot={getSlotForPost(post, idx, orderedPosts.length, activeFilter === 'TODO')}
               onSelectPost={onSelectPost}
             />
           ))}

@@ -1,10 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Gran Axonometría Explotada 3D en Canvas (inspirada en Lusion / Spline / Active Theory):
- * - Viaja por toda la pantalla en una curva suave al ritmo del scroll (nunca queda fija en un rincón).
- * - Se desarma en capas arquitectónicas (losas translúcidas, columnas y núcleo espacial) mientras bajás.
- * - Respeta estrictamente los 3 tonos: blanco, negro (#0E0E10) y gris piedra (#73737B).
+ * Escultura Arquitectónica 3D Monumental en Canvas que acompaña toda la página al scrollear:
+ * - Gran escala (ocupa buena parte del viewport detrás del vidrio esmerilado).
+ * - Viaja de lado a lado en curva suave al bajar, rota en 3 ejes y se desarma en capas explosivas.
+ * - Alto contraste limpio dentro de los 3 tonos (blanco, negro #0E0E10 y gris piedra #73737B).
  */
 export function ScrollCompanion({ isSubView = false }) {
   const canvasRef = useRef(null);
@@ -60,20 +60,20 @@ export function ScrollCompanion({ isSubView = false }) {
     window.addEventListener('scroll', updateScroll, { passive: true });
     window.addEventListener('mousemove', onMouseMove, { passive: true });
 
-    // Definir 5 losas arquitectónicas de distintas proporciones (edificio explotado)
+    // 5 grandes planos arquitectónicos en voladizo (contraste marcado en blanco, negro y gris piedra)
     const slabs = [
-      { w: 1.55, d: 1.25, baseY: -0.95, fill: 'rgba(14,14,16,0.065)', stroke: 'rgba(14,14,16,0.22)' },
-      { w: 1.35, d: 1.35, baseY: -0.45, fill: 'rgba(255,255,255,0.42)', stroke: 'rgba(14,14,16,0.18)' },
-      { w: 1.65, d: 1.05, baseY: 0.0, fill: 'rgba(115,115,123,0.08)', stroke: 'rgba(14,14,16,0.24)' },
-      { w: 1.2, d: 1.45, baseY: 0.48, fill: 'rgba(255,255,255,0.36)', stroke: 'rgba(14,14,16,0.16)' },
-      { w: 1.45, d: 1.2, baseY: 0.96, fill: 'rgba(14,14,16,0.055)', stroke: 'rgba(14,14,16,0.2)' },
+      { w: 1.85, d: 1.35, baseY: -1.05, fill: 'rgba(14,14,16,0.16)', side: 'rgba(14,14,16,0.22)', stroke: 'rgba(14,14,16,0.48)' },
+      { w: 1.5, d: 1.55, baseY: -0.52, fill: 'rgba(255,255,255,0.65)', side: 'rgba(115,115,123,0.18)', stroke: 'rgba(14,14,16,0.38)' },
+      { w: 2.05, d: 1.15, baseY: 0.0, fill: 'rgba(14,14,16,0.22)', side: 'rgba(14,14,16,0.32)', stroke: 'rgba(14,14,16,0.58)' },
+      { w: 1.4, d: 1.65, baseY: 0.52, fill: 'rgba(115,115,123,0.18)', side: 'rgba(14,14,16,0.16)', stroke: 'rgba(14,14,16,0.4)' },
+      { w: 1.7, d: 1.3, baseY: 1.05, fill: 'rgba(14,14,16,0.14)', side: 'rgba(14,14,16,0.2)', stroke: 'rgba(14,14,16,0.44)' },
     ];
 
     const colCorners = [
-      [-0.58, -0.52],
-      [0.58, -0.52],
-      [0.58, 0.52],
-      [-0.58, 0.52],
+      [-0.68, -0.58],
+      [0.68, -0.58],
+      [0.68, 0.58],
+      [-0.68, 0.58],
     ];
 
     const project = (x, y, z, rY, rX, scale, cx, cy) => {
@@ -87,8 +87,8 @@ export function ScrollCompanion({ isSubView = false }) {
       const y2 = y * cosX - z1 * sinX;
       const z2 = y * sinX + z1 * cosX;
 
-      const fov = 5.4;
-      const depth = fov / (fov + z2 + 3.2);
+      const fov = 5.2;
+      const depth = fov / (fov + z2 + 3.1);
       return {
         x: cx + x1 * scale * depth,
         y: cy + y2 * scale * depth,
@@ -97,7 +97,7 @@ export function ScrollCompanion({ isSubView = false }) {
       };
     };
 
-    const drawQuad = (pts, fill, stroke, lineWidth = 1.1) => {
+    const drawQuad = (pts, fill, stroke, lineWidth = 1.4) => {
       ctx.beginPath();
       ctx.moveTo(pts[0].x, pts[0].y);
       for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
@@ -119,42 +119,39 @@ export function ScrollCompanion({ isSubView = false }) {
       smoothScroll += (targetScroll - smoothScroll) * 0.065;
       smoothMx += (targetMx - smoothMx) * 0.05;
       smoothMy += (targetMy - smoothMy) * 0.05;
-      if (!prefersReduced) time += 0.004;
+      if (!prefersReduced) time += 0.0045;
 
       ctx.clearRect(0, 0, width, height);
 
-      // En subvistas (Obra abierta / Info), mantener presencia ultra sutil
-      const masterAlpha = isSubView ? 0.32 : 1;
+      const masterAlpha = isSubView ? 0.28 : 1;
       ctx.save();
       ctx.globalAlpha = masterAlpha;
 
-      // Trayectoria amplia por toda la pantalla al scrollear (derecha -> izquierda -> centro-derecha)
       const s = smoothScroll;
+      // Gran recorrido en S de punta a punta de la pantalla al scrollear
       const cx =
-        width * (0.76 - Math.sin(s * Math.PI * 1.45) * 0.52) + smoothMx * 24;
+        width * (0.78 - Math.sin(s * Math.PI * 1.6) * 0.56) + smoothMx * 28;
       const cy =
-        height * (0.52 + Math.cos(s * Math.PI * 2) * 0.14) + smoothMy * 18;
+        height * (0.5 + Math.cos(s * Math.PI * 2.1) * 0.16) + smoothMy * 20;
 
-      // Gran escala arquitectónica que respira con el scroll
-      const baseScale = Math.min(width, height) * (width < 640 ? 0.34 : 0.44);
-      const scale = baseScale * (0.94 + Math.sin(s * Math.PI) * 0.22);
+      // Escala monumental claramente visible detrás del vidrio
+      const baseScale = Math.min(width, height) * (width < 640 ? 0.48 : 0.66);
+      const scale = baseScale * (0.92 + Math.sin(s * Math.PI) * 0.24);
 
-      // Rotación 3D amplia dirigida por el scroll + deriva suave
-      const rY = 0.65 + s * Math.PI * 1.65 + time + smoothMx * 0.28;
-      const rX = 0.46 + Math.sin(s * Math.PI * 1.5) * 0.26 + smoothMy * 0.18;
+      const rY = 0.65 + s * Math.PI * 1.85 + time + smoothMx * 0.3;
+      const rX = 0.44 + Math.sin(s * Math.PI * 1.6) * 0.28 + smoothMy * 0.2;
 
-      // Factor de explosión axonométrica: las capas se separan al scrollear
       const explode = 1 + Math.sin(s * Math.PI) * 0.95;
-      const thickness = 0.075;
+      const thickness = 0.095;
 
-      // 1. Ejes estructurales verticales largos (columnas de proyección)
+      // 1. Ejes estructurales verticales
       ctx.save();
-      ctx.setLineDash([4, 6]);
-      ctx.strokeStyle = 'rgba(115, 115, 123, 0.22)';
-      ctx.lineWidth = 1;
+      ctx.setLineDash([6, 6]);
+      ctx.strokeStyle = 'rgba(14, 14, 16, 0.28)';
+      ctx.lineWidth = 1.25;
       for (const [colX, colZ] of colCorners) {
-        const top = project(colX, -1.35 * explode, colZ, rY, rX, scale, cx, cy);
-        const bot = project(colX, 1.35 * explode, colZ, rY, rX, scale, cx, cy);
+        const top = project(colX, -1.55 * explode, colZ, rY, rX, scale, cx, cy);
+        const bot = project(colX, 1.55 * explode, colZ, rY, rX, scale, cx, cy);
         ctx.beginPath();
         ctx.moveTo(top.x, top.y);
         ctx.lineTo(bot.x, bot.y);
@@ -162,10 +159,10 @@ export function ScrollCompanion({ isSubView = false }) {
       }
       ctx.restore();
 
-      // 2. Ordenar losas por profundidad para renderizado 3D correcto
+      // 2. Losas 3D ordenadas por profundidad
       const preparedSlabs = slabs.map((slab, idx) => {
         const yCenter = slab.baseY * explode;
-        const twist = idx * 0.12 * Math.sin(s * Math.PI);
+        const twist = idx * 0.14 * Math.sin(s * Math.PI);
         const cosT = Math.cos(twist);
         const sinT = Math.sin(twist);
 
@@ -184,8 +181,7 @@ export function ScrollCompanion({ isSubView = false }) {
         const botPts = corners.map(([x, z]) =>
           project(x, yCenter + thickness, z, rY, rX, scale, cx, cy)
         );
-        const avgZ =
-          topPts.reduce((acc, p) => acc + p.z, 0) / topPts.length;
+        const avgZ = topPts.reduce((acc, p) => acc + p.z, 0) / topPts.length;
 
         return { slab, topPts, botPts, avgZ, idx };
       });
@@ -193,43 +189,40 @@ export function ScrollCompanion({ isSubView = false }) {
       preparedSlabs.sort((a, b) => b.avgZ - a.avgZ);
 
       for (const { slab, topPts, botPts, idx } of preparedSlabs) {
-        // Caras laterales de cada losa
         for (let i = 0; i < 4; i++) {
           const next = (i + 1) % 4;
           drawQuad(
             [topPts[i], topPts[next], botPts[next], botPts[i]],
-            'rgba(14, 14, 16, 0.04)',
-            'rgba(14, 14, 16, 0.13)',
-            0.9
+            slab.side,
+            'rgba(14, 14, 16, 0.25)',
+            1.1
           );
         }
 
-        // Cara superior principal
-        drawQuad(topPts, slab.fill, slab.stroke, 1.15);
+        drawQuad(topPts, slab.fill, slab.stroke, 1.5);
 
-        // Retícula interna en la losa central para lectura arquitectónica
         if (idx === 2) {
           ctx.beginPath();
           ctx.moveTo((topPts[0].x + topPts[1].x) * 0.5, (topPts[0].y + topPts[1].y) * 0.5);
           ctx.lineTo((topPts[3].x + topPts[2].x) * 0.5, (topPts[3].y + topPts[2].y) * 0.5);
           ctx.moveTo((topPts[0].x + topPts[3].x) * 0.5, (topPts[0].y + topPts[3].y) * 0.5);
           ctx.lineTo((topPts[1].x + topPts[2].x) * 0.5, (topPts[1].y + topPts[2].y) * 0.5);
-          ctx.strokeStyle = 'rgba(14, 14, 16, 0.16)';
-          ctx.lineWidth = 0.85;
+          ctx.strokeStyle = 'rgba(14, 14, 16, 0.35)';
+          ctx.lineWidth = 1.1;
           ctx.stroke();
         }
       }
 
-      // 3. Marco perimetral axonométrico flotante (da sensación monumental)
-      const frameR = 1.95;
-      const frameY = Math.sin(s * Math.PI * 2) * 0.35;
+      // 3. Gran anillo/marco arquitectónico orbital alrededor de la estructura
+      const frameR = 2.25;
+      const frameY = Math.sin(s * Math.PI * 2) * 0.42;
       const ringPts = [
-        project(-frameR, frameY, -frameR, rY * 0.75, rX, scale, cx, cy),
-        project(frameR, frameY, -frameR, rY * 0.75, rX, scale, cx, cy),
-        project(frameR, frameY, frameR, rY * 0.75, rX, scale, cx, cy),
-        project(-frameR, frameY, frameR, rY * 0.75, rX, scale, cx, cy),
+        project(-frameR, frameY, -frameR, rY * 0.72, rX, scale, cx, cy),
+        project(frameR, frameY, -frameR, rY * 0.72, rX, scale, cx, cy),
+        project(frameR, frameY, frameR, rY * 0.72, rX, scale, cx, cy),
+        project(-frameR, frameY, frameR, rY * 0.72, rX, scale, cx, cy),
       ];
-      drawQuad(ringPts, null, 'rgba(14, 14, 16, 0.12)', 1);
+      drawQuad(ringPts, null, 'rgba(14, 14, 16, 0.24)', 1.35);
 
       ctx.restore();
     };
