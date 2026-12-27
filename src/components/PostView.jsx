@@ -81,7 +81,7 @@ export function PostView({
   return (
     <article key={post.slug} className="view-enter pt-[80px] sm:pt-[90px] pb-16 sm:pb-20">
       <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 mb-8">
-        <header className="rounded-[24px] sm:rounded-[28px] obsidian-stage text-white border border-white/10 px-6 sm:px-9 py-7 sm:py-10">
+        <header className="rounded-[24px] sm:rounded-[28px] bg-[#0E0E10] text-white border border-black/10 px-6 sm:px-9 py-7 sm:py-10">
           <div className="flex items-center justify-between gap-3 mb-6">
             <button
               type="button"
