@@ -2,47 +2,37 @@
 
 @theme {
   --font-sans: "Montserrat", sans-serif;
-  --color-obsidian: #0A0A0D;
-  --color-obsidian-surface: #141418;
-  --color-studio-bg: #F4F4F6;
-  --color-studio-card: #FFFFFF;
-  --color-krea: #E6562B;
 }
 
+/* Paleta estricta de 3 tonos: Blanco (#FFFFFF/#F6F6F7), Negro (#0D0D10) y Gris neutro sutil (#787882) */
 :root {
-  --bg: #F4F4F6;
-  --fg: #0A0A0D;
+  --bg: #F6F6F7;
+  --fg: #0D0D10;
   --surface: #FFFFFF;
-  --surface-subtle: #EAEAEF;
-  --muted: #64646E;
-  --border: rgba(10, 10, 13, 0.09);
-  --border-strong: rgba(10, 10, 13, 0.18);
-  --glass-bg: rgba(255, 255, 255, 0.78);
-  --glass-border: rgba(10, 10, 13, 0.08);
-  --stage-bg: #0A0A0D;
-  --stage-surface: #141419;
+  --surface-subtle: #ECECEF;
+  --accent: #787882;
+  --border: rgba(13, 13, 16, 0.08);
+  --border-strong: rgba(13, 13, 16, 0.16);
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --stage-bg: #0D0D10;
   --stage-fg: #FFFFFF;
-  --stage-muted: #9898A4;
-  --stage-border: rgba(255, 255, 255, 0.1);
-  --dot-color: rgba(10, 10, 13, 0.09);
+  --stage-muted: #94949E;
+  --stage-border: rgba(255, 255, 255, 0.09);
 }
 
 :root[data-polarity="inverted"] {
-  --bg: #07070A;
-  --fg: #F5F5F7;
-  --surface: #121216;
-  --surface-subtle: #1A1A20;
-  --muted: #92929E;
+  --bg: #09090C;
+  --fg: #F6F6F7;
+  --surface: #131317;
+  --surface-subtle: #1C1C22;
+  --accent: #94949E;
   --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.2);
-  --glass-bg: rgba(16, 16, 20, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --stage-bg: #101014;
-  --stage-surface: #18181E;
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --glass-bg: rgba(19, 19, 23, 0.84);
+  --stage-bg: #131317;
   --stage-fg: #FFFFFF;
-  --stage-muted: #9898A4;
-  --stage-border: rgba(255, 255, 255, 0.12);
-  --dot-color: rgba(255, 255, 255, 0.08);
+  --stage-muted: #94949E;
+  --stage-border: rgba(255, 255, 255, 0.1);
 }
 
 @layer base {
@@ -66,63 +56,28 @@
     color: var(--fg);
     background-color: var(--bg);
     overflow-x: hidden;
-    transition: background-color 300ms ease, color 300ms ease;
+    transition: background-color 260ms ease, color 260ms ease;
   }
 
   ::selection {
-    background-color: #0A0A0D;
+    background-color: #0D0D10;
     color: #FFFFFF;
   }
 
   :root[data-polarity="inverted"] ::selection {
     background-color: #FFFFFF;
-    color: #0A0A0D;
+    color: #0D0D10;
   }
 }
 
-/* Studio subtle dot-grid background (Melius-inspired) */
-.studio-dot-grid {
-  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-/* Obsidian ambient architectural glow (Krea 3D / Lusion-inspired, no purple) */
-.obsidian-ambient {
+/* Iluminación ambiental monocromática muy sutil para bloques oscuros */
+.obsidian-stage {
   background:
-    radial-gradient(65% 55% at 50% 0%, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(45% 45% at 85% 90%, rgba(230, 86, 43, 0.12) 0%, rgba(230, 86, 43, 0) 68%),
+    radial-gradient(60% 50% at 50% 0%, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 70%),
     var(--stage-bg);
 }
 
-.krea-ambient {
-  background:
-    radial-gradient(60% 80% at 15% 50%, rgba(230, 86, 43, 0.18) 0%, rgba(230, 86, 43, 0) 65%),
-    radial-gradient(45% 60% at 90% 20%, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 70%),
-    #0B0B0E;
-}
-
-/* Smooth infinite marquee */
-@keyframes marquee-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 38s linear infinite;
-  will-change: transform;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-/* Polarity sweep curtain */
+/* Barrido al cambiar polaridad */
 @keyframes polarity-curtain-sweep {
   0% {
     clip-path: inset(0 100% 0 0);
@@ -139,15 +94,15 @@
 }
 
 .polarity-curtain {
-  animation: polarity-curtain-sweep 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: polarity-curtain-sweep 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: clip-path;
 }
 
-/* Smooth view entrance */
+/* Entrada suave de vistas */
 @keyframes view-rise-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
@@ -156,35 +111,9 @@
 }
 
 .view-enter {
-  animation: view-rise-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: view-rise-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Hero stagger entrance */
-@keyframes hero-fade-up {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 22px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.hero-stagger-1 {
-  animation: hero-fade-up 650ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
-}
-.hero-stagger-2 {
-  animation: hero-fade-up 700ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
-}
-.hero-stagger-3 {
-  animation: hero-fade-up 700ms cubic-bezier(0.16, 1, 0.3, 1) 290ms both;
-}
-.hero-stagger-4 {
-  animation: hero-fade-up 750ms cubic-bezier(0.16, 1, 0.3, 1) 400ms both;
-}
-
-/* Hide scrollbars cleanly where desired */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -194,13 +123,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
   .polarity-curtain,
-  .view-enter,
-  .hero-stagger-1,
-  .hero-stagger-2,
-  .hero-stagger-3,
-  .hero-stagger-4 {
+  .view-enter {
     animation: none !important;
   }
 }

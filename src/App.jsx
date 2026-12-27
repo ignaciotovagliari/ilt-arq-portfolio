@@ -615,13 +615,7 @@ export default function App() {
         onTogglePolarity={handleTogglePolarity}
       />
 
-      {!isSubView && (
-        <HeroCover
-          posts={postsData}
-          onSelectPost={handleSelectPost}
-          onNavigateInfo={handleNavigateInfo}
-        />
-      )}
+      {!isSubView && <HeroCover />}
 
       <main className="flex-1">
         {activePost ? (
