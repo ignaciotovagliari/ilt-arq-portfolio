@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, Check, Copy } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, Copy, Printer } from 'lucide-react';
 import { IltLogo } from './IltLogo';
 
 const CONTACT_EMAIL = 'ignaciotovagliari@gmail.com';
@@ -7,48 +7,74 @@ const CONTACT_EMAIL = 'ignaciotovagliari@gmail.com';
 const EXPERIENCE = [
   {
     period: 'ACTUALIDAD',
-    role: 'Dibujante Técnico — Mantelectric',
-    detail: 'Planimetría técnica, documentación ejecutiva y relevamientos.',
+    role: 'Dibujante Técnico',
+    company: 'Mantelectric',
+    points: [
+      'Desarrollo de planimetría técnica y documentación ejecutiva.',
+      'Relevamientos en sitio y actualización de planos conforme a obra.',
+    ],
   },
   {
     period: '2026 — PRESENTE',
-    role: 'Cofundador — krea3d.estudio',
-    detail: 'Impresión 3D, prototipado y maquetas arquitectónicas.',
+    role: 'Cofundador & Producción 3D',
+    company: 'krea3d.estudio',
+    points: [
+      'Fabricación digital, prototipado e impresión 3D (FDM) a medida.',
+      'Producción de maquetas arquitectónicas y piezas a partir de planos y modelos 3D.',
+    ],
   },
   {
     period: 'MAR 2024 — ABR 2025',
-    role: 'Estudio BDarquitectura',
-    detail:
-      'Diseño y documentación de proyectos, obras nuevas y refacciones, supervisión de obra y maquetas 3D.',
+    role: 'Asistente de Proyecto y Obra',
+    company: 'Estudio BDarquitectura',
+    points: [
+      'Diseño y documentación ejecutiva para obras nuevas y refacciones.',
+      'Supervisión de obra, control de materiales, maquetas 3D y presentaciones gráficas.',
+    ],
+  },
+];
+
+const AWARDS = [
+  {
+    year: '2024',
+    title: '1.º Puesto Nacional · 2.º Puesto Jurisdiccional',
+    org: 'Olimpiadas de Construcción — INET',
+    detail: 'Diseño arquitectónico, documentación ejecutiva, cálculo estructural y representación gráfica.',
   },
   {
-    period: 'AGO — DIC 2024',
-    role: 'Olimpiadas de Construcción INET 2024',
-    detail: null,
-    highlight: true,
+    year: '2024',
+    title: 'Mención Honorífica — Proyecto "NEXO"',
+    org: 'Concurso etapa facultativa · FADU — UBA',
+    detail: 'Propuesta integral de vinculación urbana y desarrollo proyectual en Taller A1.',
+  },
+  {
+    year: '2024',
+    title: 'Abanderado',
+    org: 'Escuela Cristiana Evangélica Argentina (ECEA)',
+    detail: 'Distinción al mérito académico en la carrera de Maestro Mayor de Obras.',
   },
 ];
 
 const EDUCATION = [
   {
     period: '2023 — PRESENTE',
-    title: 'Arquitectura',
-    institution: 'Universidad de Buenos Aires (FADU - UBA).',
-    note: null,
+    degree: 'Arquitectura',
+    institution: 'Universidad de Buenos Aires (FADU — UBA)',
+    note: 'En curso',
   },
   {
     period: '2019 — 2024',
-    title: 'Maestro Mayor de Obras',
+    degree: 'Maestro Mayor de Obras',
     institution: 'Escuela Cristiana Evangélica Argentina (ECEA)',
-    note: 'Abanderado',
+    note: 'Graduado · Abanderado',
   },
 ];
 
-const TOOLS = [
-  { category: 'CAD & 3D', items: 'AutoCAD, SketchUp' },
-  { category: 'Visualización', items: 'D5 Render, Photoshop, dibujo a mano alzada' },
-  { category: 'Fabricación', items: 'Impresión 3D (FDM), prototipado y maquetas' },
-  { category: 'Documentación', items: 'Planimetría ejecutiva, cómputo y Office' },
+const SKILLS = [
+  { label: 'CAD & Modelado 3D', value: 'AutoCAD · SketchUp' },
+  { label: 'Visualización & Gráfica', value: 'D5 Render · Adobe Photoshop · Dibujo a mano alzada' },
+  { label: 'Fabricación Digital', value: 'Impresión 3D (FDM) · Prototipado · Maquetas físicas' },
+  { label: 'Obra & Documentación', value: 'Planimetría ejecutiva · Relevamientos · Cómputo técnico · Office' },
 ];
 
 export function InfoView({ posts, onBack, onSelectPost }) {
@@ -79,11 +105,12 @@ export function InfoView({ posts, onBack, onSelectPost }) {
   return (
     <section
       id="info-view"
-      aria-label="Info y Perfil"
+      aria-label="Currículum de Ignacio Luca Tovagliari"
       className="view-enter w-full pt-[80px] sm:pt-[92px] pb-16 sm:pb-24 px-4 sm:px-6"
     >
-      <div className="max-w-5xl mx-auto">
-        <div className="flex items-center justify-between gap-4 mb-7">
+      <div className="max-w-4xl mx-auto">
+        {/* Barra de acciones superior */}
+        <div className="no-print flex items-center justify-between gap-4 mb-6">
           <button
             type="button"
             onClick={onBack}
@@ -93,195 +120,256 @@ export function InfoView({ posts, onBack, onSelectPost }) {
             Volver
           </button>
 
-          <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-[var(--accent)]">
-            Info
-          </span>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[var(--fg)] text-white text-[11px] font-medium tracking-[0.1em] uppercase hover:opacity-85 transition-opacity cursor-pointer border-0"
+          >
+            <Printer className="w-3.5 h-3.5" />
+            Imprimir / PDF
+          </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-5 items-start">
-          {/* Izquierda: Identidad + Retrato + Contacto */}
-          <div className="flex flex-col gap-5">
-            <div className="rounded-[24px] bg-[var(--surface)] border border-[var(--border)] p-6 flex flex-col gap-5">
-              <div className="flex flex-wrap items-center gap-4">
-                <div className="w-[120px] sm:w-[136px] shrink-0">
-                  <IltLogo size={null} color="var(--fg)" showName className="w-full h-auto block" />
+        {/* Documento de Currículum Vitae */}
+        <div className="rounded-[24px] sm:rounded-[28px] bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
+          {/* 1. CABECERA EJECUTIVA DEL CV */}
+          <div className="p-6 sm:p-10 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="flex items-center gap-5">
+              {portraitVisible && (
+                <div className="aspect-square w-20 sm:w-24 shrink-0 rounded-2xl border border-[var(--border-strong)] overflow-hidden bg-[var(--surface-subtle)]">
+                  <img
+                    src="./portrait.jpg"
+                    alt="Ignacio Luca Tovagliari"
+                    loading="eager"
+                    onError={() => setPortraitVisible(false)}
+                    className="w-full h-full object-cover object-top block"
+                  />
                 </div>
+              )}
 
-                {portraitVisible && (
-                  <div className="aspect-square w-[120px] sm:w-[136px] shrink-0 rounded-2xl border border-[var(--border-strong)] overflow-hidden bg-[var(--surface-subtle)]">
-                    <img
-                      src="./portrait.jpg"
-                      alt="Ignacio Luca Tovagliari"
-                      loading="eager"
-                      onError={() => setPortraitVisible(false)}
-                      className="w-full h-full object-cover object-top block"
-                    />
-                  </div>
-                )}
+              <div>
+                <h1 className="m-0 text-[clamp(1.4rem,3vw,2.1rem)] font-bold tracking-[-0.025em] leading-tight text-[var(--fg)]">
+                  Ignacio Luca Tovagliari
+                </h1>
+                <p className="mt-1 mb-0 text-[12px] sm:text-[13px] font-medium text-[var(--accent)]">
+                  Maestro Mayor de Obras · Estudiante de Arquitectura (FADU — UBA)
+                </p>
+                <p className="mt-1.5 mb-0 text-[11px] font-normal text-[var(--accent)]">
+                  Buenos Aires, Argentina · Español (Nativo) · Inglés (Intermedio — Alto)
+                </p>
               </div>
-
-              <span className="text-[10px] font-medium tracking-[0.16em] uppercase text-[var(--accent)]">
-                Maestro Mayor de Obras · Arquitectura (FADU - UBA)
-              </span>
-
-              <p className="m-0 font-normal text-[13px] leading-[1.75] text-[var(--fg)]">
-                Combino la práctica en documentación técnica, dirección de obra y fabricación
-                digital con el desarrollo de proyectos académicos y concursos, buscando soluciones
-                constructivas racionales y precisas.
-              </p>
             </div>
 
-            <div className="rounded-[24px] obsidian-stage text-white border border-white/10 p-6 flex flex-col gap-4">
-              <span className="text-[10px] font-medium tracking-[0.16em] uppercase text-white/55">
-                Buenos Aires, Argentina · Español / Inglés
-              </span>
-
-              <div className="flex items-center justify-between gap-3 flex-wrap">
-                <span className="font-medium text-[13px] text-white break-all">
-                  {CONTACT_EMAIL}
-                </span>
-
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-[10px] font-medium tracking-[0.12em] uppercase transition-colors cursor-pointer border-0"
-                >
-                  {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                  {copied ? 'Copiado' : 'Copiar'}
-                </button>
-              </div>
-
-              <div className="pt-3 border-t border-white/10 flex flex-wrap gap-2">
-                <a
-                  href="https://www.instagram.com/ilt_arq/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-white text-[#0D0D10] text-[11px] font-semibold tracking-[0.08em] uppercase hover:bg-white/90 transition-colors"
-                >
-                  @ILT_ARQ <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href="https://krea3destudio.github.io/CATALOGO-KREA/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-white/10 text-white text-[11px] font-medium tracking-[0.08em] uppercase hover:bg-white/20 transition-colors"
-                >
-                  krea3d.estudio <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
+            <div className="hidden sm:block w-12 shrink-0 opacity-90">
+              <IltLogo size={48} color="#0E0E10" />
             </div>
           </div>
 
-          {/* Derecha: Trayectoria sintética */}
-          <div className="flex flex-col gap-5">
-            <div className="rounded-[24px] bg-[var(--surface)] border border-[var(--border)] p-6">
-              <h2 className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase text-[var(--accent)] mb-5">
-                Experiencia
+          {/* Barra de contacto directo */}
+          <div className="px-6 sm:px-10 py-4 bg-[var(--bg)]/60 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-[12px]">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="font-medium text-[var(--fg)] hover:opacity-70 transition-opacity"
+              >
+                {CONTACT_EMAIL}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="no-print inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border-strong)] text-[10px] font-medium tracking-[0.1em] uppercase text-[var(--fg)] cursor-pointer transition-colors"
+              >
+                {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                {copied ? 'Copiado' : 'Copiar'}
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 text-[11px] font-medium tracking-[0.08em] uppercase">
+              <a
+                href="https://www.instagram.com/ilt_arq/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[var(--fg)] hover:opacity-65 transition-opacity"
+              >
+                @ILT_ARQ <ArrowUpRight className="w-3 h-3" />
+              </a>
+              <a
+                href="https://krea-3d-estudio.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[var(--fg)] hover:opacity-65 transition-opacity"
+              >
+                krea3d.estudio <ArrowUpRight className="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+
+          {/* Cuerpo del CV */}
+          <div className="p-6 sm:p-10 space-y-10">
+            {/* 2. PERFIL PROFESIONAL */}
+            <section aria-label="Perfil profesional">
+              <h2 className="m-0 text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--accent)] mb-3">
+                Perfil profesional
+              </h2>
+              <p className="m-0 text-[13.5px] leading-[1.8] text-[var(--fg)] max-w-3xl">
+                Maestro Mayor de Obras y estudiante de Arquitectura (FADU — UBA) con experiencia en
+                documentación técnica ejecutiva, seguimiento de obra, modelado y visualización 3D, y
+                fabricación digital de maquetas. Orientado a aportar precisión constructiva,
+                resolución técnica y criterio proyectual en estudios de arquitectura y equipos de
+                obra.
+              </p>
+            </section>
+
+            {/* 3. EXPERIENCIA PROFESIONAL */}
+            <section aria-label="Experiencia profesional" className="pt-8 border-t border-[var(--border)]">
+              <h2 className="m-0 text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--accent)] mb-6">
+                Experiencia profesional
               </h2>
 
-              <div className="divide-y divide-[var(--border)]">
+              <div className="space-y-6">
                 {EXPERIENCE.map((item) => (
                   <div
-                    key={item.role}
-                    className="py-3.5 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4 items-baseline"
+                    key={`${item.company}-${item.period}`}
+                    className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1.5 sm:gap-6 items-baseline"
                   >
-                    <span className="text-[10px] font-medium tracking-[0.12em] uppercase text-[var(--accent)] tabular-nums">
+                    <span className="text-[10.5px] font-medium tracking-[0.12em] uppercase text-[var(--accent)] tabular-nums">
                       {item.period}
                     </span>
+
                     <div>
-                      <h3 className="m-0 font-semibold text-[13.5px] text-[var(--fg)]">
-                        {item.role}
+                      <h3 className="m-0 text-[14px] font-semibold text-[var(--fg)]">
+                        {item.role}{' '}
+                        <span className="font-normal text-[var(--accent)]">— {item.company}</span>
                       </h3>
-                      {item.highlight ? (
-                        <p className="mt-1 mb-0 text-[12.5px] leading-[1.6] text-[var(--accent)]">
-                          <strong className="font-semibold text-[var(--fg)]">
-                            1.º Puesto Nacional
-                          </strong>{' '}
-                          y{' '}
-                          <strong className="font-semibold text-[var(--fg)]">
-                            2.º Puesto Jurisdiccional
-                          </strong>
-                          . Diseño, documentación ejecutiva y cálculo estructural.
-                        </p>
-                      ) : (
-                        <p className="mt-1 mb-0 text-[12.5px] leading-[1.6] text-[var(--accent)]">
-                          {item.detail}
-                        </p>
-                      )}
+                      <ul className="mt-2 mb-0 pl-4 space-y-1 text-[13px] leading-[1.65] text-[var(--fg)]/85 list-disc">
+                        {item.points.map((pt) => (
+                          <li key={pt}>{pt}</li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
 
-            <div className="rounded-[24px] bg-[var(--surface)] border border-[var(--border)] p-6">
-              <h2 className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase text-[var(--accent)] mb-5">
-                Formación
+            {/* 4. PREMIOS & DISTINCIONES */}
+            <section aria-label="Premios y distinciones" className="pt-8 border-t border-[var(--border)]">
+              <h2 className="m-0 text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--accent)] mb-6">
+                Premios &amp; distinciones
               </h2>
 
-              <div className="divide-y divide-[var(--border)]">
-                {EDUCATION.map((item) => (
+              <div className="space-y-5">
+                {AWARDS.map((award) => (
                   <div
-                    key={item.title}
-                    className="py-3.5 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4 items-baseline"
+                    key={award.title}
+                    className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-6 items-baseline"
                   >
-                    <span className="text-[10px] font-medium tracking-[0.12em] uppercase text-[var(--accent)] tabular-nums">
-                      {item.period}
+                    <span className="text-[10.5px] font-medium tracking-[0.12em] uppercase text-[var(--accent)] tabular-nums">
+                      {award.year}
                     </span>
                     <div>
-                      <h3 className="m-0 font-semibold text-[13.5px] text-[var(--fg)]">
-                        {item.title}
+                      <h3 className="m-0 text-[13.5px] font-semibold text-[var(--fg)]">
+                        {award.title}
                       </h3>
-                      <p className="mt-1 mb-0 text-[12.5px] text-[var(--accent)]">
-                        {item.institution}
-                        {item.note ? ` · ${item.note}` : ''}
+                      <p className="mt-0.5 mb-0 text-[12px] font-medium text-[var(--accent)]">
+                        {award.org}
+                      </p>
+                      <p className="mt-1 mb-0 text-[12.5px] leading-[1.6] text-[var(--fg)]/80">
+                        {award.detail}
                       </p>
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
 
-            <div className="rounded-[24px] bg-[var(--surface)] border border-[var(--border)] p-6">
-              <h2 className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase text-[var(--accent)] mb-4">
-                Herramientas
+            {/* 5. FORMACIÓN ACADÉMICA */}
+            <section aria-label="Formación académica" className="pt-8 border-t border-[var(--border)]">
+              <h2 className="m-0 text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--accent)] mb-6">
+                Formación académica
+              </h2>
+
+              <div className="space-y-4">
+                {EDUCATION.map((edu) => (
+                  <div
+                    key={edu.degree}
+                    className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-6 items-baseline"
+                  >
+                    <span className="text-[10.5px] font-medium tracking-[0.12em] uppercase text-[var(--accent)] tabular-nums">
+                      {edu.period}
+                    </span>
+                    <div>
+                      <h3 className="m-0 text-[13.5px] font-semibold text-[var(--fg)]">
+                        {edu.degree}{' '}
+                        <span className="font-normal text-[var(--accent)]">· {edu.note}</span>
+                      </h3>
+                      <p className="mt-0.5 mb-0 text-[12.5px] text-[var(--accent)]">
+                        {edu.institution}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* 6. COMPETENCIAS TÉCNICAS */}
+            <section aria-label="Competencias técnicas" className="pt-8 border-t border-[var(--border)]">
+              <h2 className="m-0 text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--accent)] mb-5">
+                Competencias técnicas &amp; software
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {TOOLS.map((tool) => (
-                  <div key={tool.category}>
+                {SKILLS.map((skill) => (
+                  <div
+                    key={skill.label}
+                    className="p-4 rounded-2xl bg-[var(--bg)]/70 border border-[var(--border)]"
+                  >
                     <span className="block text-[10px] font-semibold tracking-[0.14em] uppercase text-[var(--fg)] mb-1">
-                      {tool.category}
+                      {skill.label}
                     </span>
-                    <p className="m-0 text-[12.5px] text-[var(--accent)] leading-relaxed">
-                      {tool.items}
+                    <p className="m-0 text-[12.5px] leading-relaxed text-[var(--accent)]">
+                      {skill.value}
                     </p>
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
 
-            <div className="rounded-[24px] bg-[var(--surface)] border border-[var(--border)] p-6">
-              <h2 className="m-0 text-[11px] font-semibold tracking-[0.16em] uppercase text-[var(--accent)] mb-4">
-                Obras
+            {/* 7. OBRAS SELECCIONADAS (acceso directo al portfolio) */}
+            <section
+              aria-label="Obras seleccionadas"
+              className="no-print pt-8 border-t border-[var(--border)]"
+            >
+              <h2 className="m-0 text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--accent)] mb-4">
+                Obras seleccionadas
               </h2>
 
               <div className="divide-y divide-[var(--border)]">
-                {posts.map((post) => (
-                  <button
-                    key={post.slug}
-                    type="button"
-                    onClick={() => onSelectPost(post)}
-                    className="w-full text-left py-2.5 bg-transparent border-0 cursor-pointer flex items-center justify-between gap-4 hover:opacity-65 transition-opacity"
-                  >
-                    <span className="font-medium text-[12.5px] text-[var(--fg)]">
-                      {post.title}
-                    </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
-                  </button>
-                ))}
+                {posts.map((post) => {
+                  const sectionLabel = Array.isArray(post.sections)
+                    ? post.sections[0]
+                    : post.section;
+                  return (
+                    <button
+                      key={post.slug}
+                      type="button"
+                      onClick={() => onSelectPost(post)}
+                      className="w-full text-left py-2.5 bg-transparent border-0 cursor-pointer flex items-center justify-between gap-4 hover:opacity-65 transition-opacity"
+                    >
+                      <span className="font-medium text-[12.5px] text-[var(--fg)]">
+                        {post.title}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-medium tracking-[0.12em] uppercase text-[var(--accent)] shrink-0">
+                        {sectionLabel === 'EXPLORACIONES MORFOLÓGICAS'
+                          ? 'EXPLORACIONES'
+                          : sectionLabel}
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
-            </div>
+            </section>
           </div>
         </div>
       </div>

@@ -9,11 +9,11 @@ export function BitacoraSection({ highlights, onOpenStory }) {
     <section
       id="bitacora"
       aria-label="Bitácora"
-      className="w-full px-3 sm:px-5 pb-12 sm:pb-16 scroll-mt-20"
+      className="w-full px-3 sm:px-6 pb-12 sm:pb-16 scroll-mt-20"
     >
-      <div className="max-w-6xl mx-auto rounded-[24px] sm:rounded-[32px] obsidian-stage text-white border border-white/10 px-5 sm:px-9 py-9 sm:py-12">
+      <div className="max-w-5xl mx-auto rounded-[24px] sm:rounded-[30px] bg-[#0E0E10] text-white border border-black/10 px-5 sm:px-9 py-9 sm:py-11">
         <div className="flex items-baseline justify-between gap-4 mb-6">
-          <h2 className="m-0 text-[clamp(1.35rem,2.6vw,1.9rem)] font-semibold tracking-[-0.02em] text-white">
+          <h2 className="m-0 text-[clamp(1.35rem,2.5vw,1.85rem)] font-semibold tracking-[-0.02em] text-white">
             Bitácora
           </h2>
           <span className="text-[11px] font-normal text-white/50">
@@ -28,7 +28,7 @@ export function BitacoraSection({ highlights, onOpenStory }) {
                 key={item.id}
                 type="button"
                 onClick={() => onOpenStory(item)}
-                className="group relative w-[136px] sm:w-[158px] aspect-[4/5] shrink-0 rounded-2xl overflow-hidden bg-[#18181D] border border-white/10 hover:border-white/30 p-0 text-left cursor-pointer transition-all duration-300"
+                className="group relative w-[134px] sm:w-[152px] aspect-[4/5] shrink-0 rounded-2xl overflow-hidden bg-[#18181D] border border-white/10 hover:border-white/30 p-0 text-left cursor-pointer transition-all duration-300"
               >
                 <img
                   src={item.coverUrl}

@@ -10,7 +10,6 @@ import { KreaSection } from './components/KreaSection';
 import { PostView } from './components/PostView';
 import { InfoSection } from './components/InfoSection';
 import { InfoView } from './components/InfoView';
-import { CadCursor } from './components/CadCursor';
 import { loadBitacoraHighlights } from './services/driveBitacora';
 
 const SECTION_TO_SLUG = {
@@ -95,7 +94,7 @@ function parseHashRoute(hash) {
     };
   }
 
-  if (clean === '/info' || clean === 'info') {
+  if (clean === '/curriculum' || clean === 'curriculum' || clean === '/info' || clean === 'info') {
     return {
       view: 'info',
       section: 'TODO',
@@ -125,24 +124,20 @@ export default function App() {
   const [lightboxIndex, setLightboxIndex] = useState(initialRoute.lightboxIndex);
   const [activeStorySlug, setActiveStorySlug] = useState(initialRoute.storySlug);
   const [highlights, setHighlights] = useState([]);
-  const [inverted, setInverted] = useState(false);
-  const [curtainKey, setCurtainKey] = useState(0);
-  const [curtainColor, setCurtainColor] = useState('#07070A');
 
-  const timersRef = useRef([]);
   const lenisRef = useRef(null);
   const returnContextRef = useRef({
     section: initialRoute.section,
     scrollY: 0,
   });
 
-  // Lenis smooth inertia scroll (Krea 3D / Melius / Arrakis / Zentry)
+  // Scroll fluido con Lenis
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -162,7 +157,6 @@ export default function App() {
     };
   }, []);
 
-  // Pausar Lenis cuando hay modal abierto (Lightbox o StoryViewer)
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
@@ -183,10 +177,6 @@ export default function App() {
       active = false;
     };
   }, []);
-
-  useEffect(() => {
-    document.documentElement.dataset.polarity = inverted ? 'inverted' : 'normal';
-  }, [inverted]);
 
   // Si entra directo por link compartido a #/apartado/...
   useEffect(() => {
@@ -264,32 +254,6 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  useEffect(() => {
-    return () => {
-      timersRef.current.forEach((id) => clearTimeout(id));
-    };
-  }, []);
-
-  const handleTogglePolarity = () => {
-    timersRef.current.forEach((id) => clearTimeout(id));
-    timersRef.current = [];
-
-    const nextInverted = !inverted;
-    setCurtainColor(nextInverted ? '#07070A' : '#F4F4F6');
-    setCurtainKey((k) => k + 1);
-
-    const t1 = setTimeout(() => {
-      setInverted(nextInverted);
-    }, 180);
-
-    const t2 = setTimeout(() => {
-      setCurtainKey(0);
-    }, 440);
-
-    timersRef.current.push(t1, t2);
-  };
-
-  // Cambiar de apartado en la barra de filtros (replaceState con #/apartado/<slug> o #/)
   const handleSelectFilter = useCallback(
     (section) => {
       setActiveFilter(section);
@@ -315,7 +279,6 @@ export default function App() {
     [activeSlug, showInfo]
   );
 
-  // Saltar a una sección del home desde el header (incluso desde PostView o InfoView)
   const handleNavigateSection = useCallback(
     (sectionId) => {
       const wasSubView = Boolean(activeSlug) || showInfo || Boolean(activeStorySlug);
@@ -339,7 +302,6 @@ export default function App() {
     [activeSlug, showInfo, activeStorySlug, activeFilter]
   );
 
-  // Abrir proyecto desde la grilla, portada o INFO (pushState) o pasar a anterior/siguiente (replaceState)
   const handleSelectPost = useCallback(
     (post) => {
       if (!activeSlug) {
@@ -546,7 +508,7 @@ export default function App() {
     window.history.pushState(
       { view: 'info', returnSection, returnScroll, fromApp: true },
       '',
-      '#/info'
+      '#/curriculum'
     );
 
     setShowInfo(true);
@@ -556,7 +518,13 @@ export default function App() {
   }, [showInfo, activeSlug, activeFilter]);
 
   const handleNavigateHome = useCallback(() => {
-    if (activeSlug || showInfo || activeStorySlug || window.location.hash === '#/info') {
+    if (
+      activeSlug ||
+      showInfo ||
+      activeStorySlug ||
+      window.location.hash === '#/curriculum' ||
+      window.location.hash === '#/info'
+    ) {
       window.history.pushState(
         { view: 'grid', section: activeFilter, scrollY: 0, fromApp: true },
         '',
@@ -593,29 +561,15 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--fg)]">
-      <CadCursor />
-
-      {/* Cortina de barrido rápido (clip-path 420ms) al cambiar polaridad */}
-      {curtainKey > 0 && (
-        <div
-          key={curtainKey}
-          aria-hidden="true"
-          className="polarity-curtain fixed inset-0 z-[90] pointer-events-none"
-          style={{ backgroundColor: curtainColor }}
-        />
-      )}
-
       <Header
         activePost={Boolean(activePost)}
         activeInfo={showInfo}
         onNavigateHome={handleNavigateHome}
         onNavigateInfo={handleNavigateInfo}
         onNavigateSection={handleNavigateSection}
-        inverted={inverted}
-        onTogglePolarity={handleTogglePolarity}
       />
 
-      {!isSubView && <HeroCover />}
+      {!isSubView && <HeroCover onNavigateInfo={handleNavigateInfo} />}
 
       <main className="flex-1">
         {activePost ? (

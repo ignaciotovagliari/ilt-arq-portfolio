@@ -4,35 +4,17 @@
   --font-sans: "Montserrat", sans-serif;
 }
 
-/* Paleta estricta de 3 tonos: Blanco (#FFFFFF/#F6F6F7), Negro (#0D0D10) y Gris neutro sutil (#787882) */
+/* Tema único arquitectónico — 3 tonos: Blanco (#FFFFFF/#F7F7F6), Negro (#0E0E10) y Gris piedra (#73737B) */
 :root {
-  --bg: #F6F6F7;
-  --fg: #0D0D10;
+  --bg: #F7F7F6;
+  --fg: #0E0E10;
   --surface: #FFFFFF;
-  --surface-subtle: #ECECEF;
-  --accent: #787882;
-  --border: rgba(13, 13, 16, 0.08);
-  --border-strong: rgba(13, 13, 16, 0.16);
-  --glass-bg: rgba(255, 255, 255, 0.84);
-  --stage-bg: #0D0D10;
-  --stage-fg: #FFFFFF;
-  --stage-muted: #94949E;
-  --stage-border: rgba(255, 255, 255, 0.09);
-}
-
-:root[data-polarity="inverted"] {
-  --bg: #09090C;
-  --fg: #F6F6F7;
-  --surface: #131317;
-  --surface-subtle: #1C1C22;
-  --accent: #94949E;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --glass-bg: rgba(19, 19, 23, 0.84);
-  --stage-bg: #131317;
-  --stage-fg: #FFFFFF;
-  --stage-muted: #94949E;
-  --stage-border: rgba(255, 255, 255, 0.1);
+  --surface-subtle: #EEEEEC;
+  --accent: #73737B;
+  --border: rgba(14, 14, 16, 0.08);
+  --border-strong: rgba(14, 14, 16, 0.22);
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --stage-bg: #0E0E10;
 }
 
 @layer base {
@@ -56,46 +38,12 @@
     color: var(--fg);
     background-color: var(--bg);
     overflow-x: hidden;
-    transition: background-color 260ms ease, color 260ms ease;
   }
 
   ::selection {
-    background-color: #0D0D10;
+    background-color: #0E0E10;
     color: #FFFFFF;
   }
-
-  :root[data-polarity="inverted"] ::selection {
-    background-color: #FFFFFF;
-    color: #0D0D10;
-  }
-}
-
-/* Iluminación ambiental monocromática muy sutil para bloques oscuros */
-.obsidian-stage {
-  background:
-    radial-gradient(60% 50% at 50% 0%, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 70%),
-    var(--stage-bg);
-}
-
-/* Barrido al cambiar polaridad */
-@keyframes polarity-curtain-sweep {
-  0% {
-    clip-path: inset(0 100% 0 0);
-  }
-  45% {
-    clip-path: inset(0 0 0 0);
-  }
-  55% {
-    clip-path: inset(0 0 0 0);
-  }
-  100% {
-    clip-path: inset(0 0 0 100%);
-  }
-}
-
-.polarity-curtain {
-  animation: polarity-curtain-sweep 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: clip-path;
 }
 
 /* Entrada suave de vistas */
@@ -111,7 +59,7 @@
 }
 
 .view-enter {
-  animation: view-rise-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: view-rise-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -123,8 +71,23 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .polarity-curtain,
   .view-enter {
     animation: none !important;
+  }
+}
+
+/* Maquetación limpia al imprimir / guardar Currículum como PDF */
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #0E0E10 !important;
+  }
+  #info-view {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
   }
 }
